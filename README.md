@@ -24,8 +24,11 @@ Official digital ministry platform and Content Management System for **Success o
   - Live PostgreSQL KPI stats, real-time CMS search, `+` quick-create buttons, and mobile-first responsive tab bar
 
 ## Repository Structure
+> **New to this codebase?** Start with the **[Developer Guide & Codebase Blueprint](docs/DEVELOPER_GUIDE.md)** for the architecture diagram, full file skeleton, Day-1 setup walkthrough, and "Where do I edit...?" lookup table.
+
 ```text
 ├── docs/
+│   ├── DEVELOPER_GUIDE.md                     # Architecture diagram, skeleton & Day-1 developer guide
 │   ├── ANNEXURE_G2_VENDOR_CLARIFICATION_LETTER.md
 │   └── PAYLOAD_CMS_SCHEMA_DESIGN.md
 ├── web/
