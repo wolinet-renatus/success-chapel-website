@@ -59,18 +59,18 @@ export default async function EventsPage({
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
-      <section className="relative overflow-hidden bg-[#0B1F3A] py-14 text-white">
+      <section className="relative overflow-hidden bg-[#0B5190] py-14 text-white">
         <img
           src="/images/church/event-outreach.jpg"
           alt="Success Chapel Events"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#08172C]/95 via-[#0B1F3A]/85 to-[#08172C]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/95 via-[#0B5190]/85 to-[#0B5190]/60" />
 
         <div className="container relative mx-auto space-y-4">
           <Link
             href={lang === 'sw' ? '/?lang=sw' : '/'}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5D061] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E31D] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
@@ -109,15 +109,15 @@ export default async function EventsPage({
                 className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition"
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1F3A]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B5190]">
                     <img
                       src={imgUrl}
                       alt={ev.title}
                       loading="lazy"
                       className="h-full w-full object-cover"
                     />
-                    <div className="absolute left-4 top-4 flex h-14 w-14 flex-col items-center justify-center rounded-xl bg-[#0B1F3A]/95 text-white shadow-md">
-                      <span className="text-[10px] font-bold tracking-wider text-[#F5D061]">
+                    <div className="absolute left-4 top-4 flex h-14 w-14 flex-col items-center justify-center rounded-xl bg-[#0B5190]/95 text-white shadow-md">
+                      <span className="text-[10px] font-bold tracking-wider text-[#F7E31D]">
                         {month}
                       </span>
                       <span className="text-xl font-extrabold leading-none">{day}</span>
@@ -125,10 +125,10 @@ export default async function EventsPage({
                   </div>
 
                   <div className="p-6">
-                    <h2 className="text-lg font-bold text-[#0B1F3A]">{ev.title}</h2>
+                    <h2 className="text-lg font-bold text-[#0B5190]">{ev.title}</h2>
                     <div className="mt-3 space-y-1.5 text-xs text-slate-600">
                       <div className="flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5 text-[#9E720A] shrink-0" />
+                        <Calendar className="h-3.5 w-3.5 text-[#ED8D37] shrink-0" />
                         <span>
                           {date.toLocaleDateString('en-GB', {
                             weekday: 'long',
@@ -140,7 +140,7 @@ export default async function EventsPage({
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5 text-[#9E720A] shrink-0" />
+                        <Clock className="h-3.5 w-3.5 text-[#ED8D37] shrink-0" />
                         <span>
                           {date.toLocaleTimeString('en-US', {
                             hour: '2-digit',
@@ -152,7 +152,7 @@ export default async function EventsPage({
                       </div>
                       {ev.locationText && (
                         <div className="flex items-center gap-1.5">
-                          <MapPin className="h-3.5 w-3.5 text-[#9E720A] shrink-0" />
+                          <MapPin className="h-3.5 w-3.5 text-[#ED8D37] shrink-0" />
                           <span>{ev.locationText}</span>
                         </div>
                       )}
@@ -165,18 +165,18 @@ export default async function EventsPage({
                     href={gcalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B1F3A] px-3 py-2 text-xs font-bold text-white hover:bg-[#153560] transition"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B5190] px-3 py-2 text-xs font-bold text-white hover:bg-[#3086BA] transition"
                   >
-                    <CalendarPlus className="h-3.5 w-3.5 text-[#F5D061]" />
+                    <CalendarPlus className="h-3.5 w-3.5 text-[#F7E31D]" />
                     <span>{lang === 'sw' ? 'Weka Ukumbusho' : 'Add Reminder'}</span>
                   </a>
                   <a
                     href={`https://wa.me/?text=${whatsappText}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#0B1F3A] hover:bg-slate-100 transition"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-[#0B5190] hover:bg-slate-100 transition"
                   >
-                    <Share2 className="h-3.5 w-3.5 text-[#9E720A]" />
+                    <Share2 className="h-3.5 w-3.5 text-[#ED8D37]" />
                     <span>WhatsApp</span>
                   </a>
                 </div>

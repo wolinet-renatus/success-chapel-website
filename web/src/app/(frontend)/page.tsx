@@ -170,6 +170,7 @@ export default async function HomePage({
         pastorWelcome?: {
           pastorName?: string
           greetingHeading?: string
+          greetingSummary?: string
           welcomeVideoUrl?: string
           pastorPhoto?: unknown
         }
@@ -198,19 +199,19 @@ export default async function HomePage({
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      {/* Live Banner (ToR A.1) */}
+      {/* Live Banner (ToR A.1 — Official SCC Crimson Red) */}
       {isLiveNow && (
-        <div className="bg-red-700 text-white">
+        <div className="bg-[#ED2027] text-[#FFFFFF]">
           <div className="container mx-auto flex flex-wrap items-center justify-center gap-3 py-2.5 text-center text-sm font-semibold">
             <span className="inline-flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-white animate-pulse" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#F7E31D] animate-pulse" />
               {lang === 'sw' ? 'TUKO MUBASHARA SASA — Jiunge na Ibada' : 'WE ARE LIVE NOW — Join Worship'}
             </span>
             <a
               href={settings?.livestream?.liveStreamUrl || youtubeChannelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-white px-3.5 py-1 text-xs font-bold text-red-700 hover:bg-red-50 transition"
+              className="rounded-full bg-[#FFFFFF] px-3.5 py-1 text-xs font-bold text-[#ED2027] hover:bg-[#F7E31D] hover:text-[#0B5190] transition"
             >
               {lang === 'sw' ? 'Tazama Mubashara' : 'Watch Live'}
             </a>
@@ -226,28 +227,29 @@ export default async function HomePage({
       />
 
       {/* ZONE 3: SENIOR PASTOR'S WELCOME (ToR 4.4 & B.2) */}
-      <section id="welcome" className="bg-slate-50 py-14 sm:py-20">
+      <section id="welcome" className="bg-[#B8BCC1]/15 py-14 sm:py-20">
         <div className="container mx-auto grid items-center gap-10 lg:grid-cols-2">
           <div className="space-y-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#9E720A]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
               {lang === 'sw' ? 'Ujumbe wa Mchungaji Kiongozi' : "Senior Pastor's Welcome"}
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1F3A] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B5190] tracking-tight">
               {settings?.pastorWelcome?.greetingHeading ||
                 (lang === 'sw'
                   ? 'Karibu katika Familia ya Success Chapel'
                   : 'A Warm Welcome from Rev. Dr. Sako Mayrick')}
             </h2>
-            <p className="text-base leading-relaxed text-slate-600">
-              {lang === 'sw'
-                ? 'Iwe unatutembelea kwa mara ya kwanza hapa Nzinje Zuzu Dodoma, tawi letu la Dar es Salaam, au unajiunga nasi mtandaoni kutoka popote duniani — tuna furaha kubwa kukukaribisha. Hapa ni mahali pa imani, upendo na kukua katika Kristo.'
-                : 'Whether you are visiting us for the first time at Nzinje Zuzu in Dodoma, joining our Dar es Salaam branch, or tuning in from anywhere around the world — we are honoured to welcome you home. Come as you are and experience the transforming power of faith.'}
+            <p className="text-base leading-relaxed text-[#0B5190]/80">
+              {settings?.pastorWelcome?.greetingSummary ||
+                (lang === 'sw'
+                  ? 'Iwe unatutembelea kwa mara ya kwanza hapa Nzinje Zuzu Dodoma, tawi letu la Dar es Salaam, au unajiunga nasi mtandaoni kutoka popote duniani — tuna furaha kubwa kukukaribisha. Hapa ni mahali pa imani, upendo na kukua katika Kristo.'
+                  : 'Whether you are visiting us for the first time at Nzinje Zuzu in Dodoma, joining our Dar es Salaam branch, or tuning in from anywhere around the world — we are honoured to welcome you home. Come as you are and experience the transforming power of faith.')}
             </p>
             <div className="pt-2">
-              <div className="font-bold text-[#0B1F3A]">
+              <div className="font-bold text-[#0B5190]">
                 {settings?.pastorWelcome?.pastorName || 'Rev. Dr. Sako Mayrick'}
               </div>
-              <div className="text-xs text-slate-500">
+              <div className="text-xs font-medium text-[#3086BA]">
                 Senior Pastor · Success of Christ Church (Dodoma, Tanzania)
               </div>
             </div>
@@ -264,7 +266,7 @@ export default async function HomePage({
                 }
               />
             ) : (
-              <div className="overflow-hidden rounded-2xl shadow-xl border border-slate-200 bg-white">
+              <div className="overflow-hidden rounded-2xl shadow-xl border border-[#B8BCC1]/50 bg-[#FFFFFF]">
                 <img
                   src={pastorPhotoUrl}
                   alt="Rev. Dr. Sako Mayrick — Senior Pastor, Success Chapel"
@@ -277,14 +279,14 @@ export default async function HomePage({
       </section>
 
       {/* ZONE 4: MEDIA BAND — Latest Sermon & Success Online Radio */}
-      <section id="sermons" className="py-14 sm:py-20">
+      <section id="sermons" className="bg-[#FFFFFF] py-14 sm:py-20">
         <div className="container mx-auto">
           <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#9E720A]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#3086BA]">
                 {lang === 'sw' ? 'Tazama na Sikiliza' : 'Watch & Listen'}
               </p>
-              <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#0B1F3A]">
+              <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#0B5190]">
                 {lang === 'sw' ? 'Mahubiri & Success Online Radio' : 'Latest Sermon & Online Radio'}
               </h2>
             </div>
@@ -292,7 +294,7 @@ export default async function HomePage({
               href={youtubeChannelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B1F3A] hover:text-[#9E720A]"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B5190] hover:text-[#ED2027]"
             >
               <span>{lang === 'sw' ? 'Tembelea YouTube Yetu' : 'Subscribe on YouTube'}</span>
               <ExternalLink className="h-4 w-4" />
@@ -301,15 +303,15 @@ export default async function HomePage({
 
           <div className="grid gap-8 lg:grid-cols-2">
             {/* Latest Sermon Card */}
-            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="flex flex-col justify-between rounded-2xl border border-[#B8BCC1]/50 bg-[#FFFFFF] p-6 shadow-sm">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-700">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ED2027]/10 px-3 py-1 text-xs font-bold text-[#ED2027]">
                     <Youtube className="h-3.5 w-3.5" />
                     {lang === 'sw' ? 'Hubiri la Hivi Karibuni' : 'Latest Sermon'}
                   </span>
                   {latestSermon?.scriptureReference && (
-                    <span className="text-xs font-semibold text-slate-500">
+                    <span className="text-xs font-semibold text-[#3086BA]">
                       {latestSermon.scriptureReference}
                     </span>
                   )}
@@ -321,26 +323,26 @@ export default async function HomePage({
                 />
 
                 <div>
-                  <h3 className="text-xl font-bold text-[#0B1F3A]">
+                  <h3 className="text-xl font-bold text-[#0B5190]">
                     {latestSermon?.title ||
                       'All Things Are Possible by Faith — Rev. Dr. Sako Mayrick'}
                   </h3>
-                  <p className="mt-1 text-sm text-slate-600">
+                  <p className="mt-1 text-sm text-[#0B5190]/75">
                     {latestSermon?.summary ||
                       'Watch weekly sermons, Bible teachings, and worship sessions in English and Kiswahili on our official YouTube channel.'}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs text-slate-500">
+              <div className="mt-5 pt-4 border-t border-[#B8BCC1]/40 flex items-center justify-between">
+                <span className="text-xs font-medium text-[#3086BA]">
                   {latestSermon?.speaker || 'Rev. Dr. Sako Mayrick'}
                 </span>
                 <a
                   href={youtubeChannelUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm font-bold text-[#9E720A] hover:underline"
+                  className="inline-flex items-center gap-1 text-sm font-bold text-[#ED2027] hover:underline"
                 >
                   <span>{lang === 'sw' ? 'Mahubiri Zaidi' : 'More Sermons'}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -351,21 +353,21 @@ export default async function HomePage({
             {/* Success Online Radio Card */}
             <div
               id="radio"
-              className="flex flex-col justify-between rounded-2xl bg-gradient-to-br from-[#0B1F3A] via-[#102A4C] to-[#183B6B] p-6 sm:p-8 text-white shadow-lg"
+              className="flex flex-col justify-between rounded-2xl bg-gradient-to-br from-[#0B5190] to-[#3086BA] p-6 sm:p-8 text-[#FFFFFF] shadow-lg"
             >
               <div className="space-y-5">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#D4A017]/20 px-3 py-1 text-xs font-bold text-[#F5D061]">
-                  <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#ED2027]/25 px-3 py-1 text-xs font-bold text-[#FFFFFF]">
+                  <span className="h-2 w-2 rounded-full bg-[#F7E31D] animate-pulse" />
                   <span>24/7 LIVE STREAM</span>
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#D4A017] text-[#08172C] shadow-lg">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#F7E31D] text-[#0B5190] shadow-lg">
                     <Radio className="h-8 w-8" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-extrabold">Success Online Radio</h3>
-                    <p className="text-sm text-slate-300">
+                    <p className="text-sm text-[#FFFFFF]/85">
                       {lang === 'sw'
                         ? 'Redio ya Injili masaa 24/7 — Success of Christ Ministries'
                         : '24/7 Gospel Internet Radio — Success of Christ Ministries'}
@@ -373,7 +375,7 @@ export default async function HomePage({
                   </div>
                 </div>
 
-                <p className="text-sm leading-relaxed text-slate-200">
+                <p className="text-sm leading-relaxed text-[#FFFFFF]/90">
                   {lang === 'sw'
                     ? 'Sikiliza muziki wa injili, mafundisho ya Neno la Mungu, na maombi mubashara popote ulipo duniani. Kichezaji chetu kinaendelea kucheza unapoendelea kuvinjari tovuti.'
                     : 'Stream uplifting gospel music, biblical teachings, and live prayer sessions worldwide. Tap Listen Live below — the persistent player keeps playing while you browse the website.'}
@@ -389,7 +391,7 @@ export default async function HomePage({
                     href="https://onlineradiobox.com/tz/success/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-4 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#FFFFFF]/40 px-4 py-3.5 text-sm font-semibold text-[#FFFFFF] hover:bg-[#FFFFFF]/15 transition"
                   >
                     <span>OnlineRadioBox</span>
                     <ExternalLink className="h-4 w-4" />
@@ -397,7 +399,7 @@ export default async function HomePage({
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-white/15 pt-4 text-xs text-slate-300">
+              <div className="mt-6 border-t border-[#FFFFFF]/20 pt-4 text-xs text-[#FFFFFF]/80">
                 onlineradiobox.com/tz/success · English &amp; Kiswahili Programming
               </div>
             </div>
@@ -421,13 +423,13 @@ export default async function HomePage({
       />
 
       {/* MINISTRIES PHOTO TILES (Cornerstone Houston Pattern) */}
-      <section id="ministries" className="py-14 sm:py-20">
+      <section id="ministries" className="bg-[#FFFFFF] py-14 sm:py-20">
         <div className="container mx-auto">
           <div className="mb-10 max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#9E720A]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#3086BA]">
               {lang === 'sw' ? 'Huduma Zetu' : 'Get Involved'}
             </p>
-            <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#0B1F3A]">
+            <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#0B5190]">
               {lang === 'sw' ? 'Huduma kwa Kila Kizazi' : 'Ministries for the Whole Family'}
             </h2>
           </div>
@@ -452,7 +454,7 @@ export default async function HomePage({
               return (
                 <div
                   key={'id' in m ? m.id : m.name}
-                  className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-2xl bg-[#0B1F3A] p-5 text-white shadow-md"
+                  className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-2xl bg-[#0B5190] p-5 text-[#FFFFFF] shadow-md"
                 >
                   <img
                     src={imgUrl}
@@ -460,11 +462,11 @@ export default async function HomePage({
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#08172C] via-[#08172C]/55 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B5190] via-[#0B5190]/55 to-transparent" />
                   <div className="relative z-10">
-                    <h3 className="text-lg font-bold text-white">{title}</h3>
+                    <h3 className="text-lg font-bold text-[#FFFFFF]">{title}</h3>
                     {summary && (
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-200 line-clamp-3">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#FFFFFF]/85 line-clamp-3">
                         {summary}
                       </p>
                     )}
@@ -477,13 +479,13 @@ export default async function HomePage({
       </section>
 
       {/* PLAN YOUR VISIT & CAMPUSES (Dodoma HQ + Dar es Salaam + 2027 Expansion) */}
-      <section id="visit" className="bg-slate-50 py-14 sm:py-20">
+      <section id="visit" className="bg-[#B8BCC1]/15 py-14 sm:py-20">
         <div className="container mx-auto">
           <div className="mb-10 max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#9E720A]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
               {lang === 'sw' ? 'Panga Kutembelea' : 'Plan Your Visit'}
             </p>
-            <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#0B1F3A]">
+            <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#0B5190]">
               {lang === 'sw' ? 'Matawi Yetu & Nyakati za Ibada' : 'Our Campuses & Service Times'}
             </h2>
           </div>
@@ -497,31 +499,31 @@ export default async function HomePage({
               return (
                 <div
                   key={b.id}
-                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                  className="overflow-hidden rounded-2xl border border-[#B8BCC1]/50 bg-[#FFFFFF] shadow-sm"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1F3A]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B5190]">
                     <img
                       src={imgUrl}
                       alt={b.name}
                       loading="lazy"
                       className="h-full w-full object-cover"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-[#08172C]/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F5D061]">
+                    <span className="absolute left-4 top-4 rounded-full bg-[#0B5190]/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F7E31D]">
                       {b.status}
                     </span>
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-[#0B1F3A]">{b.name}</h3>
-                    <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600">
-                      <MapPin className="h-4 w-4 text-[#9E720A] shrink-0" />
+                    <h3 className="text-xl font-bold text-[#0B5190]">{b.name}</h3>
+                    <p className="mt-1 flex items-center gap-1.5 text-sm text-[#0B5190]/80">
+                      <MapPin className="h-4 w-4 text-[#ED2027] shrink-0" />
                       <span>{b.address || b.city}</span>
                     </p>
                     {b.serviceTimes && b.serviceTimes.length > 0 && (
-                      <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
+                      <ul className="mt-4 space-y-1.5 border-t border-[#B8BCC1]/40 pt-3 text-xs text-[#0B5190]/80">
                         {b.serviceTimes.map((st, sIdx) => (
                           <li key={sIdx} className="flex items-center gap-1.5">
-                            <Clock className="h-3.5 w-3.5 text-[#0B1F3A] shrink-0" />
-                            <span className="capitalize font-semibold text-slate-800">{st.day}:</span>
+                            <Clock className="h-3.5 w-3.5 text-[#3086BA] shrink-0" />
+                            <span className="capitalize font-semibold text-[#0B5190]">{st.day}:</span>
                             <span>{st.time}</span>
                           </li>
                         ))}
@@ -536,12 +538,12 @@ export default async function HomePage({
       </section>
 
       {/* ONLINE GIVING (Tanzania Mobile Money + Cards + Bank Transfer) */}
-      <section id="give" className="py-14 sm:py-20">
+      <section id="give" className="bg-[#FFFFFF] py-14 sm:py-20">
         <div className="container mx-auto">
-          <div className="rounded-3xl bg-gradient-to-r from-[#0B1F3A] to-[#153560] p-8 sm:p-12 text-white shadow-xl">
+          <div className="rounded-3xl bg-gradient-to-r from-[#0B5190] to-[#3086BA] p-8 sm:p-12 text-[#FFFFFF] shadow-xl">
             <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
               <div className="space-y-4">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#F5D061]">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#F7E31D]">
                   {lang === 'sw' ? 'Utoaji na Sadaka Mtandaoni' : 'Online Giving'}
                 </p>
                 <h2 className="text-3xl sm:text-4xl font-extrabold">
@@ -549,7 +551,7 @@ export default async function HomePage({
                     ? 'Shiriki Nasi Kueneza Injili'
                     : 'Partner With Us in Spreading the Gospel'}
                 </h2>
-                <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+                <p className="text-sm sm:text-base text-[#FFFFFF]/90 leading-relaxed">
                   {lang === 'sw'
                     ? 'Toa zaka, sadaka au mchango wa ujenzi kwa urahisi na usalama kupitia simu ya mkononi (M-Pesa, Mixx by Yas, Airtel Money), kadi ya benki, au uhamisho wa benki.'
                     : 'Give your tithe, offering, or missions gift securely via Tanzanian mobile money, Visa/Mastercard, or direct bank transfer — one-time or recurring.'}
@@ -557,24 +559,24 @@ export default async function HomePage({
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-                  <Smartphone className="mb-2 h-6 w-6 text-[#F5D061]" />
+                <div className="rounded-2xl border border-[#FFFFFF]/25 bg-[#FFFFFF]/10 p-4">
+                  <Smartphone className="mb-2 h-6 w-6 text-[#F7E31D]" />
                   <div className="font-bold text-sm">Mobile Money</div>
-                  <p className="mt-1 text-xs text-slate-300">
+                  <p className="mt-1 text-xs text-[#FFFFFF]/85">
                     M-Pesa · Mixx by Yas · Airtel Money
                   </p>
                 </div>
-                <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-                  <CreditCard className="mb-2 h-6 w-6 text-[#F5D061]" />
+                <div className="rounded-2xl border border-[#FFFFFF]/25 bg-[#FFFFFF]/10 p-4">
+                  <CreditCard className="mb-2 h-6 w-6 text-[#F7E31D]" />
                   <div className="font-bold text-sm">Card Payments</div>
-                  <p className="mt-1 text-xs text-slate-300">
+                  <p className="mt-1 text-xs text-[#FFFFFF]/85">
                     Visa &amp; Mastercard (One-time / Monthly)
                   </p>
                 </div>
-                <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
-                  <Landmark className="mb-2 h-6 w-6 text-[#F5D061]" />
+                <div className="rounded-2xl border border-[#FFFFFF]/25 bg-[#FFFFFF]/10 p-4">
+                  <Landmark className="mb-2 h-6 w-6 text-[#F7E31D]" />
                   <div className="font-bold text-sm">Bank Transfer</div>
-                  <p className="mt-1 text-xs text-slate-300">
+                  <p className="mt-1 text-xs text-[#FFFFFF]/85">
                     {settings?.bankTransferDetails?.bankName
                       ? `${settings.bankTransferDetails.bankName} — ${settings.bankTransferDetails.accountNumber || ''}`
                       : 'Success of Christ Church'}
@@ -587,23 +589,23 @@ export default async function HomePage({
       </section>
 
       {/* ZONE 6: CONNECTION CARD & PRAYER REQUESTS */}
-      <section id="connect" className="bg-[#0B1F3A] py-14 sm:py-20 text-white">
+      <section id="connect" className="bg-[#0B5190] py-14 sm:py-20 text-[#FFFFFF]">
         <div className="container mx-auto grid gap-10 lg:grid-cols-5 lg:items-start">
           <div className="lg:col-span-2 space-y-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#F5D061]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#F7E31D]">
               {lang === 'sw' ? 'Kadi ya Mawasiliano & Maombi' : 'Connection Card & Prayer'}
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold">
               {lang === 'sw' ? 'Tungependa Kukusalimia' : "We'd Love to Say Hi"}
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#FFFFFF]/85 leading-relaxed">
               {lang === 'sw'
                 ? 'Una ombi la maombi, ushuhuda, au unapanga kututembelea Jumapili hii? Jaza fomu hii na ujumbe wako utaenda moja kwa moja kwenye mfumo salama wa kanisa.'
                 : 'Have a prayer request, planning your first visit, or want to connect with a ministry? Send us a note — submissions are saved directly in our secure church CMS.'}
             </p>
           </div>
 
-          <div className="lg:col-span-3 rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-8 backdrop-blur-sm">
+          <div className="lg:col-span-3 rounded-2xl border border-[#3086BA]/60 bg-[#3086BA]/20 p-6 sm:p-8 backdrop-blur-sm">
             <ConnectionCardForm lang={lang} />
           </div>
         </div>

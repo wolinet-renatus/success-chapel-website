@@ -126,7 +126,7 @@ export function RadioProvider({
         <div
           role="region"
           aria-label="Success Online Radio Player"
-          className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#D4A017]/40 bg-[#08172C]/95 text-white shadow-2xl backdrop-blur-md"
+          className="fixed bottom-0 left-0 right-0 z-50 border-t-2 border-[#ED8D37] bg-[#0B5190]/98 text-[#FFFFFF] shadow-2xl backdrop-blur-md"
         >
           <div className="container mx-auto flex flex-wrap items-center justify-between gap-3 py-3">
             <div className="flex items-center gap-3 min-w-0">
@@ -134,16 +134,16 @@ export function RadioProvider({
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? 'Pause Success Online Radio' : 'Play Success Online Radio'}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#D4A017] text-[#08172C] shadow hover:bg-[#E8B838] transition"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F7E31D] text-[#0B5190] shadow hover:bg-[#ED8D37] hover:text-[#FFFFFF] transition"
               >
                 {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ml-0.5" />}
               </button>
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-red-600/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-red-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ED2027]/25 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
                     <span
-                      className={`h-2 w-2 rounded-full bg-red-500 ${isPlaying ? 'animate-pulse' : ''}`}
+                      className={`h-2 w-2 rounded-full bg-[#ED2027] ${isPlaying ? 'animate-pulse' : ''}`}
                     />
                     24/7 Live
                   </span>
@@ -151,7 +151,7 @@ export function RadioProvider({
                     {config.stationName}
                   </span>
                 </div>
-                <p className="truncate text-xs text-slate-300">
+                <p className="truncate text-xs text-[#FFFFFF]/80">
                   {statusMessage || config.tagline}
                 </p>
               </div>
@@ -163,7 +163,7 @@ export function RadioProvider({
                   type="button"
                   onClick={toggleMute}
                   aria-label={isMuted ? 'Unmute radio' : 'Mute radio'}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-200 hover:bg-white/10 transition"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#3086BA] transition"
                 >
                   {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
                 </button>
@@ -173,7 +173,7 @@ export function RadioProvider({
                 href={config.onlineRadioBoxUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4A017]/40 bg-[#D4A017]/10 px-3 py-2 text-xs font-medium text-[#F5D061] hover:bg-[#D4A017]/20 transition"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#F7E31D]/60 bg-[#3086BA]/40 px-3 py-2 text-xs font-semibold text-[#F7E31D] hover:bg-[#3086BA] transition"
               >
                 <Radio className="h-3.5 w-3.5" />
                 <span>OnlineRadioBox</span>
@@ -184,7 +184,7 @@ export function RadioProvider({
                 type="button"
                 onClick={closeBar}
                 aria-label="Close radio player"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white transition"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#B8BCC1] hover:bg-[#3086BA]/40 hover:text-[#FFFFFF] transition"
               >
                 <X className="h-4 w-4" />
               </button>

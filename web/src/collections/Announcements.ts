@@ -8,7 +8,9 @@ export const Announcements: CollectionConfig = {
   admin: {
     group: 'Church Content',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'priority', 'publishAt', 'expiresAt'],
+    defaultColumns: ['title', 'priority', 'branch', 'publishAt', 'expiresAt'],
+    description:
+      'Publish church notices and urgent announcements across all branches or a specific campus.',
   },
   access: {
     read: anyone,
@@ -17,45 +19,67 @@ export const Announcements: CollectionConfig = {
     delete: isAdmin,
   },
   fields: [
+    // Sidebar Controls
+    {
+      name: 'priority',
+      type: 'select',
+      defaultValue: 'normal',
+      label: 'Notice Priority',
+      options: [
+        { label: 'Normal Notice', value: 'normal' },
+        { label: 'Urgent / Homepage Banner', value: 'urgent' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description: 'Urgent notices are highlighted prominently for visitors.',
+      },
+    },
+    {
+      name: 'branch',
+      type: 'relationship',
+      relationTo: 'church-branches',
+      label: 'Target Campus (Optional)',
+      admin: {
+        position: 'sidebar',
+        description: 'Leave blank to display across all Success Chapel branches.',
+      },
+    },
+    {
+      name: 'publishAt',
+      type: 'date',
+      label: 'Publish Date',
+      admin: {
+        position: 'sidebar',
+        date: { pickerAppearance: 'dayAndTime' },
+      },
+    },
+    {
+      name: 'expiresAt',
+      type: 'date',
+      label: 'Expiry Date (Auto-hide)',
+      admin: {
+        position: 'sidebar',
+        date: { pickerAppearance: 'dayAndTime' },
+      },
+    },
+
+    // Main Content
     {
       name: 'title',
       type: 'text',
       required: true,
       localized: true,
+      label: 'Announcement Headline',
+      admin: {
+        placeholder: 'e.g. Fasting & Prayer Week Begins This Monday',
+      },
     },
     {
       name: 'body',
       type: 'richText',
       required: true,
       localized: true,
-    },
-    {
-      name: 'priority',
-      type: 'select',
-      defaultValue: 'normal',
-      options: [
-        { label: 'Normal', value: 'normal' },
-        { label: 'Urgent / Banner', value: 'urgent' },
-      ],
-      admin: { position: 'sidebar' },
-    },
-    {
-      name: 'branch',
-      type: 'relationship',
-      relationTo: 'church-branches',
-      admin: {
-        description: 'Leave blank to display across all branches.',
-      },
-    },
-    {
-      name: 'publishAt',
-      type: 'date',
-      admin: { position: 'sidebar' },
-    },
-    {
-      name: 'expiresAt',
-      type: 'date',
-      admin: { position: 'sidebar' },
+      label: 'Announcement Message',
     },
   ],
 }

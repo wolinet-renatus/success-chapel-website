@@ -41,18 +41,18 @@ export default async function RadioPage({
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
-      <section className="relative overflow-hidden bg-[#0B1F3A] py-16 text-white">
+      <section className="relative overflow-hidden bg-[#0B5190] py-16 text-white">
         <img
           src="/images/church/hero-prayer.jpg"
           alt="Success Online Radio 24/7"
           className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#08172C]/95 via-[#0B1F3A]/85 to-[#08172C]/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/95 via-[#0B5190]/85 to-[#0B5190]/65" />
 
         <div className="container relative mx-auto space-y-5">
           <Link
             href={lang === 'sw' ? '/?lang=sw' : '/'}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5D061] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E31D] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
@@ -83,7 +83,7 @@ export default async function RadioPage({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition"
             >
-              <Radio className="h-4 w-4 text-[#F5D061]" />
+              <Radio className="h-4 w-4 text-[#F7E31D]" />
               <span>OnlineRadioBox</span>
               <ExternalLink className="h-4 w-4" />
             </a>
@@ -94,10 +94,10 @@ export default async function RadioPage({
       {/* Weekly Program Schedule */}
       <section className="container mx-auto mt-12">
         <div className="mb-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#9E720A]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
             {lang === 'sw' ? 'Ratiba ya Vipindi' : 'Programme Highlights'}
           </p>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B1F3A]">
+          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B5190]">
             {lang === 'sw' ? 'Vipindi vya Wiki' : 'Weekly Broadcast Schedule (EAT)'}
           </h2>
         </div>
@@ -108,12 +108,12 @@ export default async function RadioPage({
               key={idx}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1F3A]/10 px-3 py-1 text-xs font-bold text-[#0B1F3A]">
-                <Clock className="h-3.5 w-3.5 text-[#9E720A]" />
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0B5190]/10 px-3 py-1 text-xs font-bold text-[#0B5190]">
+                <Clock className="h-3.5 w-3.5 text-[#ED8D37]" />
                 <span>{item.day}</span>
               </div>
-              <h3 className="mt-3 text-lg font-bold text-[#0B1F3A]">{item.programName}</h3>
-              <p className="mt-1 text-sm font-medium text-[#9E720A]">{item.timeRange}</p>
+              <h3 className="mt-3 text-lg font-bold text-[#0B5190]">{item.programName}</h3>
+              <p className="mt-1 text-sm font-medium text-[#ED8D37]">{item.timeRange}</p>
               {item.host && <p className="mt-2 text-xs text-slate-500">Host: {item.host}</p>}
             </div>
           ))}

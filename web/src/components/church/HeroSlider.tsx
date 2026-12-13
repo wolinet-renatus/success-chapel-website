@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { ChevronLeft, ChevronRight, Heart, MapPin, Youtube } from 'lucide-react'
 import { RadioListenButton } from './RadioListenButton'
 
@@ -88,7 +89,7 @@ export function HeroSlider({
 
   return (
     <section
-      className="relative overflow-hidden bg-[#08172C] text-white"
+      className="relative overflow-hidden bg-[#0B5190] text-[#FFFFFF]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-label="Success Chapel Featured Highlights"
@@ -100,28 +101,28 @@ export function HeroSlider({
           src={s.image}
           alt={s.alt}
           className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
-            idx === active ? 'opacity-50' : 'opacity-0 pointer-events-none'
+            idx === active ? 'opacity-45' : 'opacity-0 pointer-events-none'
           }`}
         />
       ))}
 
-      <div className="absolute inset-0 bg-gradient-to-r from-[#08172C]/92 via-[#0B1F3A]/72 to-[#08172C]/45" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/92 via-[#0B5190]/72 to-[#3086BA]/45" />
 
       <div className="container relative mx-auto py-16 sm:py-24 lg:py-32">
         <div className="max-w-3xl space-y-6">
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#D4A017]/50 bg-[#08172C]/75 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#F5D061] backdrop-blur-sm">
-            <MapPin className="h-4 w-4 shrink-0" />
+          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#F7E31D]/60 bg-[#0B5190]/80 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#F7E31D] backdrop-blur-sm">
+            <MapPin className="h-4 w-4 shrink-0 text-[#ED8D37]" />
             <span>{lang === 'sw' ? slide.badgeSw : slide.badgeEn}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06]">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-[#FFFFFF]">
             {lang === 'sw' ? slide.titleSw : slide.titleEn}{' '}
-            <span className="text-[#F5D061]">
+            <span className="text-[#F7E31D]">
               {lang === 'sw' ? slide.highlightSw : slide.highlightEn}
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-100 max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg text-[#FFFFFF]/90 max-w-2xl leading-relaxed">
             {active === 0 && customTagline
               ? customTagline
               : lang === 'sw'
@@ -129,13 +130,13 @@ export function HeroSlider({
                 : slide.subtitleEn}
           </p>
 
-          {/* Primary Mobile-First CTAs */}
+          {/* Primary Mobile-First CTAs (Logo Palette Only) */}
           <div className="flex flex-wrap gap-3 pt-2">
             <a
               href={youtubeChannelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D4A017] px-5 py-3.5 text-sm sm:text-base font-bold text-[#08172C] shadow-lg hover:bg-[#E8B838] transition"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ED2027] px-5 py-3.5 text-sm sm:text-base font-bold text-[#FFFFFF] shadow-lg hover:bg-[#ED8D37] transition"
             >
               <Youtube className="h-5 w-5" />
               <span>{lang === 'sw' ? 'Tazama Mahubiri' : 'Watch Live'}</span>
@@ -148,19 +149,19 @@ export function HeroSlider({
 
             <a
               href="#visit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/35 bg-[#08172C]/55 px-5 py-3.5 text-sm sm:text-base font-bold text-white backdrop-blur-sm hover:bg-white/20 transition"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#FFFFFF]/40 bg-[#0B5190]/55 px-5 py-3.5 text-sm sm:text-base font-bold text-[#FFFFFF] backdrop-blur-sm hover:bg-[#3086BA]/60 transition"
             >
-              <MapPin className="h-4 w-4 text-[#F5D061]" />
+              <MapPin className="h-4 w-4 text-[#F7E31D]" />
               <span>{lang === 'sw' ? 'Panga Kutembelea' : 'Plan Your Visit'}</span>
             </a>
 
-            <a
-              href="#give"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D4A017]/60 bg-[#D4A017]/20 px-5 py-3.5 text-sm sm:text-base font-bold text-[#F5D061] hover:bg-[#D4A017]/30 transition"
+            <Link
+              href={lang === 'sw' ? '/give?lang=sw' : '/give'}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F7E31D] px-5 py-3.5 text-sm sm:text-base font-extrabold text-[#0B5190] shadow-md hover:bg-[#ED8D37] hover:text-[#FFFFFF] transition"
             >
-              <Heart className="h-4 w-4" />
+              <Heart className="h-4 w-4 fill-current" />
               <span>{lang === 'sw' ? 'Toa Sadaka' : 'Give'}</span>
-            </a>
+            </Link>
           </div>
 
           {/* Slider Controls */}
@@ -173,7 +174,9 @@ export function HeroSlider({
                   onClick={() => setActive(idx)}
                   aria-label={`Go to slide ${idx + 1}`}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
-                    idx === active ? 'w-10 bg-[#D4A017]' : 'w-2.5 bg-white/40 hover:bg-white/70'
+                    idx === active
+                      ? 'w-10 bg-[#F7E31D]'
+                      : 'w-2.5 bg-[#FFFFFF]/45 hover:bg-[#FFFFFF]/80'
                   }`}
                 />
               ))}
@@ -184,7 +187,7 @@ export function HeroSlider({
                 type="button"
                 onClick={prevSlide}
                 aria-label="Previous hero slide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#08172C]/60 text-white hover:bg-white/20 transition cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#FFFFFF]/35 bg-[#0B5190]/70 text-[#FFFFFF] hover:bg-[#3086BA] transition cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -192,7 +195,7 @@ export function HeroSlider({
                 type="button"
                 onClick={nextSlide}
                 aria-label="Next hero slide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#08172C]/60 text-white hover:bg-white/20 transition cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#FFFFFF]/35 bg-[#0B5190]/70 text-[#FFFFFF] hover:bg-[#3086BA] transition cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>

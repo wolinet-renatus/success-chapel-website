@@ -434,14 +434,16 @@ export interface Category {
   createdAt: string;
 }
 /**
+ * Manage Success Chapel staff accounts and role-based access permissions.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
   name: string;
-  role: 'admin' | 'editor' | 'author';
   phone?: string | null;
+  role: 'admin' | 'editor' | 'author';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -796,18 +798,29 @@ export interface Form {
   createdAt: string;
 }
 /**
+ * Manage Dodoma Headquarters, Dar es Salaam Branch, and planned 2027 campuses.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "church-branches".
  */
 export interface ChurchBranch {
   id: number;
-  name: string;
-  slug: string;
+  /**
+   * Controls how this campus appears on the Visit & Branches section.
+   */
   status: 'headquarters' | 'active' | 'planned';
+  /**
+   * Auto-generated from Branch Name if left blank.
+   */
+  slug: string;
+  /**
+   * Displayed on the Homepage Campuses card (16:9 landscape recommended).
+   */
+  heroImage?: (number | null) | Media;
+  name: string;
   city: string;
   address: string;
-  googleMapsUrl?: string | null;
-  googleMapsEmbedUrl?: string | null;
+  campusPastor?: string | null;
   serviceTimes?:
     | {
         day: 'sunday' | 'wednesday' | 'friday' | 'other';
@@ -816,11 +829,11 @@ export interface ChurchBranch {
         id?: string | null;
       }[]
     | null;
-  campusPastor?: string | null;
   phone?: string | null;
   whatsapp?: string | null;
   email?: string | null;
-  heroImage?: (number | null) | Media;
+  googleMapsUrl?: string | null;
+  googleMapsEmbedUrl?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -850,13 +863,26 @@ export interface Sermon {
   createdAt: string;
 }
 /**
+ * Create and schedule church services, conferences, and outreach events shown in the homepage slider and /events calendar.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
  */
 export interface Event {
   id: number;
-  title: string;
+  /**
+   * Uncheck to show only on the full /events calendar.
+   */
+  isFeatured?: boolean | null;
+  /**
+   * Auto-generated from Event Title if left blank.
+   */
   slug: string;
+  /**
+   * Landscape 16:9 photo for the event card.
+   */
+  coverImage?: (number | null) | Media;
+  title: string;
   startDate: string;
   endDate?: string | null;
   branch?: (number | null) | ChurchBranch;
@@ -876,9 +902,10 @@ export interface Event {
     };
     [k: string]: unknown;
   } | null;
-  coverImage?: (number | null) | Media;
+  /**
+   * Leave blank if no advance registration is required.
+   */
   registrationUrl?: string | null;
-  isFeatured?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -914,11 +941,23 @@ export interface Ministry {
   createdAt: string;
 }
 /**
+ * Publish church notices and urgent announcements across all branches or a specific campus.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "announcements".
  */
 export interface Announcement {
   id: number;
+  /**
+   * Urgent notices are highlighted prominently for visitors.
+   */
+  priority?: ('normal' | 'urgent') | null;
+  /**
+   * Leave blank to display across all Success Chapel branches.
+   */
+  branch?: (number | null) | ChurchBranch;
+  publishAt?: string | null;
+  expiresAt?: string | null;
   title: string;
   body: {
     root: {
@@ -935,13 +974,6 @@ export interface Announcement {
     };
     [k: string]: unknown;
   };
-  priority?: ('normal' | 'urgent') | null;
-  /**
-   * Leave blank to display across all branches.
-   */
-  branch?: (number | null) | ChurchBranch;
-  publishAt?: string | null;
-  expiresAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -975,26 +1007,32 @@ export interface Testimony {
   createdAt: string;
 }
 /**
- * Strictly confidential giving and payment reconciliation records (ToR Sec. 11).
+ * Confidential giving ledger and payment reconciliation records (M-Pesa, Mixx by Yas, Airtel Money, Card & Bank Transfer).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "giving-records".
  */
 export interface GivingRecord {
   id: number;
+  /**
+   * Updated automatically by payment gateway webhook or manually during bank reconciliation.
+   */
+  status: 'pending' | 'completed' | 'failed' | 'refunded';
+  /**
+   * Unique gateway or bank transfer reference.
+   */
   reference: string;
-  provider: 'selcom' | 'pesapal' | 'clickpesa' | 'azampay' | 'bank_transfer';
-  channel: 'mpesa' | 'mixx_by_yas' | 'airtel_money' | 'card' | 'bank';
   amount: number;
   currency: 'TZS' | 'USD';
-  frequency?: ('one_time' | 'monthly') | null;
+  provider: 'selcom' | 'pesapal' | 'clickpesa' | 'azampay' | 'bank_transfer';
+  channel: 'mpesa' | 'mixx_by_yas' | 'airtel_money' | 'card' | 'bank';
   fund?: ('tithe' | 'offering' | 'missions' | 'building' | 'thanksgiving') | null;
+  frequency?: ('one_time' | 'monthly') | null;
   donorName?: string | null;
   donorPhone?: string | null;
   donorEmail?: string | null;
-  status: 'pending' | 'completed' | 'failed' | 'refunded';
   /**
-   * Raw gateway webhook payload for audit & reconciliation.
+   * Automatically populated when a live payment gateway webhook confirms this record.
    */
   rawWebhookPayload?:
     | {
@@ -1598,8 +1636,8 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
-  role?: T;
   phone?: T;
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -1623,13 +1661,13 @@ export interface UsersSelect<T extends boolean = true> {
  * via the `definition` "church-branches_select".
  */
 export interface ChurchBranchesSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
   status?: T;
+  slug?: T;
+  heroImage?: T;
+  name?: T;
   city?: T;
   address?: T;
-  googleMapsUrl?: T;
-  googleMapsEmbedUrl?: T;
+  campusPastor?: T;
   serviceTimes?:
     | T
     | {
@@ -1638,11 +1676,11 @@ export interface ChurchBranchesSelect<T extends boolean = true> {
         label?: T;
         id?: T;
       };
-  campusPastor?: T;
   phone?: T;
   whatsapp?: T;
   email?: T;
-  heroImage?: T;
+  googleMapsUrl?: T;
+  googleMapsEmbedUrl?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1672,16 +1710,16 @@ export interface SermonsSelect<T extends boolean = true> {
  * via the `definition` "events_select".
  */
 export interface EventsSelect<T extends boolean = true> {
-  title?: T;
+  isFeatured?: T;
   slug?: T;
+  coverImage?: T;
+  title?: T;
   startDate?: T;
   endDate?: T;
   branch?: T;
   locationText?: T;
   description?: T;
-  coverImage?: T;
   registrationUrl?: T;
-  isFeatured?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1706,12 +1744,12 @@ export interface MinistriesSelect<T extends boolean = true> {
  * via the `definition` "announcements_select".
  */
 export interface AnnouncementsSelect<T extends boolean = true> {
-  title?: T;
-  body?: T;
   priority?: T;
   branch?: T;
   publishAt?: T;
   expiresAt?: T;
+  title?: T;
+  body?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1747,17 +1785,17 @@ export interface TestimoniesSelect<T extends boolean = true> {
  * via the `definition` "giving-records_select".
  */
 export interface GivingRecordsSelect<T extends boolean = true> {
+  status?: T;
   reference?: T;
-  provider?: T;
-  channel?: T;
   amount?: T;
   currency?: T;
-  frequency?: T;
+  provider?: T;
+  channel?: T;
   fund?: T;
+  frequency?: T;
   donorName?: T;
   donorPhone?: T;
   donorEmail?: T;
-  status?: T;
   rawWebhookPayload?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2096,16 +2134,45 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
+ * Central sitewide configuration for Success Chapel: identity, About/Vision/Mission, Pillars & Statement of Faith, Pastor Welcome, Giving Projects, and Contacts.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "church-settings".
  */
 export interface ChurchSetting {
   id: number;
   churchName: string;
+  registrationInfo?: string | null;
   tagline?: string | null;
+  aboutStory?: string | null;
+  visionText?: string | null;
+  missionText?: string | null;
+  communityOverview?: string | null;
+  pillarsOfFaith?:
+    | {
+        title: string;
+        scripture: string;
+        id?: string | null;
+      }[]
+    | null;
+  statementOfFaith?:
+    | {
+        heading: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  legalStatusSummary?: string | null;
+  ministryObjectives?:
+    | {
+        objective: string;
+        id?: string | null;
+      }[]
+    | null;
   pastorWelcome?: {
     pastorName?: string | null;
     greetingHeading?: string | null;
+    greetingSummary?: string | null;
     greetingText?: {
       root: {
         type: string;
@@ -2127,12 +2194,19 @@ export interface ChurchSetting {
   livestream?: {
     youtubeChannelUrl?: string | null;
     /**
-     * Used for zero-quota RSS sermon sync and livestream detection.
+     * Used for zero-quota RSS sermon sync.
      */
     youtubeChannelId?: string | null;
     isLiveNow?: boolean | null;
     liveStreamUrl?: string | null;
   };
+  givingProjects?:
+    | {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
   bankTransferDetails?: {
     bankName?: string | null;
     accountName?: string | null;
@@ -2140,18 +2214,18 @@ export interface ChurchSetting {
     swiftCode?: string | null;
     branchName?: string | null;
   };
+  primaryContact?: {
+    phone?: string | null;
+    whatsappNumber?: string | null;
+    email?: string | null;
+    address?: string | null;
+  };
   socialLinks?: {
     facebook?: string | null;
     instagram?: string | null;
     youtube?: string | null;
     whatsapp?: string | null;
     tiktok?: string | null;
-  };
-  primaryContact?: {
-    phone?: string | null;
-    whatsappNumber?: string | null;
-    email?: string | null;
-    address?: string | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2236,12 +2310,39 @@ export interface FooterSelect<T extends boolean = true> {
  */
 export interface ChurchSettingsSelect<T extends boolean = true> {
   churchName?: T;
+  registrationInfo?: T;
   tagline?: T;
+  aboutStory?: T;
+  visionText?: T;
+  missionText?: T;
+  communityOverview?: T;
+  pillarsOfFaith?:
+    | T
+    | {
+        title?: T;
+        scripture?: T;
+        id?: T;
+      };
+  statementOfFaith?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        id?: T;
+      };
+  legalStatusSummary?: T;
+  ministryObjectives?:
+    | T
+    | {
+        objective?: T;
+        id?: T;
+      };
   pastorWelcome?:
     | T
     | {
         pastorName?: T;
         greetingHeading?: T;
+        greetingSummary?: T;
         greetingText?: T;
         welcomeVideoUrl?: T;
         pastorPhoto?: T;
@@ -2254,6 +2355,13 @@ export interface ChurchSettingsSelect<T extends boolean = true> {
         isLiveNow?: T;
         liveStreamUrl?: T;
       };
+  givingProjects?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
   bankTransferDetails?:
     | T
     | {
@@ -2263,6 +2371,14 @@ export interface ChurchSettingsSelect<T extends boolean = true> {
         swiftCode?: T;
         branchName?: T;
       };
+  primaryContact?:
+    | T
+    | {
+        phone?: T;
+        whatsappNumber?: T;
+        email?: T;
+        address?: T;
+      };
   socialLinks?:
     | T
     | {
@@ -2271,14 +2387,6 @@ export interface ChurchSettingsSelect<T extends boolean = true> {
         youtube?: T;
         whatsapp?: T;
         tiktok?: T;
-      };
-  primaryContact?:
-    | T
-    | {
-        phone?: T;
-        whatsappNumber?: T;
-        email?: T;
-        address?: T;
       };
   updatedAt?: T;
   createdAt?: T;

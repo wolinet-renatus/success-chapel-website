@@ -8,8 +8,12 @@ import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 
 import { AdminBar } from '@/components/AdminBar'
-import { ChurchFooter } from '@/components/church/ChurchFooter'
-import { ChurchHeader } from '@/components/church/ChurchHeader'
+import {
+  ChurchFooter,
+  type FooterBranchItem,
+  type FooterChurchData,
+} from '@/components/church/ChurchFooter'
+import { ChurchHeader, type CmsNavItem } from '@/components/church/ChurchHeader'
 import { RadioProvider, type RadioConfig } from '@/components/church/RadioProvider'
 import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
@@ -18,8 +22,48 @@ import { draftMode } from 'next/headers'
 import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
 
-async function getRadioConfig(): Promise<RadioConfig> {
-  const fallback: RadioConfig = {
+type RawNavItem = {
+  link?: {
+    type?: 'reference' | 'custom' | null
+    url?: string | null
+    label?: string | null
+    newTab?: boolean | null
+    reference?: {
+      relationTo?: string
+      value?: { slug?: string | null } | string | number | null
+    } | null
+  } | null
+}
+
+function normalizeNavItems(items?: RawNavItem[] | null): CmsNavItem[] {
+  if (!Array.isArray(items)) return []
+  const out: CmsNavItem[] = []
+  for (const item of items) {
+    const link = item?.link
+    if (!link?.label) continue
+    let url = link.url || ''
+    if (
+      link.type === 'reference' &&
+      link.reference?.value &&
+      typeof link.reference.value === 'object'
+    ) {
+      const slug = link.reference.value.slug
+      if (slug) {
+        url = link.reference.relationTo === 'posts' ? `/posts/${slug}` : `/${slug}`
+      }
+    }
+    if (!url) continue
+    out.push({
+      label: link.label,
+      url,
+      newTab: Boolean(link.newTab),
+    })
+  }
+  return out
+}
+
+async function getLayoutCmsData() {
+  const defaultRadio: RadioConfig = {
     stationName: 'Success Online Radio',
     tagline: '24/7 Gospel Radio of Success of Christ Ministries',
     streamUrl: null,
@@ -27,24 +71,98 @@ async function getRadioConfig(): Promise<RadioConfig> {
     isLive: true,
   }
 
+  const emptyChurch = (radio: RadioConfig): FooterChurchData => ({
+    churchName: 'Success of Christ Church (Success Chapel)',
+    tagline: '',
+    registrationInfo: '',
+    visionText: '',
+    youtubeChannelUrl: '',
+    onlineRadioBoxUrl: radio.onlineRadioBoxUrl,
+    radioStationName: radio.stationName,
+  })
+
   try {
     const payload = await getPayload({ config: configPromise })
-    const radio = await payload.findGlobal({ slug: 'radio-settings' })
-    return {
-      stationName: radio.stationName || fallback.stationName,
-      tagline: radio.tagline || fallback.tagline,
+    const [
+      radio,
+      headerEn,
+      headerSw,
+      footerEn,
+      footerSw,
+      settingsEn,
+      settingsSw,
+      branchesEnRes,
+      branchesSwRes,
+    ] = await Promise.all([
+      payload.findGlobal({ slug: 'radio-settings' }),
+      payload.findGlobal({ slug: 'header', locale: 'en', depth: 1 }),
+      payload.findGlobal({ slug: 'header', locale: 'sw', depth: 1 }),
+      payload.findGlobal({ slug: 'footer', locale: 'en', depth: 1 }),
+      payload.findGlobal({ slug: 'footer', locale: 'sw', depth: 1 }),
+      payload.findGlobal({ slug: 'church-settings', locale: 'en', depth: 1 }),
+      payload.findGlobal({ slug: 'church-settings', locale: 'sw', depth: 1 }),
+      payload.find({ collection: 'church-branches', locale: 'en', limit: 4 }),
+      payload.find({ collection: 'church-branches', locale: 'sw', limit: 4 }),
+    ])
+
+    const radioConfig: RadioConfig = {
+      stationName: radio.stationName || defaultRadio.stationName,
+      tagline: radio.tagline || defaultRadio.tagline,
       streamUrl: radio.streamUrl || null,
-      onlineRadioBoxUrl: radio.onlineRadioBoxUrl || fallback.onlineRadioBoxUrl,
+      onlineRadioBoxUrl: radio.onlineRadioBoxUrl || defaultRadio.onlineRadioBoxUrl,
       isLive: radio.isLive ?? true,
     }
+
+    const mapSettings = (s: typeof settingsEn): FooterChurchData => ({
+      churchName: s.churchName || 'Success of Christ Church (Success Chapel)',
+      tagline: s.tagline || '',
+      registrationInfo: s.registrationInfo || '',
+      visionText: s.visionText || '',
+      youtubeChannelUrl: s.livestream?.youtubeChannelUrl || '',
+      onlineRadioBoxUrl: radioConfig.onlineRadioBoxUrl,
+      radioStationName: radioConfig.stationName,
+      contactEmail: s.primaryContact?.email || undefined,
+      contactPhone: s.primaryContact?.phone || undefined,
+    })
+
+    const mapBranches = (docs: typeof branchesEnRes.docs): FooterBranchItem[] =>
+      docs.map((b) => ({
+        id: b.id,
+        name: b.name,
+        address: b.address || b.city,
+        city: b.city,
+        status: b.status || 'active',
+      }))
+
+    return {
+      radioConfig,
+      headerNavEn: normalizeNavItems(headerEn.navItems as RawNavItem[]),
+      headerNavSw: normalizeNavItems(headerSw.navItems as RawNavItem[]),
+      footerNavEn: normalizeNavItems(footerEn.navItems as RawNavItem[]),
+      footerNavSw: normalizeNavItems(footerSw.navItems as RawNavItem[]),
+      churchEn: mapSettings(settingsEn),
+      churchSw: mapSettings(settingsSw),
+      branchesEn: mapBranches(branchesEnRes.docs),
+      branchesSw: mapBranches(branchesSwRes.docs),
+    }
   } catch {
-    return fallback
+    return {
+      radioConfig: defaultRadio,
+      headerNavEn: [],
+      headerNavSw: [],
+      footerNavEn: [],
+      footerNavSw: [],
+      churchEn: emptyChurch(defaultRadio),
+      churchSw: emptyChurch(defaultRadio),
+      branchesEn: [],
+      branchesSw: [],
+    }
   }
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
-  const radioConfig = await getRadioConfig()
+  const cms = await getLayoutCmsData()
 
   return (
     <html
@@ -64,20 +182,29 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="bg-white text-slate-900 antialiased">
         <Providers>
           <InitTheme />
-          <RadioProvider config={radioConfig}>
+          <RadioProvider config={cms.radioConfig}>
             <AdminBar
               adminBarProps={{
                 preview: isEnabled,
               }}
             />
 
-            <Suspense fallback={<div className="h-16 bg-[#0B1F3A]" />}>
-              <ChurchHeader />
+            <Suspense fallback={<div className="h-20 bg-[#FFFFFF] border-b border-[#B8BCC1]/45" />}>
+              <ChurchHeader navItemsEn={cms.headerNavEn} navItemsSw={cms.headerNavSw} />
             </Suspense>
 
             <main>{children}</main>
 
-            <ChurchFooter />
+            <Suspense fallback={<div className="h-40 bg-[#0B5190]" />}>
+              <ChurchFooter
+                navItemsEn={cms.footerNavEn}
+                navItemsSw={cms.footerNavSw}
+                churchEn={cms.churchEn}
+                churchSw={cms.churchSw}
+                branchesEn={cms.branchesEn}
+                branchesSw={cms.branchesSw}
+              />
+            </Suspense>
           </RadioProvider>
         </Providers>
       </body>

@@ -81,17 +81,17 @@ export default async function SermonsPage({
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
       {/* Page Hero */}
-      <section className="relative overflow-hidden bg-[#0B1F3A] py-14 text-white">
+      <section className="relative overflow-hidden bg-[#0B5190] py-14 text-white">
         <img
           src="/images/church/hero-preaching.jpg"
           alt="Success Chapel Sermons Archive"
           className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#08172C]/95 via-[#0B1F3A]/85 to-[#08172C]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/95 via-[#0B5190]/85 to-[#0B5190]/60" />
         <div className="container relative mx-auto space-y-4">
           <Link
             href={lang === 'sw' ? '/?lang=sw' : '/'}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5D061] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E31D] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
@@ -108,7 +108,7 @@ export default async function SermonsPage({
             href={youtubeChannelUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#D4A017] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#08172C] hover:bg-[#E8B838] transition"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#F7E31D] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0B5190] hover:bg-[#ED8D37] transition"
           >
             <Youtube className="h-4 w-4" />
             <span>{lang === 'sw' ? 'Jiunge na YouTube Yetu' : 'Subscribe on YouTube'}</span>
@@ -136,14 +136,14 @@ export default async function SermonsPage({
                   ? 'Tafuta kwa kichwa, andiko au mhubiri...'
                   : 'Search by sermon title, scripture, or speaker...'
               }
-              className="w-full rounded-xl border border-slate-200 pl-10 pr-4 py-2.5 text-sm focus:border-[#D4A017] focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 pl-10 pr-4 py-2.5 text-sm focus:border-[#F7E31D] focus:outline-none"
             />
           </div>
 
           <select
             name="topic"
             defaultValue={topic}
-            className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 focus:border-[#D4A017] focus:outline-none"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 focus:border-[#F7E31D] focus:outline-none"
           >
             {TOPICS.map((t) => (
               <option key={t.value} value={t.value}>
@@ -154,7 +154,7 @@ export default async function SermonsPage({
 
           <button
             type="submit"
-            className="rounded-xl bg-[#0B1F3A] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#153560] transition cursor-pointer"
+            className="rounded-xl bg-[#0B5190] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#3086BA] transition cursor-pointer"
           >
             {lang === 'sw' ? 'Tafuta' : 'Filter'}
           </button>
@@ -165,12 +165,12 @@ export default async function SermonsPage({
       <section className="container mx-auto mt-10">
         {sermons.length === 0 ? (
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-            <p className="font-bold text-[#0B1F3A]">
+            <p className="font-bold text-[#0B5190]">
               {lang === 'sw' ? 'Hakuna mahubiri yaliyopatikana.' : 'No sermons matched your filter.'}
             </p>
             <Link
               href={lang === 'sw' ? '/sermons?lang=sw' : '/sermons'}
-              className="mt-3 inline-block text-sm font-semibold text-[#9E720A] hover:underline"
+              className="mt-3 inline-block text-sm font-semibold text-[#ED8D37] hover:underline"
             >
               {lang === 'sw' ? 'Onyesha mahubiri yote' : 'Show all sermons'}
             </Link>
@@ -187,7 +187,7 @@ export default async function SermonsPage({
                   <div>
                     <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5 text-[#9E720A]" />
+                        <Calendar className="h-3.5 w-3.5 text-[#ED8D37]" />
                         {new Date(s.preachedDate).toLocaleDateString('en-GB', {
                           day: 'numeric',
                           month: 'short',
@@ -196,13 +196,13 @@ export default async function SermonsPage({
                         })}
                       </span>
                       {s.scriptureReference && (
-                        <span className="inline-flex items-center gap-1 font-semibold text-[#0B1F3A]">
-                          <BookOpen className="h-3.5 w-3.5 text-[#9E720A]" />
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#0B5190]">
+                          <BookOpen className="h-3.5 w-3.5 text-[#ED8D37]" />
                           {s.scriptureReference}
                         </span>
                       )}
                     </div>
-                    <h2 className="mt-2 text-lg font-bold text-[#0B1F3A]">{s.title}</h2>
+                    <h2 className="mt-2 text-lg font-bold text-[#0B5190]">{s.title}</h2>
                     {s.summary && (
                       <p className="mt-1.5 text-sm text-slate-600 line-clamp-3">{s.summary}</p>
                     )}
@@ -216,7 +216,7 @@ export default async function SermonsPage({
                       href={s.notesPdf.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-bold text-[#9E720A] hover:underline"
+                      className="inline-flex items-center gap-1 font-bold text-[#ED8D37] hover:underline"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       <span>{lang === 'sw' ? 'Pakua Maelezo' : 'PDF Notes'}</span>

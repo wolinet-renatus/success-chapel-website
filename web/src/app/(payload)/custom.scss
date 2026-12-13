@@ -100,12 +100,13 @@ body {
 }
 
 .scc-nav__logo {
-  width: 2rem;
-  height: 2rem;
+  height: 44px;
+  width: auto;
+  max-width: 140px;
   object-fit: contain;
-  border-radius: 0.5rem;
+  border-radius: 10px;
   background: var(--scc-white);
-  padding: 2px;
+  padding: 4px 10px;
   flex-shrink: 0;
 }
 
@@ -1440,40 +1441,51 @@ body {
   font-weight: 500 !important;
 }
 
-/* Elevated Data Tables (All 17 Collection List Views) */
-.collection-list__tables .table {
-  background: var(--scc-surface);
-  border: 1px solid var(--scc-border);
+/* Elevated Data Tables (All 17 Collection List Views — Clean Rounded Fit) */
+.collection-list__tables {
+  width: 100%;
+  overflow-x: auto;
   border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  border: 1px solid var(--scc-border);
+  background: var(--scc-surface);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.collection-list__tables .table {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .collection-list__tables table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 14px !important;
+  font-variant-numeric: tabular-nums;
 }
 
 .collection-list__tables thead tr {
   background-color: #f8fafc !important;
-  border-bottom: 1px solid var(--scc-border) !important;
 }
 
 .collection-list__tables th,
 .collection-list__tables th button,
 .collection-list__tables .sort-column__label {
-  font-size: 12px !important;
+  font-size: 11.5px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--scc-text-muted) !important;
   padding: 13px 16px !important;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--scc-border) !important;
 }
 
 .collection-list__tables tbody tr {
   background-color: var(--scc-surface) !important;
-  border-bottom: 1px solid #f1f5f9 !important;
   transition: background-color 120ms ease;
 }
 
@@ -1484,8 +1496,17 @@ body {
 .collection-list__tables td {
   font-size: 14px !important;
   color: var(--scc-text-primary) !important;
-  padding: 14px 16px !important;
+  padding: 13px 16px !important;
   vertical-align: middle !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collection-list__tables tbody tr:last-child td {
+  border-bottom: none !important;
 }
 
 .collection-list__tables td a {
@@ -1497,6 +1518,17 @@ body {
 .collection-list__tables td a:hover {
   color: var(--scc-primary);
   text-decoration: underline;
+}
+
+/* Native Edit/Create Input Height & Clean Fit */
+.field-type input[type='text'],
+.field-type input[type='email'],
+.field-type input[type='password'],
+.field-type input[type='number'],
+.field-type input[type='url'] {
+  min-height: 42px;
+  padding: 8px 12px !important;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Pagination & Page Controls */
@@ -1638,5 +1670,297 @@ body {
 
   .collection-list__tables {
     overflow-x: auto;
+  }
+}
+
+
+/* ==========================================================================
+   PHASE 0 — DEEP MODEL FORM SYSTEM (TABS, ROWS, SELECTS, DATEPICKER, LEXICAL)
+   ========================================================================== */
+
+/* Clean Tabs Bar inside Edit/Create Forms (Reset Payload negative gutter margins) */
+.tabs-field__tabs-wrap {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  padding-top: 4px !important;
+  width: 100% !important;
+  border-bottom: 1px solid var(--scc-border) !important;
+  margin-bottom: 22px !important;
+  background: #f8fafc;
+  border-radius: 10px 10px 0 0;
+  box-sizing: border-box;
+}
+
+.tabs-field__tabs {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.tabs-field__tab-button {
+  font-family: var(--scc-font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--scc-text-muted) !important;
+  padding: 10px 16px !important;
+  border-bottom: 2px solid transparent !important;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.tabs-field__tab-button:hover {
+  color: var(--scc-text-primary) !important;
+}
+
+.tabs-field__tab-button--active {
+  color: var(--scc-primary) !important;
+  border-bottom-color: var(--scc-primary) !important;
+}
+
+/* 2-Column / Multi-Column Row Fields */
+.field-type.row {
+  gap: 18px !important;
+  margin-bottom: 18px !important;
+}
+
+.render-fields > .field-type {
+  margin-bottom: 20px;
+}
+
+/* Clean Sidebar Metadata Panel inside Document Edit Views */
+.document-fields__sidebar-fields {
+  padding: 20px !important;
+}
+
+.document-fields__sidebar-fields .field-label {
+  font-size: 13.5px !important;
+}
+
+/* React-Select Dropdowns & Menus */
+.rs__value-container {
+  padding: 4px 12px !important;
+}
+
+.rs__single-value,
+.rs__placeholder,
+.rs__input-container,
+.rs__option {
+  font-family: var(--scc-font-sans) !important;
+  font-size: 14px !important;
+  margin-left: 0 !important;
+}
+
+.rs__menu {
+  border-radius: 10px !important;
+  border: 1px solid var(--scc-border) !important;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1) !important;
+  overflow: hidden;
+}
+
+.rs__option--is-focused {
+  background-color: #eff6ff !important;
+  color: var(--scc-primary) !important;
+}
+
+.rs__option--is-selected {
+  background-color: var(--scc-primary) !important;
+  color: var(--scc-white) !important;
+}
+
+/* Date Picker Input & Calendar Popup */
+.date-time-picker__input-wrapper input {
+  font-family: var(--scc-font-sans) !important;
+  font-size: 14px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--scc-border-strong) !important;
+  padding: 10px 12px !important;
+}
+
+.react-datepicker {
+  font-family: var(--scc-font-sans) !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--scc-border) !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Checkbox Alignment & Typography */
+.checkbox-input__label {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--scc-text-primary) !important;
+}
+
+/* Upload Dropzones & Media Cards */
+.file-field__upload,
+.upload__dropzone {
+  border-radius: 10px !important;
+  border: 1.5px dashed var(--scc-border-strong) !important;
+  background-color: #f8fafc !important;
+  font-size: 13.5px !important;
+}
+
+.file-details {
+  border-radius: 10px !important;
+  border: 1px solid var(--scc-border) !important;
+  background-color: #fbfcfe !important;
+}
+
+/* Array & Group Field Cards */
+.array-field__header,
+.group-field__header {
+  margin-bottom: 10px;
+}
+
+.array-field__header h3,
+.group-field__header h3 {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--scc-text-primary) !important;
+}
+
+.array-field__add-row {
+  border-radius: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+}
+
+/* Lexical Rich Text Editor Surface */
+.rich-text-lexical__wrap {
+  border: 1px solid var(--scc-border-strong) !important;
+  border-radius: 10px !important;
+  background-color: var(--scc-white) !important;
+  overflow: hidden;
+}
+
+.rich-text-lexical .ContentEditable__root {
+  font-family: var(--scc-font-sans) !important;
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+  padding: 14px 16px !important;
+  min-height: 160px;
+}
+
+/* Validation Error States */
+.field-type.error input,
+.field-type.error textarea,
+.field-type.error .rs__control {
+  border-color: var(--scc-red) !important;
+}
+
+.field-error {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+/* Drawers & Modals (Relationship Create/Select Drawers) */
+.drawer__content {
+  background-color: var(--scc-canvas) !important;
+  font-family: var(--scc-font-sans) !important;
+}
+
+
+/* ==========================================================================
+   COMPACT ZERO-SCROLL ACCOUNT & PROFILE PAGE (/admin/account)
+   Mobile-First Cards, Zero Empty Space, Crisp Inter Typography & Brand Color
+   ========================================================================== */
+.collection-edit--is-editing .doc-header,
+.document-fields--no-sidebar .doc-header {
+  padding-top: 10px !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 0 !important;
+}
+
+.document-fields--no-sidebar .document-fields__main {
+  max-width: 1120px;
+  padding-top: 8px !important;
+  padding-bottom: 16px !important;
+}
+
+.document-fields--no-sidebar .document-fields__edit {
+  padding: 18px 22px !important;
+  margin-top: 10px !important;
+  margin-bottom: 12px !important;
+  border-radius: 12px !important;
+  border-top: 3px solid var(--scc-blue-deep) !important;
+}
+
+/* Compact Auth Credentials Card (Email + Change Password) */
+.auth-fields {
+  background: #f8fafc;
+  border: 1px solid var(--scc-border);
+  border-radius: 10px;
+  padding: 14px 16px !important;
+  margin-bottom: 16px !important;
+}
+
+.auth-fields .field-type {
+  margin-bottom: 10px !important;
+}
+
+.auth-fields__controls {
+  margin-top: 8px !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.auth-fields__controls .btn {
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 7px 14px !important;
+}
+
+/* Compact 2-Column Preferences Card (Language + Theme) — Zero Empty Space */
+.payload-settings {
+  background: var(--scc-surface);
+  border: 1px solid var(--scc-border);
+  border-top: 3px solid var(--scc-primary);
+  border-radius: 12px;
+  padding: 16px 22px !important;
+  margin-top: 12px !important;
+  margin-bottom: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px !important;
+  align-items: start;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.payload-settings > h3,
+.payload-settings > .payload-settings__heading {
+  grid-column: 1 / -1;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--scc-blue-deep) !important;
+  margin: 0 0 2px !important;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--scc-border);
+}
+
+.payload-settings__language,
+.payload-settings__theme,
+.payload-settings .field-type {
+  margin: 0 !important;
+}
+
+.payload-settings label,
+.payload-settings .field-label {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--scc-text-primary) !important;
+}
+
+@media (max-width: 640px) {
+  .document-fields--no-sidebar .document-fields__edit {
+    padding: 14px !important;
+  }
+
+  .payload-settings {
+    grid-template-columns: 1fr;
+    padding: 14px !important;
+    gap: 12px !important;
   }
 }

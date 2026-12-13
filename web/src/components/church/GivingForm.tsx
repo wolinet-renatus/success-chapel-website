@@ -59,17 +59,17 @@ export function GivingForm({ lang = 'en' }: { lang?: 'en' | 'sw' }) {
     return (
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 sm:p-8 text-center">
         <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-emerald-600" />
-        <h3 className="text-xl font-extrabold text-[#0B1F3A]">
+        <h3 className="text-xl font-extrabold text-[#0B5190]">
           {lang === 'sw' ? 'Asante kwa Ukarimu Wako!' : 'Thank You for Your Generosity!'}
         </h3>
         <p className="mt-2 text-sm text-slate-700">
-          Reference: <strong className="font-mono text-[#0B1F3A]">{result.reference}</strong>
+          Reference: <strong className="font-mono text-[#0B5190]">{result.reference}</strong>
         </p>
         <p className="mt-2 text-xs text-slate-600 max-w-md mx-auto">{result.message}</p>
         <button
           type="button"
           onClick={() => setResult(null)}
-          className="mt-5 rounded-xl bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#153560] cursor-pointer"
+          className="mt-5 rounded-xl bg-[#0B5190] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#3086BA] cursor-pointer"
         >
           {lang === 'sw' ? 'Toa Tena' : 'Make Another Gift'}
         </button>
@@ -88,8 +88,8 @@ export function GivingForm({ lang = 'en' }: { lang?: 'en' | 'sw' }) {
             onClick={() => setFrequency(freq)}
             className={`rounded-lg py-2.5 text-sm font-bold transition cursor-pointer ${
               frequency === freq
-                ? 'bg-[#0B1F3A] text-white shadow'
-                : 'text-slate-600 hover:text-[#0B1F3A]'
+                ? 'bg-[#0B5190] text-white shadow'
+                : 'text-slate-600 hover:text-[#0B5190]'
             }`}
           >
             {freq === 'one_time'
@@ -105,7 +105,10 @@ export function GivingForm({ lang = 'en' }: { lang?: 'en' | 'sw' }) {
 
       {/* Preset TZS Amounts */}
       <div>
-        <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">
+        <label
+          htmlFor="give-amount"
+          className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500"
+        >
           {lang === 'sw' ? 'Kiasi (TZS)' : 'Amount (TZS)'}
         </label>
         <div className="mb-3 grid grid-cols-3 sm:grid-cols-5 gap-2">
@@ -116,7 +119,7 @@ export function GivingForm({ lang = 'en' }: { lang?: 'en' | 'sw' }) {
               onClick={() => setAmount(String(preset))}
               className={`rounded-xl border py-2 text-xs font-bold transition cursor-pointer ${
                 amount === String(preset)
-                  ? 'border-[#D4A017] bg-[#D4A017]/15 text-[#0B1F3A]'
+                  ? 'border-[#F7E31D] bg-[#F7E31D]/15 text-[#0B5190]'
                   : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
               }`}
             >
@@ -125,25 +128,32 @@ export function GivingForm({ lang = 'en' }: { lang?: 'en' | 'sw' }) {
           ))}
         </div>
         <input
+          id="give-amount"
+          name="amount"
           type="number"
           min={1000}
           step={500}
           required
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          className="w-full rounded-xl border border-slate-300 px-4 py-3 text-lg font-extrabold text-[#0B1F3A] focus:border-[#D4A017] focus:outline-none"
+          className="w-full rounded-xl border border-slate-300 px-4 py-3 text-lg font-extrabold text-[#0B5190] focus:border-[#F7E31D] focus:outline-none"
         />
       </div>
 
       {/* Fund Designation */}
       <div>
-        <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500">
+        <label
+          htmlFor="give-fund"
+          className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500"
+        >
           {lang === 'sw' ? 'Kusudi la Sadaka' : 'Fund Designation'}
         </label>
         <select
+          id="give-fund"
+          name="fund"
           value={fund}
           onChange={(e) => setFund(e.target.value as typeof fund)}
-          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 focus:border-[#D4A017] focus:outline-none"
+          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 focus:border-[#F7E31D] focus:outline-none"
         >
           <option value="tithe">{lang === 'sw' ? 'Zaka (Tithe)' : 'Tithe'}</option>
           <option value="offering">{lang === 'sw' ? 'Sadaka (Offering)' : 'Offering'}</option>
@@ -166,14 +176,14 @@ export function GivingForm({ lang = 'en' }: { lang?: 'en' | 'sw' }) {
               onClick={() => setChannel(ch.id)}
               className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition cursor-pointer ${
                 channel === ch.id
-                  ? 'border-[#0B1F3A] bg-[#0B1F3A] text-white'
+                  ? 'border-[#0B5190] bg-[#0B5190] text-white'
                   : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
               }`}
             >
               {ch.id === 'card' ? (
-                <CreditCard className="h-4 w-4 text-[#F5D061]" />
+                <CreditCard className="h-4 w-4 text-[#F7E31D]" />
               ) : (
-                <Smartphone className="h-4 w-4 text-[#F5D061]" />
+                <Smartphone className="h-4 w-4 text-[#F7E31D]" />
               )}
               <span>{ch.label}</span>
             </button>
@@ -184,43 +194,61 @@ export function GivingForm({ lang = 'en' }: { lang?: 'en' | 'sw' }) {
       {/* Donor Info */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500">
+          <label
+            htmlFor="give-donor-name"
+            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500"
+          >
             {lang === 'sw' ? 'Jina Kamili' : 'Full Name'}
           </label>
           <input
+            id="give-donor-name"
+            name="donorName"
+            autoComplete="name"
             type="text"
             required
             value={donorName}
             onChange={(e) => setDonorName(e.target.value)}
             placeholder="e.g. Baraka Mushi"
-            className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-[#D4A017] focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-[#F7E31D] focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500">
+          <label
+            htmlFor="give-donor-phone"
+            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500"
+          >
             {lang === 'sw' ? 'Namba ya Simu (Mobile Money)' : 'Mobile Money / Phone Number'}
           </label>
           <input
+            id="give-donor-phone"
+            name="donorPhone"
+            autoComplete="tel"
             type="tel"
             required
             value={donorPhone}
             onChange={(e) => setDonorPhone(e.target.value)}
             placeholder="+255 7XX XXX XXX"
-            className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-[#D4A017] focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-[#F7E31D] focus:outline-none"
           />
         </div>
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500">
+        <label
+          htmlFor="give-donor-email"
+          className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-500"
+        >
           {lang === 'sw' ? 'Barua Pepe (Kwa Risiti - Hiari)' : 'Email for Receipt (Optional)'}
         </label>
         <input
+          id="give-donor-email"
+          name="donorEmail"
+          autoComplete="email"
           type="email"
           value={donorEmail}
           onChange={(e) => setDonorEmail(e.target.value)}
           placeholder="you@example.com"
-          className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-[#D4A017] focus:outline-none"
+          className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-[#F7E31D] focus:outline-none"
         />
       </div>
 
@@ -229,7 +257,7 @@ export function GivingForm({ lang = 'en' }: { lang?: 'en' | 'sw' }) {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#D4A017] px-6 py-4 text-base font-extrabold text-[#08172C] shadow-lg hover:bg-[#E8B838] disabled:opacity-60 transition cursor-pointer"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F7E31D] px-6 py-4 text-base font-extrabold text-[#0B5190] shadow-lg hover:bg-[#ED8D37] disabled:opacity-60 transition cursor-pointer"
       >
         <Heart className="h-5 w-5 fill-current" />
         <span>

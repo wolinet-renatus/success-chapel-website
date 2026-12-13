@@ -7,8 +7,9 @@ export const GivingRecords: CollectionConfig = {
   admin: {
     group: 'Community & Giving',
     useAsTitle: 'reference',
-    defaultColumns: ['reference', 'amount', 'currency', 'channel', 'status', 'createdAt'],
-    description: 'Strictly confidential giving and payment reconciliation records (ToR Sec. 11).',
+    defaultColumns: ['reference', 'donorName', 'amount', 'currency', 'channel', 'status', 'createdAt'],
+    description:
+      'Confidential giving ledger and payment reconciliation records (M-Pesa, Mixx by Yas, Airtel Money, Card & Bank Transfer).',
     hidden: ({ user }) => (user as { role?: string } | null)?.role !== 'admin',
   },
   access: {
@@ -19,106 +20,178 @@ export const GivingRecords: CollectionConfig = {
     delete: isAdmin,
   },
   fields: [
-    {
-      name: 'reference',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
-    },
-    {
-      name: 'provider',
-      type: 'select',
-      required: true,
-      options: [
-        { label: 'Selcom', value: 'selcom' },
-        { label: 'Pesapal', value: 'pesapal' },
-        { label: 'ClickPesa', value: 'clickpesa' },
-        { label: 'AzamPay', value: 'azampay' },
-        { label: 'Bank Transfer', value: 'bank_transfer' },
-      ],
-    },
-    {
-      name: 'channel',
-      type: 'select',
-      required: true,
-      options: [
-        { label: 'M-Pesa', value: 'mpesa' },
-        { label: 'Mixx by Yas (Tigo Pesa)', value: 'mixx_by_yas' },
-        { label: 'Airtel Money', value: 'airtel_money' },
-        { label: 'Visa / Mastercard', value: 'card' },
-        { label: 'Bank Transfer', value: 'bank' },
-      ],
-    },
-    {
-      name: 'amount',
-      type: 'number',
-      required: true,
-      min: 0,
-    },
-    {
-      name: 'currency',
-      type: 'select',
-      required: true,
-      defaultValue: 'TZS',
-      options: [
-        { label: 'TZS (Tanzanian Shilling)', value: 'TZS' },
-        { label: 'USD (US Dollar)', value: 'USD' },
-      ],
-    },
-    {
-      name: 'frequency',
-      type: 'select',
-      defaultValue: 'one_time',
-      options: [
-        { label: 'One-Time Gift', value: 'one_time' },
-        { label: 'Monthly Recurring', value: 'monthly' },
-      ],
-    },
-    {
-      name: 'fund',
-      type: 'select',
-      defaultValue: 'tithe',
-      options: [
-        { label: 'Tithe', value: 'tithe' },
-        { label: 'Offering', value: 'offering' },
-        { label: 'Missions & Outreach', value: 'missions' },
-        { label: 'Building Fund', value: 'building' },
-        { label: 'Thanksgiving', value: 'thanksgiving' },
-      ],
-    },
-    {
-      name: 'donorName',
-      type: 'text',
-    },
-    {
-      name: 'donorPhone',
-      type: 'text',
-    },
-    {
-      name: 'donorEmail',
-      type: 'email',
-    },
+    // Sidebar Controls
     {
       name: 'status',
       type: 'select',
       required: true,
       defaultValue: 'pending',
+      label: 'Payment Status',
       options: [
         { label: 'Pending', value: 'pending' },
         { label: 'Completed', value: 'completed' },
         { label: 'Failed', value: 'failed' },
         { label: 'Refunded', value: 'refunded' },
       ],
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        description: 'Updated automatically by payment gateway webhook or manually during bank reconciliation.',
+      },
     },
     {
-      name: 'rawWebhookPayload',
-      type: 'json',
+      name: 'reference',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+      label: 'Transaction Reference',
       admin: {
-        readOnly: true,
-        description: 'Raw gateway webhook payload for audit & reconciliation.',
+        position: 'sidebar',
+        placeholder: 'e.g. SCC-2026-0001',
+        description: 'Unique gateway or bank transfer reference.',
       },
+    },
+
+    // Main Tabbed Financial Record
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Transaction & Donor',
+          description: 'Amount, payment channel, fund designation, and donor contact details.',
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'amount',
+                  type: 'number',
+                  required: true,
+                  min: 0,
+                  label: 'Gift Amount',
+                  admin: {
+                    width: '65%',
+                    placeholder: 'e.g. 50000',
+                  },
+                },
+                {
+                  name: 'currency',
+                  type: 'select',
+                  required: true,
+                  defaultValue: 'TZS',
+                  label: 'Currency',
+                  options: [
+                    { label: 'TZS (Tanzanian Shilling)', value: 'TZS' },
+                    { label: 'USD (US Dollar)', value: 'USD' },
+                  ],
+                  admin: { width: '35%' },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'provider',
+                  type: 'select',
+                  required: true,
+                  label: 'Payment Gateway / Provider',
+                  options: [
+                    { label: 'Selcom', value: 'selcom' },
+                    { label: 'Pesapal', value: 'pesapal' },
+                    { label: 'ClickPesa', value: 'clickpesa' },
+                    { label: 'AzamPay', value: 'azampay' },
+                    { label: 'Bank Transfer', value: 'bank_transfer' },
+                  ],
+                  admin: { width: '50%' },
+                },
+                {
+                  name: 'channel',
+                  type: 'select',
+                  required: true,
+                  label: 'Payment Channel',
+                  options: [
+                    { label: 'M-Pesa (Vodacom)', value: 'mpesa' },
+                    { label: 'Mixx by Yas (Tigo Pesa)', value: 'mixx_by_yas' },
+                    { label: 'Airtel Money', value: 'airtel_money' },
+                    { label: 'Visa / Mastercard', value: 'card' },
+                    { label: 'Bank Transfer', value: 'bank' },
+                  ],
+                  admin: { width: '50%' },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'fund',
+                  type: 'select',
+                  defaultValue: 'tithe',
+                  label: 'Fund Designation',
+                  options: [
+                    { label: 'Tithe', value: 'tithe' },
+                    { label: 'Offering', value: 'offering' },
+                    { label: 'Missions & Outreach', value: 'missions' },
+                    { label: 'Building Fund', value: 'building' },
+                    { label: 'Thanksgiving', value: 'thanksgiving' },
+                  ],
+                  admin: { width: '50%' },
+                },
+                {
+                  name: 'frequency',
+                  type: 'select',
+                  defaultValue: 'one_time',
+                  label: 'Giving Frequency',
+                  options: [
+                    { label: 'One-Time Gift', value: 'one_time' },
+                    { label: 'Monthly Recurring', value: 'monthly' },
+                  ],
+                  admin: { width: '50%' },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'donorName',
+                  type: 'text',
+                  label: 'Donor Full Name',
+                  admin: { width: '50%', placeholder: 'e.g. Baraka Mushi' },
+                },
+                {
+                  name: 'donorPhone',
+                  type: 'text',
+                  label: 'Mobile Money / Phone',
+                  admin: { width: '50%', placeholder: '+255 7XX XXX XXX' },
+                },
+              ],
+            },
+            {
+              name: 'donorEmail',
+              type: 'email',
+              label: 'Receipt Email (Optional)',
+              admin: { placeholder: 'donor@example.com' },
+            },
+          ],
+        },
+        {
+          label: 'Audit & Webhook',
+          description: 'Read-only raw gateway payload stored for financial reconciliation.',
+          fields: [
+            {
+              name: 'rawWebhookPayload',
+              type: 'json',
+              label: 'Raw Gateway Webhook Payload',
+              admin: {
+                readOnly: true,
+                description: 'Automatically populated when a live payment gateway webhook confirms this record.',
+              },
+            },
+          ],
+        },
+      ],
     },
   ],
   timestamps: true,

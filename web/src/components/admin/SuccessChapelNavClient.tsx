@@ -21,7 +21,6 @@ import {
   MessageSquareHeart,
   Newspaper,
   PanelBottom,
-  PanelLeftClose,
   PanelTop,
   Radio,
   Search,
@@ -85,7 +84,7 @@ export const SuccessChapelNavClient: React.FC<SuccessChapelNavClientProps> = ({
   userInitials,
 }) => {
   const pathname = usePathname()
-  const { hydrated, navOpen, navRef, setNavOpen, shouldAnimate } = useNav()
+  const { hydrated, navOpen, navRef, shouldAnimate } = useNav()
 
   const asideClasses = [
     'nav',
@@ -102,26 +101,20 @@ export const SuccessChapelNavClient: React.FC<SuccessChapelNavClientProps> = ({
   return (
     <aside className={asideClasses} inert={!navOpen ? true : undefined}>
       <div className="nav__scroll scc-nav__inner" ref={navRef}>
-        {/* Top Docked Brand Header */}
+        {/* Top Docked Brand Header (Logo Only) */}
         <div className="scc-nav__brand">
-          <Link href={adminRoute} className="scc-nav__brand-link">
+          <Link
+            href={adminRoute}
+            className="scc-nav__brand-link"
+            aria-label="Success Chapel Dashboard"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/church/scc-logo.png"
               alt="Success Chapel Logo"
               className="scc-nav__logo"
             />
-            <span className="scc-nav__brand-text">Success Chapel</span>
           </Link>
-          <button
-            type="button"
-            onClick={() => setNavOpen(false)}
-            className="scc-nav__collapse-btn"
-            aria-label="Collapse sidebar"
-            title="Collapse sidebar"
-          >
-            <PanelLeftClose size={16} aria-hidden="true" />
-          </button>
         </div>
 
         {/* Scrollable Navigation Groups */}
