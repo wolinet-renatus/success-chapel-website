@@ -15,12 +15,12 @@ export const SidebarBrand: React.FC = () => {
           className="scc-sidebar-brand__logo"
         />
         <div>
-          <div className="scc-sidebar-brand__title">SUCCESS CHAPEL</div>
-          <div className="scc-sidebar-brand__subtitle">Content Management</div>
+          <div className="scc-sidebar-brand__title">Success Chapel</div>
+          <div className="scc-sidebar-brand__subtitle">Ministry CMS</div>
         </div>
       </Link>
 
-      <div className="scc-sidebar-workspace-label">Workspace</div>
+      <div className="scc-sidebar-workspace-label">MAIN</div>
       <Link href="/admin" className="scc-sidebar-dashboard-link">
         <LayoutDashboard size={16} aria-hidden="true" />
         <span>Dashboard</span>

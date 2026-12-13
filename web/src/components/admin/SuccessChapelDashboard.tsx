@@ -3,7 +3,9 @@ import type { AdminViewServerProps, CollectionSlug, Where } from 'payload'
 
 import {
   DashboardClientWorkspace,
+  type BranchSummaryItem,
   type DashboardStatItem,
+  type InsightItem,
   type RecentUpdateItem,
   type SerializedSection,
 } from './DashboardClientWorkspace'
@@ -69,44 +71,73 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
 
   let upcomingEventsCount: number | null = null
   let pendingPrayersCount: number | null = null
+  let radioIsLive = true
   let recentUpdates: RecentUpdateItem[] = []
+  let branches: BranchSummaryItem[] = []
 
   try {
-    const [collectionCounts, upcomingRes, pendingPrayersRes, recentSermons, recentEvents] =
-      await Promise.all([
-        Promise.all(
-          allCollectionSlugs.map(async (slug) => ({
-            slug,
-            count: await safeCount(slug),
-          })),
-        ),
-        safeCount('events', { startDate: { greater_than_equal: nowIso } }),
-        safeCount('prayer-requests', { status: { equals: 'new' } }),
-        visibleCollections.has('sermons')
-          ? payload
-              .find({
-                collection: 'sermons',
-                user,
-                overrideAccess: false,
-                sort: '-updatedAt',
-                limit: 3,
-                select: { title: true, updatedAt: true },
-              })
-              .catch(() => ({ docs: [] }))
-          : Promise.resolve({ docs: [] }),
-        visibleCollections.has('events')
-          ? payload
-              .find({
-                collection: 'events',
-                user,
-                overrideAccess: false,
-                sort: '-updatedAt',
-                limit: 3,
-                select: { title: true, updatedAt: true },
-              })
-              .catch(() => ({ docs: [] }))
-          : Promise.resolve({ docs: [] }),
-      ])
+    const [
+      collectionCounts,
+      upcomingRes,
+      pendingPrayersRes,
+      recentSermons,
+      recentEvents,
+      branchesRes,
+      radioRes,
+    ] = await Promise.all([
+      Promise.all(
+        allCollectionSlugs.map(async (slug) => ({
+          slug,
+          count: await safeCount(slug),
+        })),
+      ),
+      safeCount('events', { startDate: { greater_than_equal: nowIso } }),
+      safeCount('prayer-requests', { status: { equals: 'new' } }),
+      visibleCollections.has('sermons')
+        ? payload
+            .find({
+              collection: 'sermons',
+              user,
+              overrideAccess: false,
+              sort: '-updatedAt',
+              limit: 4,
+              select: { title: true, updatedAt: true },
+            })
+            .catch(() => ({ docs: [] }))
+        : Promise.resolve({ docs: [] }),
+      visibleCollections.has('events')
+        ? payload
+            .find({
+              collection: 'events',
+              user,
+              overrideAccess: false,
+              sort: '-updatedAt',
+              limit: 4,
+              select: { title: true, updatedAt: true },
+            })
+            .catch(() => ({ docs: [] }))
+        : Promise.resolve({ docs: [] }),
+      visibleCollections.has('church-branches')
+        ? payload
+            .find({
+              collection: 'church-branches',
+              user,
+              overrideAccess: false,
+              limit: 5,
+              select: { name: true, city: true, status: true },
+            })
+            .catch(() => ({ docs: [] }))
+        : Promise.resolve({ docs: [] }),
+      visibleGlobals.has('radio-settings')
+        ? payload
+            .findGlobal({
+              slug: 'radio-settings',
+              user,
+              overrideAccess: false,
+            })
+            .catch(() => null)
+        : Promise.resolve(null),
+    ])
 
     for (const entry of collectionCounts) {
       if (typeof entry.count === 'number') {
@@ -116,25 +147,32 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
 
     upcomingEventsCount = upcomingRes
     pendingPrayersCount = pendingPrayersRes
+    radioIsLive = Boolean((radioRes as { isLive?: boolean } | null)?.isLive ?? true)
 
     recentUpdates = [
       ...recentSermons.docs.map((doc) => ({
         id: `sermon-${doc.id}`,
         title: String((doc as { title?: string }).title || 'Untitled Sermon'),
-        type: 'Sermon' as const,
+        action: 'Published sermon',
+        collectionLabel: 'Sermons',
+        statusLabel: 'Published',
+        statusTone: 'completed' as const,
         href: `${adminRoute}/collections/sermons/${doc.id}`,
         rawDate: String((doc as { updatedAt?: string }).updatedAt || ''),
       })),
       ...recentEvents.docs.map((doc) => ({
         id: `event-${doc.id}`,
         title: String((doc as { title?: string }).title || 'Untitled Event'),
-        type: 'Event' as const,
+        action: 'Updated event',
+        collectionLabel: 'Events',
+        statusLabel: 'Scheduled',
+        statusTone: 'scheduled' as const,
         href: `${adminRoute}/collections/events/${doc.id}`,
         rawDate: String((doc as { updatedAt?: string }).updatedAt || ''),
       })),
     ]
       .sort((a, b) => new Date(b.rawDate).getTime() - new Date(a.rawDate).getTime())
-      .slice(0, 5)
+      .slice(0, 6)
       .map(({ rawDate, ...rest }) => ({
         ...rest,
         dateLabel: rawDate
@@ -145,10 +183,26 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
             })
           : '',
       }))
+
+    branches = branchesRes.docs.map((doc) => {
+      const status = String((doc as { status?: string }).status || 'active')
+      const progressPct = status === 'headquarters' ? 100 : status === 'active' ? 82 : 35
+      const statusLabel =
+        status === 'headquarters' ? 'HQ Active' : status === 'active' ? 'Active' : '2027 Plan'
+      return {
+        id: String(doc.id),
+        name: String((doc as { name?: string }).name || 'Church Branch'),
+        city: String((doc as { city?: string }).city || 'Tanzania'),
+        status: statusLabel,
+        progressPct,
+        href: `${adminRoute}/collections/church-branches/${doc.id}`,
+      }
+    })
   } catch {
     dbError = true
   }
 
+  // Row 1: 4 KPI Stat Cards
   const stats: DashboardStatItem[] = []
   if (visibleCollections.has('sermons')) {
     stats.push({
@@ -157,7 +211,7 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
       value: countMap.get('sermons') ?? 0,
       hint: 'YouTube archive & notes',
       href: `${adminRoute}/collections/sermons`,
-      tone: 'globe',
+      tone: 'blue',
       icon: 'video',
     })
   }
@@ -168,7 +222,7 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
       value: upcomingEventsCount ?? 0,
       hint: `${countMap.get('events') ?? 0} total scheduled`,
       href: `${adminRoute}/collections/events`,
-      tone: 'flame',
+      tone: 'emerald',
       icon: 'calendar',
     })
   }
@@ -179,20 +233,90 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
       value: countMap.get('ministries') ?? 0,
       hint: `${countMap.get('church-branches') ?? 0} campuses & branches`,
       href: `${adminRoute}/collections/ministries`,
-      tone: 'blue',
+      tone: 'violet',
       icon: 'ministries',
     })
   }
   if (visibleCollections.has('prayer-requests')) {
     stats.push({
       key: 'prayer-requests',
-      label: 'Pending Prayer Requests',
+      label: 'Pending Prayers',
       value: pendingPrayersCount ?? 0,
       hint: `${countMap.get('prayer-requests') ?? 0} total accessible`,
       href: `${adminRoute}/collections/prayer-requests`,
-      tone: 'red',
+      tone: 'amber',
       icon: 'prayer',
     })
+  }
+
+  // Right Panel: 4 Pastel Ministry Highlight Cards
+  const insights: InsightItem[] = []
+  if (visibleGlobals.has('radio-settings')) {
+    insights.push({
+      key: 'radio',
+      title: radioIsLive ? 'Success Online Radio is Live' : 'Online Radio Paused',
+      subtitle: '24/7 gospel stream & EAT broadcast schedule',
+      href: `${adminRoute}/globals/radio-settings`,
+      tone: 'emerald',
+      icon: 'radio',
+    })
+  }
+  if (visibleCollections.has('sermons')) {
+    insights.push({
+      key: 'sermons-insight',
+      title: `${countMap.get('sermons') ?? 0} Sermons in Library`,
+      subtitle: 'Synced for English & Kiswahili visitors',
+      href: `${adminRoute}/collections/sermons`,
+      tone: 'violet',
+      icon: 'video',
+    })
+  }
+  if (visibleCollections.has('events')) {
+    insights.push({
+      key: 'events-insight',
+      title: `${upcomingEventsCount ?? 0} Upcoming Events`,
+      subtitle: 'Displayed on homepage slider & calendar',
+      href: `${adminRoute}/collections/events`,
+      tone: 'amber',
+      icon: 'calendar',
+    })
+  }
+  if (visibleCollections.has('giving-records')) {
+    insights.push({
+      key: 'giving-insight',
+      title: `${countMap.get('giving-records') ?? 0} Giving Records`,
+      subtitle: 'Confidential mobile money & card ledger',
+      href: `${adminRoute}/collections/giving-records`,
+      tone: 'blue',
+      icon: 'giving',
+    })
+  } else if (visibleCollections.has('prayer-requests')) {
+    insights.push({
+      key: 'prayer-insight',
+      title: `${pendingPrayersCount ?? 0} Prayer Requests`,
+      subtitle: 'Review and follow up with church members',
+      href: `${adminRoute}/collections/prayer-requests`,
+      tone: 'blue',
+      icon: 'prayer',
+    })
+  }
+
+  // Quick-Create Dropdown Actions (RBAC-filtered)
+  const quickCreateLinks: Array<{ label: string; href: string }> = []
+  const quickCandidates = [
+    { slug: 'sermons', label: 'New Sermon' },
+    { slug: 'events', label: 'New Event' },
+    { slug: 'announcements', label: 'New Announcement' },
+    { slug: 'pages', label: 'New Page' },
+    { slug: 'posts', label: 'New Post' },
+  ]
+  for (const item of quickCandidates) {
+    if (visibleCollections.has(item.slug) && canCreate(item.slug)) {
+      quickCreateLinks.push({
+        label: item.label,
+        href: `${adminRoute}/collections/${item.slug}/create`,
+      })
+    }
   }
 
   const sections: SerializedSection[] = DASHBOARD_SECTION_ORDER.map((group) => ({
@@ -221,6 +345,12 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
   const displayName = (user as { name?: string | null } | null)?.name?.trim()
   const userRole = (user as { role?: string | null } | null)?.role || 'staff'
   const activeLocaleLabel = locale?.code === 'sw' ? 'Kiswahili' : 'English'
+  const todayLabel = new Date().toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'Africa/Dar_es_Salaam',
+  })
 
   const mobileLinks = {
     contentHref: visibleCollections.has('sermons')
@@ -241,11 +371,16 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
       displayName={displayName}
       localeLabel={activeLocaleLabel}
       userRole={userRole}
+      todayLabel={`${todayLabel} · EAT`}
       adminRoute={adminRoute}
       dbError={dbError}
+      pendingPrayers={pendingPrayersCount ?? 0}
       stats={stats}
+      insights={insights}
       sections={sections}
       recentUpdates={recentUpdates}
+      branches={branches}
+      quickCreateLinks={quickCreateLinks}
       mobileLinks={mobileLinks}
     />
   )
