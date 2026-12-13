@@ -1,0 +1,44 @@
+name: Welcome Contributors & Auto-Label
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  welcome:
+    name: Greet Contributor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment on first-time or new issues and PRs
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const isPR = Boolean(context.payload.pull_request);
+            const item = isPR ? context.payload.pull_request : context.payload.issue;
+            const author = item.user.login;
+
+            if (author.endsWith('[bot]')) {
+              return;
+            }
+
+            if (isPR) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: item.number,
+                body: `Thank you @${author} for contributing to **Success Chapel Website & CMS**!\n\nCI will automatically run TypeScript checks and a production build. Add the \`automerge\` label (or get an approval review) to squash-merge automatically once all checks pass.`
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: item.number,
+                body: `Thank you @${author} for opening this issue on **Success Chapel Website & CMS**! A maintainer will review and triage it shortly. Please see \`CONTRIBUTING.md\` if you would like to submit a PR.`
+              });
+            }

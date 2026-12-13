@@ -1,0 +1,34 @@
+name: Auto-Merge Approved & Trusted PRs
+
+on:
+  pull_request_target:
+    types: [opened, reopened, labeled, ready_for_review, synchronize]
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    name: Enable Auto-Merge (Squash)
+    runs-on: ubuntu-latest
+    if: ${{ !github.event.pull_request.draft }}
+
+    steps:
+      - name: Enable GitHub auto-merge when eligible
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          REPO: ${{ github.repository }}
+          HAS_AUTOMERGE_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'automerge') }}
+          IS_APPROVED: ${{ github.event.review.state == 'approved' }}
+        run: |
+          if [ "$HAS_AUTOMERGE_LABEL" = "true" ] || [ "$IS_APPROVED" = "true" ] || [ "$PR_AUTHOR" = "dependabot[bot]" ] || [ "$PR_AUTHOR" = "renovate[bot]" ]; then
+            echo "Enabling squash auto-merge for PR #$PR_NUMBER (author: $PR_AUTHOR)"
+            gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash --delete-branch
+          else
+            echo "PR #$PR_NUMBER not yet labeled 'automerge' or approved — skipping auto-merge."
+          fi
