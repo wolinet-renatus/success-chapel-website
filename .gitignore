@@ -1,0 +1,34 @@
+# Dependencies & build outputs
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+build/
+.turbo/
+
+# Environment & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+!web/.env.example
+
+# Database backups & runtime media uploads
+backups/
+web/backups/
+web/media/
+*.sql
+*.sql.gz
+
+# Logs & test artifacts
+*.log
+npm-debug.log*
+pnpm-debug.log*
+playwright-report/
+test-results/
+coverage/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
