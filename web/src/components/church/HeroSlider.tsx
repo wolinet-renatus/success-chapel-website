@@ -85,11 +85,10 @@ export function HeroSlider({
 
   const prevSlide = () => setActive((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)
   const nextSlide = () => setActive((prev) => (prev + 1) % SLIDES.length)
-  const slide = SLIDES[active]
 
   return (
     <section
-      className="relative overflow-hidden bg-[#0B5190] text-[#FFFFFF]"
+      className="relative flex flex-1 items-center overflow-hidden bg-[#0B5190] text-[#FFFFFF]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-label="Success Chapel Featured Highlights"
@@ -108,30 +107,41 @@ export function HeroSlider({
 
       <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/92 via-[#0B5190]/72 to-[#3086BA]/45" />
 
-      <div className="container relative mx-auto py-16 sm:py-24 lg:py-32">
-        <div className="max-w-3xl space-y-6">
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#F7E31D]/60 bg-[#0B5190]/80 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#F7E31D] backdrop-blur-sm">
-            <MapPin className="h-4 w-4 shrink-0 text-[#ED8D37]" />
-            <span>{lang === 'sw' ? slide.badgeSw : slide.badgeEn}</span>
+      <div className="container relative mx-auto py-6 sm:py-10">
+        <div className="max-w-3xl space-y-4 sm:space-y-6">
+          {/* Overlap all captions so the tallest one sets a stable height. */}
+          <div className="grid">
+            {SLIDES.map((slide, idx) => (
+              <div
+                key={slide.image}
+                aria-hidden={idx !== active}
+                className={`col-start-1 row-start-1 space-y-4 sm:space-y-6 ${idx === active ? 'visible' : 'invisible'}`}
+              >
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#F7E31D]/60 bg-[#0B5190]/80 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#F7E31D] backdrop-blur-sm">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#ED8D37]" />
+                  <span>{lang === 'sw' ? slide.badgeSw : slide.badgeEn}</span>
+                </div>
+
+                <h1 className="text-[clamp(1.75rem,8.5vw,2.25rem)] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-[#FFFFFF]">
+                  {lang === 'sw' ? slide.titleSw : slide.titleEn}{' '}
+                  <span className="text-[#F7E31D]">
+                    {lang === 'sw' ? slide.highlightSw : slide.highlightEn}
+                  </span>
+                </h1>
+
+                <p className="text-sm sm:text-lg text-[#FFFFFF]/90 max-w-2xl leading-relaxed">
+                  {idx === 0 && customTagline
+                    ? customTagline
+                    : lang === 'sw'
+                      ? slide.subtitleSw
+                      : slide.subtitleEn}
+                </p>
+              </div>
+            ))}
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-[#FFFFFF]">
-            {lang === 'sw' ? slide.titleSw : slide.titleEn}{' '}
-            <span className="text-[#F7E31D]">
-              {lang === 'sw' ? slide.highlightSw : slide.highlightEn}
-            </span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-[#FFFFFF]/90 max-w-2xl leading-relaxed">
-            {active === 0 && customTagline
-              ? customTagline
-              : lang === 'sw'
-                ? slide.subtitleSw
-                : slide.subtitleEn}
-          </p>
-
           {/* Primary Mobile-First CTAs (Logo Palette Only) */}
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 sm:pt-2 max-sm:[&>*]:px-2 max-sm:[&>*]:py-3 max-sm:[&>*]:text-center">
             <a
               href={youtubeChannelUrl}
               target="_blank"
@@ -144,7 +154,6 @@ export function HeroSlider({
 
             <RadioListenButton
               label={lang === 'sw' ? 'Sikiliza Redio' : 'Listen Live'}
-              playingLabel={lang === 'sw' ? 'Simamisha Redio' : 'Pause Radio'}
             />
 
             <a
@@ -165,7 +174,7 @@ export function HeroSlider({
           </div>
 
           {/* Slider Controls */}
-          <div className="flex items-center justify-between pt-6 max-w-md">
+          <div className="flex items-center justify-between sm:pt-4 max-w-md">
             <div className="flex items-center gap-2">
               {SLIDES.map((s, idx) => (
                 <button

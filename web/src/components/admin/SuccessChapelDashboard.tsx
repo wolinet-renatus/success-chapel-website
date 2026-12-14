@@ -374,7 +374,6 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
       todayLabel={`${todayLabel} · EAT`}
       adminRoute={adminRoute}
       dbError={dbError}
-      pendingPrayers={pendingPrayersCount ?? 0}
       stats={stats}
       insights={insights}
       sections={sections}

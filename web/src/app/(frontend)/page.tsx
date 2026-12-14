@@ -199,32 +199,35 @@ export default async function HomePage({
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      {/* Live Banner (ToR A.1 — Official SCC Crimson Red) */}
-      {isLiveNow && (
-        <div className="bg-[#ED2027] text-[#FFFFFF]">
-          <div className="container mx-auto flex flex-wrap items-center justify-center gap-3 py-2.5 text-center text-sm font-semibold">
-            <span className="inline-flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#F7E31D] animate-pulse" />
-              {lang === 'sw' ? 'TUKO MUBASHARA SASA — Jiunge na Ibada' : 'WE ARE LIVE NOW — Join Worship'}
-            </span>
-            <a
-              href={settings?.livestream?.liveStreamUrl || youtubeChannelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-[#FFFFFF] px-3.5 py-1 text-xs font-bold text-[#ED2027] hover:bg-[#F7E31D] hover:text-[#0B5190] transition"
-            >
-              {lang === 'sw' ? 'Tazama Mubashara' : 'Watch Live'}
-            </a>
+      {/* Reserve the sticky header's h-20 row and bottom border. */}
+      <div className="flex min-h-[calc(100svh-5rem-1px)] flex-col">
+        {/* Live Banner (ToR A.1 — Official SCC Crimson Red) */}
+        {isLiveNow && (
+          <div className="bg-[#ED2027] text-[#FFFFFF]">
+            <div className="container mx-auto flex flex-wrap items-center justify-center gap-3 py-2.5 text-center text-sm font-semibold">
+              <span className="inline-flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#F7E31D] animate-pulse" />
+                {lang === 'sw' ? 'TUKO MUBASHARA SASA — Jiunge na Ibada' : 'WE ARE LIVE NOW — Join Worship'}
+              </span>
+              <a
+                href={settings?.livestream?.liveStreamUrl || youtubeChannelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-[#FFFFFF] px-3.5 py-1 text-xs font-bold text-[#ED2027] hover:bg-[#F7E31D] hover:text-[#0B5190] transition"
+              >
+                {lang === 'sw' ? 'Tazama Mubashara' : 'Watch Live'}
+              </a>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* ZONE 2: PHOTOGRAPHIC HERO SLIDER (3 Dodoma Tanzania Slides — ToR 4.1 & B.2) */}
-      <HeroSlider
-        lang={lang}
-        youtubeChannelUrl={youtubeChannelUrl}
-        customTagline={settings?.tagline}
-      />
+        {/* ZONE 2: PHOTOGRAPHIC HERO SLIDER (3 Dodoma Tanzania Slides — ToR 4.1 & B.2) */}
+        <HeroSlider
+          lang={lang}
+          youtubeChannelUrl={youtubeChannelUrl}
+          customTagline={settings?.tagline}
+        />
+      </div>
 
       {/* ZONE 3: SENIOR PASTOR'S WELCOME (ToR 4.4 & B.2) */}
       <section id="welcome" className="bg-[#B8BCC1]/15 py-14 sm:py-20">
@@ -377,15 +380,14 @@ export default async function HomePage({
 
                 <p className="text-sm leading-relaxed text-[#FFFFFF]/90">
                   {lang === 'sw'
-                    ? 'Sikiliza muziki wa injili, mafundisho ya Neno la Mungu, na maombi mubashara popote ulipo duniani. Kichezaji chetu kinaendelea kucheza unapoendelea kuvinjari tovuti.'
-                    : 'Stream uplifting gospel music, biblical teachings, and live prayer sessions worldwide. Tap Listen Live below — the persistent player keeps playing while you browse the website.'}
+                    ? 'Sikiliza muziki wa injili, mafundisho ya Neno la Mungu, na maombi mubashara popote ulipo duniani.'
+                    : 'Stream uplifting gospel music, biblical teachings, and live prayer sessions worldwide.'}
                 </p>
 
                 <div className="flex flex-wrap gap-3 pt-1">
                   <RadioListenButton
                     variant="gold"
                     label={lang === 'sw' ? 'Anza Kusikiliza Sasa' : 'Listen Live Now'}
-                    playingLabel={lang === 'sw' ? 'Simamisha Redio' : 'Pause Radio'}
                   />
                   <a
                     href="https://onlineradiobox.com/tz/success/"

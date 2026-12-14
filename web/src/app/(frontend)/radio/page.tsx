@@ -75,7 +75,6 @@ export default async function RadioPage({
             <RadioListenButton
               variant="gold"
               label={lang === 'sw' ? 'Anza Kusikiliza Sasa' : 'Listen Live Now'}
-              playingLabel={lang === 'sw' ? 'Simamisha Redio' : 'Pause Radio'}
             />
             <a
               href={onlineRadioBoxUrl}

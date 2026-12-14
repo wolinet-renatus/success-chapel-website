@@ -15,6 +15,8 @@
   --scc-blue-deep: #0b5190;
   --scc-blue-globe: #3086ba;
   --scc-emerald: #059669;
+  --scc-selection: #047857;
+  --scc-selection-bg: #ecfdf5;
   --scc-violet: #7c3aed;
   --scc-amber: #d97706;
   --scc-red: #dc2626;
@@ -42,6 +44,11 @@
   --theme-elevation-100: #f1f5f9;
   --theme-elevation-150: #e8edf5;
   --theme-elevation-200: #d5deeb;
+  /* Pair Payload's foreground shades with the light admin surfaces above,
+     even when the browser prefers a dark color scheme. */
+  @for $shade from 5 through 20 {
+    --theme-elevation-#{$shade * 50}: var(--color-base-#{$shade * 50});
+  }
   --theme-text: var(--scc-text-primary);
 }
 
@@ -310,6 +317,281 @@ body {
 }
 
 /* Top App Header */
+.app-header__step-nav-wrapper {
+  min-width: 0;
+}
+
+.app-header__actions-wrapper {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+.app-header__actions > div:has(.scc-notifications) {
+  display: flex;
+  order: 1;
+}
+
+/* Keep the actual language picker and account button in the same flex row. */
+.app-header:has(.scc-account-trigger) {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-inline: var(--gutter-h) clamp(12px, 1.5vw, 24px);
+  gap: 12px;
+
+  .app-header__content,
+  .app-header__wrapper,
+  .app-header__controls-wrapper,
+  .app-header__actions-wrapper,
+  .app-header__actions {
+    display: contents;
+  }
+
+  .app-header__step-nav-wrapper {
+    flex: 1 1 0;
+    overflow: hidden;
+  }
+
+  .app-header__account,
+  .app-header__localizer-spacing,
+  .app-header__gradient-placeholder {
+    display: none;
+  }
+
+  .app-header__localizer.localizer {
+    position: static;
+    transform: none;
+    flex: none;
+    order: 2;
+  }
+
+  .app-header__actions > div:has(.scc-account-trigger) {
+    display: flex;
+    flex: none;
+    order: 3;
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    gap: 8px;
+    padding-inline: 10px;
+
+    .localizer-button__label {
+      display: none;
+    }
+  }
+}
+
+.scc-account-trigger,
+.scc-notifications {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: white;
+  color: var(--scc-text-primary);
+  border: 1px solid var(--scc-border-strong);
+  border-radius: 9px;
+  cursor: pointer;
+
+  &:hover, &:focus-visible {
+    color: var(--scc-blue-deep);
+    background: #eff6ff;
+  }
+}
+
+.scc-account-trigger {
+  border-radius: 50%;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #16a34a;
+  }
+}
+
+#scc-account-panel {
+  position: fixed;
+  inset: calc(var(--app-header-height) + 6px) clamp(12px, 3vw, 48px) auto auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(240px, calc(100vw - 24px));
+  max-height: calc(100dvh - var(--app-header-height) - 20px);
+  overflow-y: auto;
+  white-space: normal;
+  padding: 6px;
+  border: 1px solid var(--scc-border);
+  border-radius: 14px;
+  color: var(--scc-text-primary);
+  background: white;
+  box-shadow: 0 12px 32px #0f172a26;
+
+  .scc-account-summary {
+    padding: 10px 12px;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--scc-border);
+    margin-bottom: 4px;
+
+    span {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--scc-selection);
+    }
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    &:hover, &:focus-visible { background: #eff6ff; }
+  }
+
+  .scc-account-logout {
+    color: #b91c1c;
+
+    &:hover, &:focus-visible { background: #fef2f2; }
+  }
+}
+
+.scc-notifications__badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 17px;
+  padding: 0 4px;
+  border-radius: 12px;
+  background: #b91c1c;
+  color: white;
+  font: 700 10px/17px var(--scc-font-sans);
+}
+
+#scc-notifications-panel {
+  position: fixed;
+  inset: calc(var(--app-header-height) + 6px) clamp(12px, 3vw, 48px) auto auto;
+  margin: 0;
+  width: min(360px, 94vw, calc(100vw - 24px));
+  box-sizing: border-box;
+  max-height: calc(100dvh - var(--app-header-height) - 20px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  white-space: normal;
+  padding: 0;
+  border: 1px solid var(--scc-border);
+  border-radius: 14px;
+  color: var(--scc-text-primary);
+  background: white;
+  box-shadow: 0 12px 32px #0f172a26;
+
+  header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px 10px 16px;
+    font-size: 16px;
+    background: white;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--scc-text-secondary);
+    background: var(--scc-canvas);
+    cursor: pointer;
+  }
+
+  a {
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--scc-blue-deep);
+    color: white;
+    font-weight: 600;
+
+    &:hover { background: var(--scc-primary-hover); }
+  }
+}
+
+.scc-notification-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid var(--scc-border);
+  font-size: 13px;
+
+  > svg {
+    flex-shrink: 0;
+    padding: 8px;
+    box-sizing: content-box;
+    border-radius: 10px;
+    color: var(--scc-blue-deep);
+    background: #eff6ff;
+  }
+
+  > div {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  time {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--scc-text-secondary);
+  }
+}
+
+.scc-visit-website {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--scc-blue-deep);
+  color: var(--scc-white);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--scc-primary-hover);
+    color: var(--scc-white);
+  }
+
+  @media (max-width: 900px) {
+    padding: 10px;
+
+    span {
+      display: none;
+    }
+  }
+}
+
+
 .app-header {
   background-color: var(--scc-white) !important;
   border-bottom: 1px solid var(--scc-border) !important;
@@ -325,7 +607,7 @@ body {
   color: var(--scc-text-primary);
 }
 
-/* Top Bar (Search + Notifications + Primary +Create + Avatar) */
+/* Top Bar (Search + Primary +Create + Avatar) */
 .scc-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -421,23 +703,6 @@ body {
 .scc-topbar__icon-btn:hover {
   background: #f8fafc;
   color: var(--scc-primary);
-}
-
-.scc-topbar__badge {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 1.05rem;
-  height: 1.05rem;
-  border-radius: 9999px;
-  background: var(--scc-red);
-  color: var(--scc-white);
-  font-size: 0.62rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 3px;
 }
 
 .scc-create-wrap {
@@ -1350,7 +1615,8 @@ body {
 
 /* Primary Buttons & Action Pills across ALL Collections & Globals */
 .btn--style-primary,
-.pill--style-light.list-header__create-new-button,
+.list-create-new-doc__create-new-button,
+.list-header__create-new-button,
 .list-header__title-actions .pill,
 .collection-list__no-results .btn {
   background-color: var(--scc-primary) !important;
@@ -1365,6 +1631,8 @@ body {
 }
 
 .btn--style-primary:hover,
+.list-create-new-doc__create-new-button:hover,
+.list-header__create-new-button:hover,
 .list-header__title-actions .pill:hover {
   background-color: var(--scc-primary-hover) !important;
   border-color: var(--scc-primary-hover) !important;
@@ -1384,13 +1652,101 @@ body {
   border-color: #94a3b8 !important;
 }
 
+/* Shared list actions, including Columns, Filters, Sort and Group By. */
+.btn--style-pill:not(.btn--disabled) {
+  --color: var(--scc-text-primary);
+  --bg-color: var(--scc-border);
+  --hover-color: var(--scc-blue-deep);
+  --hover-bg: #dbeafe;
+}
+
+.list-controls .search-bar {
+  background: transparent;
+  min-height: 0;
+  align-items: center;
+  grid-template-columns: var(--icon-width) minmax(0, 1fr);
+  grid-template-rows: auto;
+  gap: 8px 0;
+
+  &:has(.search-bar__actions) {
+    grid-template-columns: var(--icon-width) minmax(0, 1fr) auto;
+  }
+
+  .search-filter {
+    min-width: 0;
+    background: transparent;
+  }
+
+  .search-filter__input {
+    min-height: 40px;
+    box-sizing: border-box;
+  }
+}
+
+.list-controls .search-bar__actions {
+  grid-area: 1 / 3 / 2 / 4;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+  margin-inline-start: 8px;
+  gap: 8px;
+}
+
+.list-controls .search-bar__actions .pill--style-light {
+  color: var(--scc-text-primary);
+  background: var(--scc-white);
+  border: 1px solid var(--scc-border-strong);
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 6px 12px;
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 6px;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: #eff6ff;
+    border-color: var(--scc-primary);
+    color: var(--scc-primary-hover);
+  }
+}
+
+:is(.btn, .pill--has-action):focus-visible {
+  outline: 2px solid var(--scc-primary);
+  outline-offset: 2px;
+}
+
 /* Collection List Header (All 17 Collections) */
 .collection-list {
   padding-bottom: 48px;
 }
 
 .list-header {
-  margin-bottom: 20px;
+  padding-top: clamp(16px, 2vw, 24px);
+  margin-bottom: 16px;
+}
+
+.list-header__title-and-actions {
+  align-items: center;
+  gap: 12px;
+}
+
+.list-header__title-actions,
+.list-header__actions {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.list-header__title-actions :is(.btn, .pill) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 40px;
+  line-height: 20px;
+  padding: 6px 14px !important;
 }
 
 .list-header__title {
@@ -1409,6 +1765,7 @@ body {
 
 /* List Search & Filter Controls Bar */
 .list-controls {
+  container-type: inline-size;
   background: var(--scc-surface);
   border: 1px solid var(--scc-border);
   border-radius: 12px;
@@ -1418,7 +1775,7 @@ body {
 }
 
 .search-filter__input,
-.list-controls input[type='text'],
+.list-controls input[type='text']:not(:where(.rs__control input)),
 .list-controls input[type='search'] {
   font-size: 14px !important;
   background-color: #f8fafc !important;
@@ -1439,6 +1796,29 @@ body {
   border-radius: 8px !important;
   font-size: 13px !important;
   font-weight: 500 !important;
+}
+
+/* Stack the toolbar when the sidebar or a drawer limits the available width. */
+@container (max-width: 720px) {
+  .list-controls .search-bar:has(.search-bar__actions) {
+    grid-template-columns: var(--icon-width) minmax(0, 1fr);
+  }
+
+  .list-controls .search-bar__actions {
+    grid-area: 2 / 1 / 3 / 3;
+    margin-inline-start: 0;
+  }
+
+  .list-controls .search-bar__actions .pill--style-light {
+    flex: 1 0 100px;
+    padding-inline: 8px;
+  }
+}
+
+@container (max-width: 440px) {
+  .list-controls .search-bar__actions .pill--style-light {
+    flex-basis: calc(50% - 4px);
+  }
 }
 
 /* Elevated Data Tables (All 17 Collection List Views — Clean Rounded Fit) */
@@ -1520,8 +1900,8 @@ body {
   text-decoration: underline;
 }
 
-/* Native Edit/Create Input Height & Clean Fit */
-.field-type input[type='text'],
+/* React Select provides its own border and focus ring around the search input. */
+.field-type input[type='text']:not(:where(.rs__control input)),
 .field-type input[type='email'],
 .field-type input[type='password'],
 .field-type input[type='number'],
@@ -1570,6 +1950,25 @@ body {
   font-size: 13px !important;
 }
 
+.document-fields__main {
+  min-width: 0;
+  box-sizing: border-box;
+  padding-inline: clamp(12px, 2vw, 32px);
+}
+
+/* The edit card already supplies the inset. Keep Payload's full-bleed
+   tabs and groups within that card, including when the sidebar wraps. */
+.document-fields__fields {
+  --gutter-h: 0px;
+  --main-field-margin: 0px;
+  min-width: 0;
+}
+
+.document-fields__fields > .tabs-field,
+.document-fields__fields > .group-field {
+  margin-inline: 0;
+}
+
 .document-fields__edit {
   background: var(--scc-surface);
   border: 1px solid var(--scc-border);
@@ -1600,7 +1999,7 @@ body {
   margin-top: 5px !important;
 }
 
-.field-type input[type='text'],
+.field-type input[type='text']:not(:where(.rs__control input)),
 .field-type input[type='email'],
 .field-type input[type='password'],
 .field-type input[type='number'],
@@ -1616,7 +2015,7 @@ body {
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
-.field-type input:focus,
+.field-type input:focus:not(:where(.rs__control input)),
 .field-type textarea:focus,
 .rs__control--is-focused {
   border-color: var(--scc-primary) !important;
@@ -1764,9 +2163,44 @@ body {
   color: var(--scc-primary) !important;
 }
 
+.rs__menu,
+.checkbox-input__input,
+.radio-input__styled-radio {
+  background-color: var(--scc-white);
+}
+
+.rs__control .dropdown-indicator,
+.rs__control .rs__indicator,
+.rs__single-value,
+.rs__option {
+  color: var(--scc-text-primary);
+}
+
 .rs__option--is-selected {
-  background-color: var(--scc-primary) !important;
-  color: var(--scc-white) !important;
+  background-color: var(--scc-selection-bg) !important;
+  color: var(--scc-selection) !important;
+  font-weight: 600;
+}
+
+.rs__option--is-selected.rs__option--is-focused {
+  background-color: #d1fae5 !important;
+}
+
+.checkbox-input--checked .checkbox-input__input,
+.radio-input--is-selected .radio-input__styled-radio {
+  background-color: var(--scc-selection-bg);
+  border-color: var(--scc-selection);
+}
+
+.checkbox-input__icon .icon--check,
+.rs__option .icon--check,
+.popup .icon--check {
+  color: var(--scc-selection);
+}
+
+.radio-input--is-selected .radio-input__styled-radio::before {
+  background-color: var(--scc-selection);
+  border-color: var(--scc-selection-bg);
 }
 
 /* Date Picker Input & Calendar Popup */
@@ -1843,7 +2277,7 @@ body {
 }
 
 /* Validation Error States */
-.field-type.error input,
+.field-type.error input:not(:where(.rs__control input)),
 .field-type.error textarea,
 .field-type.error .rs__control {
   border-color: var(--scc-red) !important;
@@ -1873,13 +2307,12 @@ body {
 }
 
 .document-fields--no-sidebar .document-fields__main {
-  max-width: 1120px;
   padding-top: 8px !important;
   padding-bottom: 16px !important;
 }
 
 .document-fields--no-sidebar .document-fields__edit {
-  padding: 18px 22px !important;
+  padding: 18px clamp(14px, 2vw, 22px) !important;
   margin-top: 10px !important;
   margin-bottom: 12px !important;
   border-radius: 12px !important;

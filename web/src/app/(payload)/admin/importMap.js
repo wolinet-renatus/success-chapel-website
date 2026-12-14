@@ -27,6 +27,9 @@ import { RowLabel as RowLabel_1f6ff6ff633e3695d348f4f3c58f1466 } from '@/Footer/
 import { default as default_359b38e50b6dfd9ea3bc6c18e32395a2 } from '@/components/admin/SuccessChapelNav'
 import { default as default_d500ae2ad98a0a33d640ae0ac1a3417c } from '@/components/admin/AdminIcon'
 import { default as default_b80a86fce1072afc84cd6a430a965697 } from '@/components/admin/AdminLogo'
+import { default as default_eeca50b47fd6c0f9cca823fbfb386348 } from '@/components/admin/AccountMenu'
+import { default as default_640cb6dd9bc64740b3022a5c9edd45bb } from '@/components/admin/Notifications'
+import { default as default_47b6bbe9f61c2078c84ca0671fe5d506 } from '@/components/admin/VisitWebsite'
 import { default as default_380afaeea2d45f396e81f036010b9e99 } from '@/components/AfterLogin'
 import { default as default_8a7ab0eb7ab5c511aba12e68480bfe5e } from '@/components/BeforeLogin'
 import { default as default_569ccd7f992d3c620e768d12cf482134 } from '@/components/admin/SuccessChapelDashboard'
@@ -63,6 +66,9 @@ export const importMap = {
   "@/components/admin/SuccessChapelNav#default": default_359b38e50b6dfd9ea3bc6c18e32395a2,
   "@/components/admin/AdminIcon#default": default_d500ae2ad98a0a33d640ae0ac1a3417c,
   "@/components/admin/AdminLogo#default": default_b80a86fce1072afc84cd6a430a965697,
+  "@/components/admin/AccountMenu#default": default_eeca50b47fd6c0f9cca823fbfb386348,
+  "@/components/admin/Notifications#default": default_640cb6dd9bc64740b3022a5c9edd45bb,
+  "@/components/admin/VisitWebsite#default": default_47b6bbe9f61c2078c84ca0671fe5d506,
   "@/components/AfterLogin#default": default_380afaeea2d45f396e81f036010b9e99,
   "@/components/BeforeLogin#default": default_8a7ab0eb7ab5c511aba12e68480bfe5e,
   "@/components/admin/SuccessChapelDashboard#default": default_569ccd7f992d3c620e768d12cf482134,

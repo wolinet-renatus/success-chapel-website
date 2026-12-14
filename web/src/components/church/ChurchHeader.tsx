@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { Globe, Heart, LogIn, Menu, Pause, Play, Radio, X } from 'lucide-react'
+import { Globe, Heart, LogIn, Menu, Play, Radio, X } from 'lucide-react'
 import { useRadio } from './RadioProvider'
 
 export interface CmsNavItem {
@@ -19,7 +19,7 @@ interface ChurchHeaderProps {
 
 export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { isPlaying, togglePlay } = useRadio()
+  const { openRadio } = useRadio()
   const pathname = usePathname() || '/'
   const searchParams = useSearchParams()
   const lang = searchParams.get('lang') === 'sw' ? 'sw' : 'en'
@@ -30,7 +30,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#B8BCC1]/45 bg-[#FFFFFF]/98 text-[#0B5190] backdrop-blur-md shadow-xs">
-      <div className="flex h-20 w-full items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
+      <div className="flex h-20 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Official SCC Logo Only — Crisp, Prominent, High Visibility */}
         <Link
           href={lang === 'sw' ? '/?lang=sw' : '/'}
@@ -50,7 +50,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
 
         {/* Full-Width Evenly Spread Desktop Navigation (100% Payload CMS Header Global) */}
         <nav
-          className="hidden lg:flex flex-1 items-center justify-evenly px-6 xl:px-10"
+          className="hidden lg:flex flex-1 items-center justify-end gap-2 xl:gap-4 pr-3 xl:pr-5"
           aria-label="Main navigation"
         >
           {navItems.map((item) =>
@@ -80,23 +80,11 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
         <div className="flex shrink-0 items-center gap-2.5">
           <button
             type="button"
-            onClick={togglePlay}
+            onClick={openRadio}
             className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#3086BA]/45 bg-[#0B5190]/5 px-3.5 py-2 text-xs font-bold text-[#0B5190] hover:bg-[#0B5190] hover:text-[#FFFFFF] transition cursor-pointer"
           >
-            {isPlaying ? (
-              <Pause className="h-3.5 w-3.5 text-[#ED2027]" />
-            ) : (
-              <Radio className="h-3.5 w-3.5 text-[#ED8D37]" />
-            )}
-            <span>
-              {isPlaying
-                ? lang === 'sw'
-                  ? 'Inacheza'
-                  : 'Live'
-                : lang === 'sw'
-                  ? 'Sikiliza'
-                  : 'Listen Live'}
-            </span>
+            <Radio className="h-3.5 w-3.5 text-[#ED8D37]" />
+            <span>{lang === 'sw' ? 'Sikiliza' : 'Listen Live'}</span>
           </button>
 
           <Link
@@ -154,12 +142,12 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
             <button
               type="button"
               onClick={() => {
-                togglePlay()
+                openRadio()
                 setMobileOpen(false)
               }}
               className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B5190] px-3 py-2.5 text-sm font-bold text-[#FFFFFF]"
             >
-              {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              <Play className="h-4 w-4" />
               <span>{lang === 'sw' ? 'Sikiliza Redio' : 'Listen Live Radio'}</span>
             </button>
 

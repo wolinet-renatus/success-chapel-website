@@ -42,6 +42,12 @@ export default buildConfig({
     },
     components: {
       Nav: '@/components/admin/SuccessChapelNav',
+      // Payload renders header actions in reverse order, before the account link.
+      actions: [
+        '@/components/admin/AccountMenu',
+        '@/components/admin/Notifications',
+        '@/components/admin/VisitWebsite',
+      ],
       beforeLogin: ['@/components/BeforeLogin'],
       afterLogin: ['@/components/AfterLogin'],
       graphics: {

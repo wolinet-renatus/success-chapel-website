@@ -86,6 +86,40 @@ export const SuccessChapelNavClient: React.FC<SuccessChapelNavClientProps> = ({
   const pathname = usePathname()
   const { hydrated, navOpen, navRef, shouldAnimate } = useNav()
 
+  const menuRef = React.useRef<HTMLElement>(null)
+  const scrollKey = `${adminRoute}:sidebar-scroll`
+
+  React.useLayoutEffect(() => {
+    const menu = menuRef.current
+    if (!navOpen || !menu) return
+
+    // Payload can remount the sidebar when switching admin views.
+    try {
+      const saved = sessionStorage.getItem(scrollKey)
+      if (saved !== null) menu.scrollTop = Number(saved)
+    } catch {
+      // Storage may be disabled. Still reveal the current link.
+    }
+
+    const active = menu.querySelector('[aria-current="page"]')
+    if (!active) return
+
+    // Scroll only the menu and only by the distance the link is clipped.
+    const bounds = menu.getBoundingClientRect()
+    const item = active.getBoundingClientRect()
+    if (item.top < bounds.top) menu.scrollTop += item.top - bounds.top
+    else if (item.bottom > bounds.bottom) menu.scrollTop += item.bottom - bounds.bottom
+  }, [navOpen, pathname, scrollKey])
+
+  function rememberScroll(event: React.UIEvent<HTMLElement>) {
+    if (!navOpen) return
+    try {
+      sessionStorage.setItem(scrollKey, String(event.currentTarget.scrollTop))
+    } catch {
+      // Browsing with storage disabled.
+    }
+  }
+
   const asideClasses = [
     'nav',
     'scc-nav',
@@ -118,12 +152,18 @@ export const SuccessChapelNavClient: React.FC<SuccessChapelNavClientProps> = ({
         </div>
 
         {/* Scrollable Navigation Groups */}
-        <nav className="scc-nav__groups" aria-label="CMS navigation">
+        <nav
+          ref={menuRef}
+          onScroll={rememberScroll}
+          className="scc-nav__groups"
+          aria-label="CMS navigation"
+        >
           {/* MAIN Group */}
           <div className="scc-nav__group">
             <div className="scc-nav__group-label">MAIN</div>
             <Link
               href={adminRoute}
+              aria-current={isDashboardActive ? 'page' : undefined}
               className={`scc-nav__item${isDashboardActive ? ' scc-nav__item--active' : ''}`}
             >
               <LayoutDashboard size={16} className="scc-nav__item-icon" aria-hidden="true" />
@@ -142,6 +182,7 @@ export const SuccessChapelNavClient: React.FC<SuccessChapelNavClientProps> = ({
                   <Link
                     key={item.key}
                     href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`scc-nav__item${isActive ? ' scc-nav__item--active' : ''}`}
                   >
                     <IconComp size={16} />

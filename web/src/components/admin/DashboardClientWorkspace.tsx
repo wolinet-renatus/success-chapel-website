@@ -3,11 +3,9 @@
 import Link from 'next/link'
 import React, { useMemo, useState } from 'react'
 import {
-  Bell,
   Building2,
   Calendar,
   ChevronRight,
-  ExternalLink,
   FileText,
   FolderOpen,
   HeartHandshake,
@@ -81,7 +79,6 @@ export interface DashboardClientWorkspaceProps {
   todayLabel: string
   adminRoute: string
   dbError: boolean
-  pendingPrayers: number
   stats: DashboardStatItem[]
   insights: InsightItem[]
   sections: SerializedSection[]
@@ -117,7 +114,6 @@ export const DashboardClientWorkspace: React.FC<DashboardClientWorkspaceProps> =
   todayLabel,
   adminRoute,
   dbError,
-  pendingPrayers,
   stats,
   insights,
   sections,
@@ -199,7 +195,7 @@ export const DashboardClientWorkspace: React.FC<DashboardClientWorkspaceProps> =
 
   return (
     <div className="scc-dashboard">
-      {/* Top Action Bar (Search + Notifications + Primary +Create + User Pill) */}
+      {/* Top Action Bar (Search + Primary +Create + User Pill) */}
       <div className="scc-topbar">
         <div className="scc-topbar__search">
           <Search size={15} className="scc-topbar__search-icon" aria-hidden="true" />
@@ -233,27 +229,6 @@ export const DashboardClientWorkspace: React.FC<DashboardClientWorkspaceProps> =
             aria-label="Browse by Folder"
           >
             <FolderOpen size={16} />
-          </Link>
-
-          <Link
-            href="/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="scc-topbar__icon-btn"
-            title="View public website"
-            aria-label="View public website"
-          >
-            <ExternalLink size={16} />
-          </Link>
-
-          <Link
-            href={`${adminRoute}/collections/prayer-requests`}
-            className="scc-topbar__icon-btn"
-            title="Pending prayer requests"
-            aria-label={`${pendingPrayers} pending prayer requests`}
-          >
-            <Bell size={16} />
-            {pendingPrayers > 0 && <span className="scc-topbar__badge">{pendingPrayers}</span>}
           </Link>
 
           {quickCreateLinks.length > 0 && (
