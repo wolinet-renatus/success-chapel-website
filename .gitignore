@@ -19,6 +19,7 @@ web/backups/
 web/media/
 *.sql
 *.sql.gz
+!web/database/success_chapel_full.sql
 
 # Logs & test artifacts
 *.log

@@ -24,10 +24,11 @@ Official digital ministry platform and Content Management System for **Success o
   - Live PostgreSQL KPI stats, real-time CMS search, `+` quick-create buttons, and mobile-first responsive tab bar
 
 ## Repository Structure
-> **New to this codebase?** Start with the **[Developer Guide & Codebase Blueprint](docs/DEVELOPER_GUIDE.md)** for the architecture diagram, full file skeleton, Day-1 setup walkthrough, and "Where do I edit...?" lookup table.
+> **New to this codebase?** Start with the **[Developer Handover: Database Snapshot, Media & One-Command Setup](docs/DEV_HANDOVER_DATABASE_AND_SETUP.md)** (`cd web && ./scripts/dev-bootstrap.sh`) to get the exact same PostgreSQL tables, seeded data, and media locally, plus the **[Developer Guide & Codebase Blueprint](docs/DEVELOPER_GUIDE.md)** for the architecture diagram and file skeleton.
 
 ```text
 ├── docs/
+│   ├── DEV_HANDOVER_DATABASE_AND_SETUP.md     # Full PostgreSQL dump, media archive & 1-command dev bootstrap
 │   ├── DEVELOPER_GUIDE.md                     # Architecture diagram, skeleton & Day-1 developer guide
 │   ├── ANNEXURE_G2_VENDOR_CLARIFICATION_LETTER.md
 │   └── PAYLOAD_CMS_SCHEMA_DESIGN.md
