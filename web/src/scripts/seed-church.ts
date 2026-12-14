@@ -96,6 +96,27 @@ async function seed() {
     console.log(`[seed] Created Editor user: ${editorEmail}`)
   }
 
+  const authorEmail = 'author@successchapel.or.tz'
+  const existingAuthor = await payload.find({
+    collection: 'users',
+    where: { email: { equals: authorEmail } },
+    limit: 1,
+  })
+
+  if (existingAuthor.docs.length === 0) {
+    await payload.create({
+      collection: 'users',
+      data: {
+        name: 'Ministry Content Author',
+        email: authorEmail,
+        password: process.env.SEED_AUTHOR_PASSWORD || 'AuthorChapel@2026',
+        role: 'author',
+        phone: '+255 754 000 102',
+      },
+    })
+    console.log(`[seed] Created Author user: ${authorEmail}`)
+  }
+
   // 2. Upload realistic Tanzanian photography into Media collection
   const heroImg = await uploadImageIfPresent(
     payload,

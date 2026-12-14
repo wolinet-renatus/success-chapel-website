@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict LGFzFDJJfRdqmeG9BLGhDhmAQOJf38Fhw4dlHLWZois4QWtVBMABDo5yj847ffn
+\restrict SFucebIjLH9UwEFvqHuBnpx7RP0iPi3ByJedBEh8OXcSymRNYWGjbg4ryZeqZ4b
 
 -- Dumped from database version 16.16
 -- Dumped by pg_dump version 16.16
@@ -5666,7 +5666,7 @@ COPY public.categories_breadcrumbs (_order, _parent_id, _locale, id, doc_id, url
 COPY public.church_branches (id, slug, status, city, google_maps_url, google_maps_embed_url, campus_pastor, phone, whatsapp, email, hero_image_id, updated_at, created_at) FROM stdin;
 1	dodoma-hq	headquarters	Dodoma	\N	\N	Rev. Dr. Sako Mayrick	+255 754 000 100	\N	\N	7	2026-12-13 06:11:52.454+00	2026-12-13 06:11:52.404+00
 3	expansion-2027	planned	Mbeya · Arusha · Mwanza	\N	\N	\N	\N	\N	\N	10	2026-12-13 06:11:52.594+00	2026-12-13 06:11:52.561+00
-2	dar-es-salaam	active	Dar es Salaam	\N	\N	Success Chapel Pastoral Team	+255 754 000 102	\N	\N	5	2026-12-13 21:45:38.33+00	2026-12-13 06:11:52.485+00
+2	dar-es-salaam	active	Dar es Salaam	\N	\N	Success Chapel Pastoral Team	+255 754 000 102	\N	\N	5	2026-12-14 06:24:33.655+00	2026-12-13 06:11:52.485+00
 \.
 
 
@@ -5679,8 +5679,8 @@ Dodoma Headquarters (Nzinje Zuzu)	Nzinje Zuzu, Dodoma, Tanzania	2	en	1
 Makao Makuu Dodoma (Nzinje Zuzu)	Nzinje Zuzu, Dodoma, Tanzania	3	sw	1
 2027 Expansion Campuses	Planned branches in Mbeya, Arusha, and Mwanza by 2027	8	en	3
 Matawi Mapya ya 2027	Matawi yanayotarajiwa Mbeya, Arusha na Mwanza kufikia 2027	9	sw	3
-Dar es Salaam Branch	Majumba Sita, Opposite Airwing along Nyerere Road, Dar es Salaam	12	en	2
-Tawi la Dar es Salaam	Majumba Sita, Mkabili na Airwing barabara ya Nyerere, Dar es Salaam	13	sw	2
+Dar es Salaam Branch	Majumba Sita, Opposite Airwing along Nyerere Road, Dar es Salaam	16	en	2
+Tawi la Dar es Salaam	Majumba Sita, Mkabili na Airwing barabara ya Nyerere, Dar es Salaam	17	sw	2
 \.
 
 
@@ -5705,8 +5705,8 @@ COPY public.church_branches_service_times_locales (label, id, _locale, _parent_i
 Sunday Celebration Service	4	en	6b1e3728ab2fba2ea0fb0456
 Midweek Word & Prayer	5	en	6b1e3728ab2fba2ea0fb0457
 Friday Worship & Breakthrough	6	en	6b1e3728ab2fba2ea0fb0458
-Sunday Worship Service	13	en	6b1e3728ab2fba2ea0fb0459
-Midweek Fellowship	14	en	6b1e3728ab2fba2ea0fb045a
+Sunday Worship Service	17	en	6b1e3728ab2fba2ea0fb0459
+Midweek Fellowship	18	en	6b1e3728ab2fba2ea0fb045a
 \.
 
 
@@ -5715,7 +5715,7 @@ Midweek Fellowship	14	en	6b1e3728ab2fba2ea0fb045a
 --
 
 COPY public.church_settings (id, church_name, pastor_welcome_pastor_name, pastor_welcome_welcome_video_url, pastor_welcome_pastor_photo_id, livestream_youtube_channel_url, livestream_youtube_channel_id, livestream_is_live_now, livestream_live_stream_url, bank_transfer_details_bank_name, bank_transfer_details_account_name, bank_transfer_details_account_number, bank_transfer_details_swift_code, bank_transfer_details_branch_name, social_links_facebook, social_links_instagram, social_links_youtube, social_links_whatsapp, social_links_tiktok, primary_contact_phone, primary_contact_whatsapp_number, primary_contact_email, primary_contact_address, updated_at, created_at) FROM stdin;
-1	Success of Christ Church (Success Chapel)	Rev. Dr. Sako Mayrick		6	https://www.youtube.com/@rev.dr.sakomayrick4464		f	https://www.youtube.com/@rev.dr.sakomayrick4464/live	CRDB Bank Tanzania (Demo)	Success of Christ Church	0150-XXXX-XXXX-00	CORUTZTZ	Dodoma Main Branch	https://facebook.com/pastorsako	https://instagram.com/pastorsako	https://www.youtube.com/@rev.dr.sakomayrick4464	https://wa.me/255754000100	https://tiktok.com/@successchapel	+255 754 000 100	+255 754 000 100	office@successchapel.or.tz	Success Chapel, Nzinje Zuzu, Dodoma, Tanzania	2026-12-13 21:45:38.185+00	2026-12-13 06:11:52.288+00
+1	Success of Christ Church (Success Chapel)	Rev. Dr. Sako Mayrick		6	https://www.youtube.com/@rev.dr.sakomayrick4464		f	https://www.youtube.com/@rev.dr.sakomayrick4464/live	CRDB Bank Tanzania (Demo)	Success of Christ Church	0150-XXXX-XXXX-00	CORUTZTZ	Dodoma Main Branch	https://facebook.com/pastorsako	https://instagram.com/pastorsako	https://www.youtube.com/@rev.dr.sakomayrick4464	https://wa.me/255754000100	https://tiktok.com/@successchapel	+255 754 000 100	+255 754 000 100	office@successchapel.or.tz	Success Chapel, Nzinje Zuzu, Dodoma, Tanzania	2026-12-14 06:24:33.462+00	2026-12-13 06:11:52.288+00
 \.
 
 
@@ -5724,9 +5724,9 @@ COPY public.church_settings (id, church_name, pastor_welcome_pastor_name, pastor
 --
 
 COPY public.church_settings_giving_projects (_order, _parent_id, id) FROM stdin;
-1	1	6b1f120271d018b19e892475
-2	1	6b1f120271d018b19e892476
-3	1	6b1f120271d018b19e892477
+1	1	6b1f8ba1d4ff8332d7b6d1e3
+2	1	6b1f8ba1d4ff8332d7b6d1e4
+3	1	6b1f8ba1d4ff8332d7b6d1e5
 \.
 
 
@@ -5735,12 +5735,12 @@ COPY public.church_settings_giving_projects (_order, _parent_id, id) FROM stdin;
 --
 
 COPY public.church_settings_giving_projects_locales (title, description, id, _locale, _parent_id) FROM stdin;
-100 Million to Jesus 2030 (Outreach)	Partnering with local village authorities across Tanzania and DRC to establish autonomous places of worship with local clergy, reaching 100 million people from underserved communities spiritually, emotionally, and physically.	4	en	6b1f120271d018b19e892475
-100 Million to Jesus 2030 (Outreach)	Partnering with local village authorities across Tanzania and DRC to establish autonomous places of worship with local clergy, reaching 100 million people from underserved communities spiritually, emotionally, and physically.	5	sw	6b1f120271d018b19e892475
-City of God Project 2026 & Prayer House	Developing the Ministry's 5-acre plot 12 km off Dodoma Capital City — featuring prayer rooms, a 50,000-seater Chapel & Conference Facility, 50 family recreational rooms, Bible School, Vocational Skills Training Center, Leadership Institute, and Youth Talent Center.	6	en	6b1f120271d018b19e892476
-City of God Project 2026 & Prayer House	Developing the Ministry's 5-acre plot 12 km off Dodoma Capital City — featuring prayer rooms, a 50,000-seater Chapel & Conference Facility, 50 family recreational rooms, Bible School, Vocational Skills Training Center, Leadership Institute, and Youth Talent Center.	7	sw	6b1f120271d018b19e892476
-Empower Staff & Support Missionaries	Sustaining full-time pastoral staff, counseling, and missionaries spreading the Gospel across Tanzania and around the world.	8	en	6b1f120271d018b19e892477
-Empower Staff & Support Missionaries	Sustaining full-time pastoral staff, counseling, and missionaries spreading the Gospel across Tanzania and around the world.	9	sw	6b1f120271d018b19e892477
+100 Million to Jesus 2030 (Outreach)	Partnering with local village authorities across Tanzania and DRC to establish autonomous places of worship with local clergy, reaching 100 million people from underserved communities spiritually, emotionally, and physically.	25	en	6b1f8ba1d4ff8332d7b6d1e3
+100 Million to Jesus 2030 (Outreach)	Partnering with local village authorities across Tanzania and DRC to establish autonomous places of worship with local clergy, reaching 100 million people from underserved communities spiritually, emotionally, and physically.	26	sw	6b1f8ba1d4ff8332d7b6d1e3
+City of God Project 2026 & Prayer House	Developing the Ministry's 5-acre plot 12 km off Dodoma Capital City — featuring prayer rooms, a 50,000-seater Chapel & Conference Facility, 50 family recreational rooms, Bible School, Vocational Skills Training Center, Leadership Institute, and Youth Talent Center.	27	en	6b1f8ba1d4ff8332d7b6d1e4
+City of God Project 2026 & Prayer House	Developing the Ministry's 5-acre plot 12 km off Dodoma Capital City — featuring prayer rooms, a 50,000-seater Chapel & Conference Facility, 50 family recreational rooms, Bible School, Vocational Skills Training Center, Leadership Institute, and Youth Talent Center.	28	sw	6b1f8ba1d4ff8332d7b6d1e4
+Empower Staff & Support Missionaries	Sustaining full-time pastoral staff, counseling, and missionaries spreading the Gospel across Tanzania and around the world.	29	en	6b1f8ba1d4ff8332d7b6d1e5
+Empower Staff & Support Missionaries	Sustaining full-time pastoral staff, counseling, and missionaries spreading the Gospel across Tanzania and around the world.	30	sw	6b1f8ba1d4ff8332d7b6d1e5
 \.
 
 
@@ -5749,8 +5749,8 @@ Empower Staff & Support Missionaries	Sustaining full-time pastoral staff, counse
 --
 
 COPY public.church_settings_locales (tagline, pastor_welcome_greeting_heading, pastor_welcome_greeting_text, id, _locale, _parent_id, registration_info, about_story, vision_text, mission_text, community_overview, legal_status_summary, pastor_welcome_greeting_summary) FROM stdin;
-"All things are possible by faith" — Luke 9:23	A Warm Welcome from Rev. Dr. Sako Mayrick	\N	10	en	1	Registered under CAP. 337 of the Laws of Tanzania (Reg. No. 22292) · Member of CPCT	Our Church started as a home fellowship and moved to its city headquarters in Dodoma (Nzinje Zuzu). Our church (SCC) is registered under CAP. 337 of the Laws of Tanzania by the Ministry of Home Affairs with registration number 22292 and is a member institution of the Council of Pentecostal Churches of Tanzania (CPCT). The governance of the church is comprised of the Registered Board of Trustees of Success of Christ Ministries and the local Church Board that oversees church finances and administration.	The vision of the church is to raise a family of inclusive believers who are empowered to know Jesus in person and prosper spiritually, financially, and in health to the glory of God (3 John 1:2).	To raise members of the body of Christ with abilities and capabilities to hear the voice of God for sustainable success in every area of life — helping people experience Christ rather than man-made religion, so they grow strong in Christ and take the Christ experience to the world.	Christ never guaranteed us a smooth ride to heaven; there may be tough times of pain or crisis, yet you do not have to walk it alone. Our pastoral staff and volunteers are here to support you with both prayer support and face-to-face ministry, building self-governing churches and loving communities across Tanzania and the nations.	Success of Christ Church (Success Chapel) is established and registered as a religious, voluntary, non-political, and charitable non-profit organization under CAP. 337 of the Laws of Tanzania (Registration No. 22292), in perpetual existence and affiliated with the Council of Pentecostal Churches of Tanzania (CPCT).	From the moment you walk through the doors of Success Chapel, you are welcomed into a safe, loving family where people from all walks of life experience Christ, uplifting worship, and a relevant Word for everyday life.
-"Yote yanawezekana kwake aaminiye" — Luka 9:23	Karibu Nyumbani — Ujumbe wa Rev. Dr. Sako Mayrick	\N	11	sw	1	Imesajiliwa chini ya Sheria ya Tanzania CAP. 337 (Usajili Na. 22292) · Mwanachama wa CPCT	Kanisa letu lilianza kama ushirika wa nyumbani na kuhamia Makao Makuu huko Nzinje Zuzu, Dodoma. Success of Christ Church (SCC) limesajiliwa chini ya CAP. 337 (Usajili Na. 22292) na ni mwanachama wa CPCT, likiongozwa na Bodi ya Wadhamini na Bodi ya Kanisa.	Maono ya kanisa ni kulea familia ya waamini jumuishi wanaomjua Yesu binafsi na kufanikiwa kiroho, kifedha na kiafya kwa utukufu wa Mungu (3 Yohana 1:2).	Kuwajenga waamini wenye uwezo wa kusikia sauti ya Mungu kwa mafanikio endelevu katika kila eneo la maisha na kuwasaidia watu kumfahamu Kristo binafsi.	Wachungaji na watumishi wetu wako tayari kusimama nawe katika maombi, ushauri na huduma ya ana kwa ana ili usitembee peke yako katika nyakati ngumu.	Success of Christ Church (Success Chapel) is established and registered as a religious, voluntary, non-political, and charitable non-profit organization under CAP. 337 of the Laws of Tanzania (Registration No. 22292), in perpetual existence and affiliated with the Council of Pentecostal Churches of Tanzania (CPCT).	Tangu unapoingia katika milango ya Success Chapel, unakaribishwa katika familia yenye upendo, ibada yenye kuinua, na Neno la Mungu linalogusa maisha yako ya kila siku.
+"All things are possible by faith" — Luke 9:23	A Warm Welcome from Rev. Dr. Sako Mayrick	\N	18	en	1	Registered under CAP. 337 of the Laws of Tanzania (Reg. No. 22292) · Member of CPCT	Our Church started as a home fellowship and moved to its city headquarters in Dodoma (Nzinje Zuzu). Our church (SCC) is registered under CAP. 337 of the Laws of Tanzania by the Ministry of Home Affairs with registration number 22292 and is a member institution of the Council of Pentecostal Churches of Tanzania (CPCT). The governance of the church is comprised of the Registered Board of Trustees of Success of Christ Ministries and the local Church Board that oversees church finances and administration.	The vision of the church is to raise a family of inclusive believers who are empowered to know Jesus in person and prosper spiritually, financially, and in health to the glory of God (3 John 1:2).	To raise members of the body of Christ with abilities and capabilities to hear the voice of God for sustainable success in every area of life — helping people experience Christ rather than man-made religion, so they grow strong in Christ and take the Christ experience to the world.	Christ never guaranteed us a smooth ride to heaven; there may be tough times of pain or crisis, yet you do not have to walk it alone. Our pastoral staff and volunteers are here to support you with both prayer support and face-to-face ministry, building self-governing churches and loving communities across Tanzania and the nations.	Success of Christ Church (Success Chapel) is established and registered as a religious, voluntary, non-political, and charitable non-profit organization under CAP. 337 of the Laws of Tanzania (Registration No. 22292), in perpetual existence and affiliated with the Council of Pentecostal Churches of Tanzania (CPCT).	From the moment you walk through the doors of Success Chapel, you are welcomed into a safe, loving family where people from all walks of life experience Christ, uplifting worship, and a relevant Word for everyday life.
+"Yote yanawezekana kwake aaminiye" — Luka 9:23	Karibu Nyumbani — Ujumbe wa Rev. Dr. Sako Mayrick	\N	19	sw	1	Imesajiliwa chini ya Sheria ya Tanzania CAP. 337 (Usajili Na. 22292) · Mwanachama wa CPCT	Kanisa letu lilianza kama ushirika wa nyumbani na kuhamia Makao Makuu huko Nzinje Zuzu, Dodoma. Success of Christ Church (SCC) limesajiliwa chini ya CAP. 337 (Usajili Na. 22292) na ni mwanachama wa CPCT, likiongozwa na Bodi ya Wadhamini na Bodi ya Kanisa.	Maono ya kanisa ni kulea familia ya waamini jumuishi wanaomjua Yesu binafsi na kufanikiwa kiroho, kifedha na kiafya kwa utukufu wa Mungu (3 Yohana 1:2).	Kuwajenga waamini wenye uwezo wa kusikia sauti ya Mungu kwa mafanikio endelevu katika kila eneo la maisha na kuwasaidia watu kumfahamu Kristo binafsi.	Wachungaji na watumishi wetu wako tayari kusimama nawe katika maombi, ushauri na huduma ya ana kwa ana ili usitembee peke yako katika nyakati ngumu.	Success of Christ Church (Success Chapel) is established and registered as a religious, voluntary, non-political, and charitable non-profit organization under CAP. 337 of the Laws of Tanzania (Registration No. 22292), in perpetual existence and affiliated with the Council of Pentecostal Churches of Tanzania (CPCT).	Tangu unapoingia katika milango ya Success Chapel, unakaribishwa katika familia yenye upendo, ibada yenye kuinua, na Neno la Mungu linalogusa maisha yako ya kila siku.
 \.
 
 
@@ -5759,13 +5759,13 @@ COPY public.church_settings_locales (tagline, pastor_welcome_greeting_heading, p
 --
 
 COPY public.church_settings_ministry_objectives (_order, _parent_id, id) FROM stdin;
-1	1	6b1f120271d018b19e89246e
-2	1	6b1f120271d018b19e89246f
-3	1	6b1f120271d018b19e892470
-4	1	6b1f120271d018b19e892471
-5	1	6b1f120271d018b19e892472
-6	1	6b1f120271d018b19e892473
-7	1	6b1f120271d018b19e892474
+1	1	6b1f8ba1d4ff8332d7b6d1dc
+2	1	6b1f8ba1d4ff8332d7b6d1dd
+3	1	6b1f8ba1d4ff8332d7b6d1de
+4	1	6b1f8ba1d4ff8332d7b6d1df
+5	1	6b1f8ba1d4ff8332d7b6d1e0
+6	1	6b1f8ba1d4ff8332d7b6d1e1
+7	1	6b1f8ba1d4ff8332d7b6d1e2
 \.
 
 
@@ -5774,20 +5774,20 @@ COPY public.church_settings_ministry_objectives (_order, _parent_id, id) FROM st
 --
 
 COPY public.church_settings_ministry_objectives_locales (objective, id, _locale, _parent_id) FROM stdin;
-Promote mutual understanding, love, peace, and unity among men and women.	8	en	6b1f120271d018b19e89246e
-Promote mutual understanding, love, peace, and unity among men and women.	9	sw	6b1f120271d018b19e89246e
-Conduct seminars and conferences on personal development, kingdom mindset, family life, and youth empowerment.	10	en	6b1f120271d018b19e89246f
-Conduct seminars and conferences on personal development, kingdom mindset, family life, and youth empowerment.	11	sw	6b1f120271d018b19e89246f
-Establish and manage Vocational and Bible Schools in Tanzania.	12	en	6b1f120271d018b19e892470
-Establish and manage Vocational and Bible Schools in Tanzania.	13	sw	6b1f120271d018b19e892470
-Preach the Gospel across the nation via crusades, indoor prayer sessions, and autonomous places of worship.	14	en	6b1f120271d018b19e892471
-Preach the Gospel across the nation via crusades, indoor prayer sessions, and autonomous places of worship.	15	sw	6b1f120271d018b19e892471
-Embark on evangelical missions and outreach programs worldwide to win souls for Jesus Christ.	16	en	6b1f120271d018b19e892472
-Embark on evangelical missions and outreach programs worldwide to win souls for Jesus Christ.	17	sw	6b1f120271d018b19e892472
-Minister the Word of God in hospitals, prisons, schools, colleges, and institutions of higher learning as permitted by law.	18	en	6b1f120271d018b19e892473
-Minister the Word of God in hospitals, prisons, schools, colleges, and institutions of higher learning as permitted by law.	19	sw	6b1f120271d018b19e892473
-Visit and care for orphans and widows in their affliction — providing food, clothing, and shelter (Matthew 25:43; James 1:27; Psalm 146:9).	20	en	6b1f120271d018b19e892474
-Visit and care for orphans and widows in their affliction — providing food, clothing, and shelter (Matthew 25:43; James 1:27; Psalm 146:9).	21	sw	6b1f120271d018b19e892474
+Promote mutual understanding, love, peace, and unity among men and women.	57	en	6b1f8ba1d4ff8332d7b6d1dc
+Promote mutual understanding, love, peace, and unity among men and women.	58	sw	6b1f8ba1d4ff8332d7b6d1dc
+Conduct seminars and conferences on personal development, kingdom mindset, family life, and youth empowerment.	59	en	6b1f8ba1d4ff8332d7b6d1dd
+Conduct seminars and conferences on personal development, kingdom mindset, family life, and youth empowerment.	60	sw	6b1f8ba1d4ff8332d7b6d1dd
+Establish and manage Vocational and Bible Schools in Tanzania.	61	en	6b1f8ba1d4ff8332d7b6d1de
+Establish and manage Vocational and Bible Schools in Tanzania.	62	sw	6b1f8ba1d4ff8332d7b6d1de
+Preach the Gospel across the nation via crusades, indoor prayer sessions, and autonomous places of worship.	63	en	6b1f8ba1d4ff8332d7b6d1df
+Preach the Gospel across the nation via crusades, indoor prayer sessions, and autonomous places of worship.	64	sw	6b1f8ba1d4ff8332d7b6d1df
+Embark on evangelical missions and outreach programs worldwide to win souls for Jesus Christ.	65	en	6b1f8ba1d4ff8332d7b6d1e0
+Embark on evangelical missions and outreach programs worldwide to win souls for Jesus Christ.	66	sw	6b1f8ba1d4ff8332d7b6d1e0
+Minister the Word of God in hospitals, prisons, schools, colleges, and institutions of higher learning as permitted by law.	67	en	6b1f8ba1d4ff8332d7b6d1e1
+Minister the Word of God in hospitals, prisons, schools, colleges, and institutions of higher learning as permitted by law.	68	sw	6b1f8ba1d4ff8332d7b6d1e1
+Visit and care for orphans and widows in their affliction — providing food, clothing, and shelter (Matthew 25:43; James 1:27; Psalm 146:9).	69	en	6b1f8ba1d4ff8332d7b6d1e2
+Visit and care for orphans and widows in their affliction — providing food, clothing, and shelter (Matthew 25:43; James 1:27; Psalm 146:9).	70	sw	6b1f8ba1d4ff8332d7b6d1e2
 \.
 
 
@@ -5796,18 +5796,18 @@ Visit and care for orphans and widows in their affliction — providing food, cl
 --
 
 COPY public.church_settings_pillars_of_faith (_order, _parent_id, id, scripture) FROM stdin;
-1	1	6b1f120271d018b19e89245e	John 1:1-5 · 2 Timothy 3:16
-2	1	6b1f120271d018b19e89245f	John 3:16 · John 1:12 · Hebrews 12:14
-3	1	6b1f120271d018b19e892460	Matthew 28:18-20 · Exodus 23:25-26 · Proverbs 27:23
-4	1	6b1f120271d018b19e892461	Job 33:14-18 · Acts 2:17
-5	1	6b1f120271d018b19e892462	Matthew 18:18-19 · Matthew 6:5-18
-6	1	6b1f120271d018b19e892463	1 Thessalonians 5:23 · Hebrews 12:14 · Philippians 3:12-14
-7	1	6b1f120271d018b19e892464	Job 28:28 · Proverbs 1:7 · 1 Corinthians 1:30
-8	1	6b1f120271d018b19e892465	Genesis 2:18 · Ephesians 5:22-27
-9	1	6b1f120271d018b19e892466	Matthew 28:18 · Romans 6:4 · Acts 1:8
-10	1	6b1f120271d018b19e892467	John 6:53-54 · Matthew 26:26-29 · 1 Corinthians 11:27-28
-11	1	6b1f120271d018b19e892468	Mark 6:13 · James 5:14 · Mark 16:15-20
-12	1	6b1f120271d018b19e892469	Acts 1:11 · 1 Thessalonians 4:16-18
+1	1	6b1f8ba1d4ff8332d7b6d1cc	John 1:1-5 · 2 Timothy 3:16
+2	1	6b1f8ba1d4ff8332d7b6d1cd	John 3:16 · John 1:12 · Hebrews 12:14
+3	1	6b1f8ba1d4ff8332d7b6d1ce	Matthew 28:18-20 · Exodus 23:25-26 · Proverbs 27:23
+4	1	6b1f8ba1d4ff8332d7b6d1cf	Job 33:14-18 · Acts 2:17
+5	1	6b1f8ba1d4ff8332d7b6d1d0	Matthew 18:18-19 · Matthew 6:5-18
+6	1	6b1f8ba1d4ff8332d7b6d1d1	1 Thessalonians 5:23 · Hebrews 12:14 · Philippians 3:12-14
+7	1	6b1f8ba1d4ff8332d7b6d1d2	Job 28:28 · Proverbs 1:7 · 1 Corinthians 1:30
+8	1	6b1f8ba1d4ff8332d7b6d1d3	Genesis 2:18 · Ephesians 5:22-27
+9	1	6b1f8ba1d4ff8332d7b6d1d4	Matthew 28:18 · Romans 6:4 · Acts 1:8
+10	1	6b1f8ba1d4ff8332d7b6d1d5	John 6:53-54 · Matthew 26:26-29 · 1 Corinthians 11:27-28
+11	1	6b1f8ba1d4ff8332d7b6d1d6	Mark 6:13 · James 5:14 · Mark 16:15-20
+12	1	6b1f8ba1d4ff8332d7b6d1d7	Acts 1:11 · 1 Thessalonians 4:16-18
 \.
 
 
@@ -5816,30 +5816,30 @@ COPY public.church_settings_pillars_of_faith (_order, _parent_id, id, scripture)
 --
 
 COPY public.church_settings_pillars_of_faith_locales (title, id, _locale, _parent_id) FROM stdin;
-Word of God	13	en	6b1f120271d018b19e89245e
-Word of God	14	sw	6b1f120271d018b19e89245e
-Salvation & Righteousness by Faith	15	en	6b1f120271d018b19e89245f
-Salvation & Righteousness by Faith	16	sw	6b1f120271d018b19e89245f
-Stewardship	17	en	6b1f120271d018b19e892460
-Stewardship	18	sw	6b1f120271d018b19e892460
-Dreams & Vision	19	en	6b1f120271d018b19e892461
-Dreams & Vision	20	sw	6b1f120271d018b19e892461
-Prayer	21	en	6b1f120271d018b19e892462
-Prayer	22	sw	6b1f120271d018b19e892462
-Sanctification	23	en	6b1f120271d018b19e892463
-Sanctification	24	sw	6b1f120271d018b19e892463
-Wisdom	25	en	6b1f120271d018b19e892464
-Wisdom	26	sw	6b1f120271d018b19e892464
-Marriage	27	en	6b1f120271d018b19e892465
-Marriage	28	sw	6b1f120271d018b19e892465
-Baptism	29	en	6b1f120271d018b19e892466
-Baptism	30	sw	6b1f120271d018b19e892466
-Holy Eucharist	31	en	6b1f120271d018b19e892467
-Holy Eucharist	32	sw	6b1f120271d018b19e892467
-Healings	33	en	6b1f120271d018b19e892468
-Healings	34	sw	6b1f120271d018b19e892468
-Resurrection	35	en	6b1f120271d018b19e892469
-Resurrection	36	sw	6b1f120271d018b19e892469
+Word of God	97	en	6b1f8ba1d4ff8332d7b6d1cc
+Word of God	98	sw	6b1f8ba1d4ff8332d7b6d1cc
+Salvation & Righteousness by Faith	99	en	6b1f8ba1d4ff8332d7b6d1cd
+Salvation & Righteousness by Faith	100	sw	6b1f8ba1d4ff8332d7b6d1cd
+Stewardship	101	en	6b1f8ba1d4ff8332d7b6d1ce
+Stewardship	102	sw	6b1f8ba1d4ff8332d7b6d1ce
+Dreams & Vision	103	en	6b1f8ba1d4ff8332d7b6d1cf
+Dreams & Vision	104	sw	6b1f8ba1d4ff8332d7b6d1cf
+Prayer	105	en	6b1f8ba1d4ff8332d7b6d1d0
+Prayer	106	sw	6b1f8ba1d4ff8332d7b6d1d0
+Sanctification	107	en	6b1f8ba1d4ff8332d7b6d1d1
+Sanctification	108	sw	6b1f8ba1d4ff8332d7b6d1d1
+Wisdom	109	en	6b1f8ba1d4ff8332d7b6d1d2
+Wisdom	110	sw	6b1f8ba1d4ff8332d7b6d1d2
+Marriage	111	en	6b1f8ba1d4ff8332d7b6d1d3
+Marriage	112	sw	6b1f8ba1d4ff8332d7b6d1d3
+Baptism	113	en	6b1f8ba1d4ff8332d7b6d1d4
+Baptism	114	sw	6b1f8ba1d4ff8332d7b6d1d4
+Holy Eucharist	115	en	6b1f8ba1d4ff8332d7b6d1d5
+Holy Eucharist	116	sw	6b1f8ba1d4ff8332d7b6d1d5
+Healings	117	en	6b1f8ba1d4ff8332d7b6d1d6
+Healings	118	sw	6b1f8ba1d4ff8332d7b6d1d6
+Resurrection	119	en	6b1f8ba1d4ff8332d7b6d1d7
+Resurrection	120	sw	6b1f8ba1d4ff8332d7b6d1d7
 \.
 
 
@@ -5848,10 +5848,10 @@ Resurrection	36	sw	6b1f120271d018b19e892469
 --
 
 COPY public.church_settings_statement_of_faith (_order, _parent_id, id) FROM stdin;
-1	1	6b1f120271d018b19e89246a
-2	1	6b1f120271d018b19e89246b
-3	1	6b1f120271d018b19e89246c
-4	1	6b1f120271d018b19e89246d
+1	1	6b1f8ba1d4ff8332d7b6d1d8
+2	1	6b1f8ba1d4ff8332d7b6d1d9
+3	1	6b1f8ba1d4ff8332d7b6d1da
+4	1	6b1f8ba1d4ff8332d7b6d1db
 \.
 
 
@@ -5860,14 +5860,14 @@ COPY public.church_settings_statement_of_faith (_order, _parent_id, id) FROM std
 --
 
 COPY public.church_settings_statement_of_faith_locales (heading, body, id, _locale, _parent_id) FROM stdin;
-1. The Word of God	The Scriptures of the Old and New Testaments are the inspired Word of God (2 Timothy 3:16), presenting to us the complete revelation of His will for the salvation of men and constituting the Divine and only rule of Christian faith and practice (2 Peter 1:21).	5	en	6b1f120271d018b19e89246a
-1. The Word of God	The Scriptures of the Old and New Testaments are the inspired Word of God (2 Timothy 3:16), presenting to us the complete revelation of His will for the salvation of men and constituting the Divine and only rule of Christian faith and practice (2 Peter 1:21).	6	sw	6b1f120271d018b19e89246a
-2. The Triune God	We believe that there is ONE living and Triune God, eternally existing in three persons: the Father, the Son, and the Holy Spirit; equal in power and in glory; and that this Triune God created, upholds, and governs all.	7	en	6b1f120271d018b19e89246b
-2. The Triune God	We believe that there is ONE living and Triune God, eternally existing in three persons: the Father, the Son, and the Holy Spirit; equal in power and in glory; and that this Triune God created, upholds, and governs all.	8	sw	6b1f120271d018b19e89246b
-3. Man, His Fall, Redemption and Salvation	Man is created in the likeness and image of God, but through transgression sin entered the world (Romans 5:12). Jesus Christ gave His life and shed His blood to redeem and restore man to God (1 John 3:8). Salvation is the gift of God by grace through faith in Jesus Christ (Ephesians 2:8).	9	en	6b1f120271d018b19e89246c
-3. Man, His Fall, Redemption and Salvation	Man is created in the likeness and image of God, but through transgression sin entered the world (Romans 5:12). Jesus Christ gave His life and shed His blood to redeem and restore man to God (1 John 3:8). Salvation is the gift of God by grace through faith in Jesus Christ (Ephesians 2:8).	10	sw	6b1f120271d018b19e89246c
-4. The Church & The Great Commission	It is the responsibility of every church member to share the Good News with those whom God brings into contact, establishing loving, Spirit-empowered churches and bringing the Christ experience to every nation, tribe, and tongue (Revelation 5:9).	11	en	6b1f120271d018b19e89246d
-4. The Church & The Great Commission	It is the responsibility of every church member to share the Good News with those whom God brings into contact, establishing loving, Spirit-empowered churches and bringing the Christ experience to every nation, tribe, and tongue (Revelation 5:9).	12	sw	6b1f120271d018b19e89246d
+1. The Word of God	The Scriptures of the Old and New Testaments are the inspired Word of God (2 Timothy 3:16), presenting to us the complete revelation of His will for the salvation of men and constituting the Divine and only rule of Christian faith and practice (2 Peter 1:21).	33	en	6b1f8ba1d4ff8332d7b6d1d8
+1. The Word of God	The Scriptures of the Old and New Testaments are the inspired Word of God (2 Timothy 3:16), presenting to us the complete revelation of His will for the salvation of men and constituting the Divine and only rule of Christian faith and practice (2 Peter 1:21).	34	sw	6b1f8ba1d4ff8332d7b6d1d8
+2. The Triune God	We believe that there is ONE living and Triune God, eternally existing in three persons: the Father, the Son, and the Holy Spirit; equal in power and in glory; and that this Triune God created, upholds, and governs all.	35	en	6b1f8ba1d4ff8332d7b6d1d9
+2. The Triune God	We believe that there is ONE living and Triune God, eternally existing in three persons: the Father, the Son, and the Holy Spirit; equal in power and in glory; and that this Triune God created, upholds, and governs all.	36	sw	6b1f8ba1d4ff8332d7b6d1d9
+3. Man, His Fall, Redemption and Salvation	Man is created in the likeness and image of God, but through transgression sin entered the world (Romans 5:12). Jesus Christ gave His life and shed His blood to redeem and restore man to God (1 John 3:8). Salvation is the gift of God by grace through faith in Jesus Christ (Ephesians 2:8).	37	en	6b1f8ba1d4ff8332d7b6d1da
+3. Man, His Fall, Redemption and Salvation	Man is created in the likeness and image of God, but through transgression sin entered the world (Romans 5:12). Jesus Christ gave His life and shed His blood to redeem and restore man to God (1 John 3:8). Salvation is the gift of God by grace through faith in Jesus Christ (Ephesians 2:8).	38	sw	6b1f8ba1d4ff8332d7b6d1da
+4. The Church & The Great Commission	It is the responsibility of every church member to share the Good News with those whom God brings into contact, establishing loving, Spirit-empowered churches and bringing the Christ experience to every nation, tribe, and tongue (Revelation 5:9).	39	en	6b1f8ba1d4ff8332d7b6d1db
+4. The Church & The Great Commission	It is the responsibility of every church member to share the Good News with those whom God brings into contact, establishing loving, Spirit-empowered churches and bringing the Christ experience to every nation, tribe, and tongue (Revelation 5:9).	40	sw	6b1f8ba1d4ff8332d7b6d1db
 \.
 
 
@@ -5922,22 +5922,22 @@ COPY public.footer (id, updated_at, created_at) FROM stdin;
 --
 
 COPY public.footer_nav_items (_order, _parent_id, id, link_type, link_new_tab, link_url, link_label, _locale) FROM stdin;
-1	1	6b1f120171d018b19e89244e	custom	\N	/#visit	Plan Your Visit	en
-2	1	6b1f120171d018b19e89244f	custom	\N	/about	About Us & Statement of Faith	en
-3	1	6b1f120171d018b19e892450	custom	\N	/sermons	Sermon Archive	en
-4	1	6b1f120171d018b19e892451	custom	\N	/events	Events Calendar	en
-5	1	6b1f120171d018b19e892452	custom	\N	/radio	Success Online Radio	en
-6	1	6b1f120171d018b19e892453	custom	\N	/community	Community, Prayer & Care	en
-7	1	6b1f120171d018b19e892454	custom	\N	/give	Online Giving & Projects	en
-8	1	6b1f120171d018b19e892455	custom	\N	/#connect	Contact & Prayer Requests	en
-1	1	6b1f120171d018b19e892456	custom	\N	/?lang=sw#visit	Panga Kutembelea	sw
-2	1	6b1f120171d018b19e892457	custom	\N	/about?lang=sw	Kuhusu Sisi & Tamko la Imani	sw
-3	1	6b1f120171d018b19e892458	custom	\N	/sermons?lang=sw	Maktaba ya Mahubiri	sw
-4	1	6b1f120171d018b19e892459	custom	\N	/events?lang=sw	Kalenda ya Matukio	sw
-5	1	6b1f120171d018b19e89245a	custom	\N	/radio?lang=sw	Success Online Radio	sw
-6	1	6b1f120171d018b19e89245b	custom	\N	/community?lang=sw	Jamii, Maombi na Huduma	sw
-7	1	6b1f120171d018b19e89245c	custom	\N	/give?lang=sw	Utoaji na Miradi	sw
-8	1	6b1f120171d018b19e89245d	custom	\N	/?lang=sw#connect	Wasiliana & Maombi	sw
+1	1	6b1f8ba1d4ff8332d7b6d1bc	custom	\N	/#visit	Plan Your Visit	en
+2	1	6b1f8ba1d4ff8332d7b6d1bd	custom	\N	/about	About Us & Statement of Faith	en
+3	1	6b1f8ba1d4ff8332d7b6d1be	custom	\N	/sermons	Sermon Archive	en
+4	1	6b1f8ba1d4ff8332d7b6d1bf	custom	\N	/events	Events Calendar	en
+5	1	6b1f8ba1d4ff8332d7b6d1c0	custom	\N	/radio	Success Online Radio	en
+6	1	6b1f8ba1d4ff8332d7b6d1c1	custom	\N	/community	Community, Prayer & Care	en
+7	1	6b1f8ba1d4ff8332d7b6d1c2	custom	\N	/give	Online Giving & Projects	en
+8	1	6b1f8ba1d4ff8332d7b6d1c3	custom	\N	/#connect	Contact & Prayer Requests	en
+1	1	6b1f8ba1d4ff8332d7b6d1c4	custom	\N	/?lang=sw#visit	Panga Kutembelea	sw
+2	1	6b1f8ba1d4ff8332d7b6d1c5	custom	\N	/about?lang=sw	Kuhusu Sisi & Tamko la Imani	sw
+3	1	6b1f8ba1d4ff8332d7b6d1c6	custom	\N	/sermons?lang=sw	Maktaba ya Mahubiri	sw
+4	1	6b1f8ba1d4ff8332d7b6d1c7	custom	\N	/events?lang=sw	Kalenda ya Matukio	sw
+5	1	6b1f8ba1d4ff8332d7b6d1c8	custom	\N	/radio?lang=sw	Success Online Radio	sw
+6	1	6b1f8ba1d4ff8332d7b6d1c9	custom	\N	/community?lang=sw	Jamii, Maombi na Huduma	sw
+7	1	6b1f8ba1d4ff8332d7b6d1ca	custom	\N	/give?lang=sw	Utoaji na Miradi	sw
+8	1	6b1f8ba1d4ff8332d7b6d1cb	custom	\N	/?lang=sw#connect	Wasiliana & Maombi	sw
 \.
 
 
@@ -6192,22 +6192,22 @@ COPY public.header (id, updated_at, created_at) FROM stdin;
 --
 
 COPY public.header_nav_items (_order, _parent_id, id, link_type, link_new_tab, link_url, link_label, _locale) FROM stdin;
-1	1	6b1f120171d018b19e89243e	custom	\N	/	Home	en
-2	1	6b1f120171d018b19e89243f	custom	\N	/about	About Us	en
-3	1	6b1f120171d018b19e892440	custom	\N	/sermons	Sermons	en
-4	1	6b1f120171d018b19e892441	custom	\N	/events	Events	en
-5	1	6b1f120171d018b19e892442	custom	\N	/radio	Radio	en
-6	1	6b1f120171d018b19e892443	custom	\N	/community	Community	en
-7	1	6b1f120171d018b19e892444	custom	\N	/give	Give	en
-8	1	6b1f120171d018b19e892445	custom	\N	/#connect	Contact	en
-1	1	6b1f120171d018b19e892446	custom	\N	/?lang=sw	Nyumbani	sw
-2	1	6b1f120171d018b19e892447	custom	\N	/about?lang=sw	Kuhusu Sisi	sw
-3	1	6b1f120171d018b19e892448	custom	\N	/sermons?lang=sw	Mahubiri	sw
-4	1	6b1f120171d018b19e892449	custom	\N	/events?lang=sw	Matukio	sw
-5	1	6b1f120171d018b19e89244a	custom	\N	/radio?lang=sw	Redio	sw
-6	1	6b1f120171d018b19e89244b	custom	\N	/community?lang=sw	Jamii	sw
-7	1	6b1f120171d018b19e89244c	custom	\N	/give?lang=sw	Toa Sadaka	sw
-8	1	6b1f120171d018b19e89244d	custom	\N	/?lang=sw#connect	Wasiliana	sw
+1	1	6b1f8ba1d4ff8332d7b6d1ac	custom	\N	/	Home	en
+2	1	6b1f8ba1d4ff8332d7b6d1ad	custom	\N	/about	About Us	en
+3	1	6b1f8ba1d4ff8332d7b6d1ae	custom	\N	/sermons	Sermons	en
+4	1	6b1f8ba1d4ff8332d7b6d1af	custom	\N	/events	Events	en
+5	1	6b1f8ba1d4ff8332d7b6d1b0	custom	\N	/radio	Radio	en
+6	1	6b1f8ba1d4ff8332d7b6d1b1	custom	\N	/community	Community	en
+7	1	6b1f8ba1d4ff8332d7b6d1b2	custom	\N	/give	Give	en
+8	1	6b1f8ba1d4ff8332d7b6d1b3	custom	\N	/#connect	Contact	en
+1	1	6b1f8ba1d4ff8332d7b6d1b4	custom	\N	/?lang=sw	Nyumbani	sw
+2	1	6b1f8ba1d4ff8332d7b6d1b5	custom	\N	/about?lang=sw	Kuhusu Sisi	sw
+3	1	6b1f8ba1d4ff8332d7b6d1b6	custom	\N	/sermons?lang=sw	Mahubiri	sw
+4	1	6b1f8ba1d4ff8332d7b6d1b7	custom	\N	/events?lang=sw	Matukio	sw
+5	1	6b1f8ba1d4ff8332d7b6d1b8	custom	\N	/radio?lang=sw	Redio	sw
+6	1	6b1f8ba1d4ff8332d7b6d1b9	custom	\N	/community?lang=sw	Jamii	sw
+7	1	6b1f8ba1d4ff8332d7b6d1ba	custom	\N	/give?lang=sw	Toa Sadaka	sw
+8	1	6b1f8ba1d4ff8332d7b6d1bb	custom	\N	/?lang=sw#connect	Wasiliana	sw
 \.
 
 
@@ -6441,7 +6441,7 @@ COPY public.payload_locked_documents_rels (id, "order", parent_id, path, pages_i
 --
 
 COPY public.payload_migrations (id, name, batch, updated_at, created_at) FROM stdin;
-1	dev	-1	2026-12-13 22:18:33.601+00	2026-12-13 00:29:16.875+00
+1	dev	-1	2026-12-14 06:24:32.798+00	2026-12-13 00:29:16.875+00
 \.
 
 
@@ -6488,10 +6488,10 @@ COPY public.payload_preferences (id, key, value, updated_at, created_at) FROM st
 42	collection-giving-records-1	{"fields": {"_index-2": {"activeTab": 1}}}	2026-12-13 20:48:41.378+00	2026-12-13 20:48:41.38+00
 23	collection-prayer-requests	{"editViewType": "default"}	2026-12-13 20:48:52.108+00	2026-12-13 19:50:50.85+00
 39	collection-church-branches-3	{"fields": {"_index-3": {"activeTab": 1}}}	2026-12-13 20:49:06.137+00	2026-12-13 20:29:13.145+00
-13	locale	"en"	2026-12-13 19:28:21.309+00	2026-12-13 06:16:15.418+00
 41	collection-users	{"limit": 10, "editViewType": "default"}	2026-12-13 21:21:13.283+00	2026-12-13 20:31:06.247+00
 9	nav	{"open": true, "groups": {"Globals": {"open": true}, "Collections": {"open": false}, "Church Content": {"open": false}, "Media & Ministry": {"open": false}, "Community & Giving": {"open": false}}}	2026-12-13 21:21:42.913+00	2026-12-13 04:07:52.682+00
 11	collection-pages	{"limit": 10, "editViewType": "live-preview"}	2026-12-13 21:21:53.832+00	2026-12-13 04:08:14.384+00
+13	locale	"en"	2026-12-14 05:23:17.645+00	2026-12-13 06:16:15.418+00
 \.
 
 
@@ -6538,11 +6538,11 @@ COPY public.payload_preferences_rels (id, "order", parent_id, path, users_id) FR
 123	\N	42	user	1
 124	\N	23	user	1
 125	\N	39	user	1
-66	\N	13	user	1
 140	\N	41	user	1
 146	\N	9	user	1
 147	\N	9	user	1
 149	\N	11	user	1
+151	\N	13	user	1
 \.
 
 
@@ -6607,7 +6607,7 @@ COPY public.prayer_requests (id, full_name, contact_info, request, is_confidenti
 --
 
 COPY public.radio_settings (id, station_name, stream_url, online_radio_box_url, is_live, android_app_url, ios_app_url, updated_at, created_at) FROM stdin;
-1	Success Online Radio		https://onlineradiobox.com/tz/success/	t	\N	\N	2026-12-13 06:33:33.185+00	2026-12-13 06:11:52.367+00
+1	Success Online Radio		https://onlineradiobox.com/tz/success/	t	\N	\N	2026-12-14 06:24:02.789+00	2026-12-13 06:11:52.367+00
 \.
 
 
@@ -6616,7 +6616,7 @@ COPY public.radio_settings (id, station_name, stream_url, online_radio_box_url, 
 --
 
 COPY public.radio_settings_locales (tagline, id, _locale, _parent_id) FROM stdin;
-24/7 Gospel Radio of Success of Christ Ministries — Streaming Worldwide from Dodoma	2	en	1
+24/7 Gospel Radio of Success of Christ Ministries — Streaming Worldwide from Dodoma	3	en	1
 \.
 
 
@@ -6625,9 +6625,9 @@ COPY public.radio_settings_locales (tagline, id, _locale, _parent_id) FROM stdin
 --
 
 COPY public.radio_settings_program_schedule (_order, _parent_id, id, day, time_range, host) FROM stdin;
-1	1	6b1e3c3dbb12f6f056ad86ad	Mon - Fri	06:00 AM - 08:00 AM EAT	Success Chapel Prayer Team
-2	1	6b1e3c3dbb12f6f056ad86ae	Mon - Sat	12:00 PM - 02:00 PM EAT	Rev. Dr. Sako Mayrick
-3	1	6b1e3c3dbb12f6f056ad86af	Sunday	08:30 AM - 12:00 PM EAT	Dodoma HQ Sanctuary
+1	1	6b1f8b8218a5d20c1a869194	Mon - Fri	06:00 AM - 08:00 AM EAT	Success Chapel Prayer Team
+2	1	6b1f8b8218a5d20c1a869195	Mon - Sat	12:00 PM - 02:00 PM EAT	Rev. Dr. Sako Mayrick
+3	1	6b1f8b8218a5d20c1a869196	Sunday	08:30 AM - 12:00 PM EAT	Dodoma HQ Sanctuary
 \.
 
 
@@ -6636,9 +6636,9 @@ COPY public.radio_settings_program_schedule (_order, _parent_id, id, day, time_r
 --
 
 COPY public.radio_settings_program_schedule_locales (program_name, id, _locale, _parent_id) FROM stdin;
-Morning Glory & Prayer	4	en	6b1e3c3dbb12f6f056ad86ad
-Word of Faith Midday Teaching	5	en	6b1e3c3dbb12f6f056ad86ae
-Sunday Live Worship Broadcast	6	en	6b1e3c3dbb12f6f056ad86af
+Morning Glory & Prayer	7	en	6b1f8b8218a5d20c1a869194
+Word of Faith Midday Teaching	8	en	6b1f8b8218a5d20c1a869195
+Sunday Live Worship Broadcast	9	en	6b1f8b8218a5d20c1a869196
 \.
 
 
@@ -6757,6 +6757,7 @@ COPY public.users (id, name, role, phone, updated_at, created_at, email, reset_p
 2	Demo Author	author	\N	2026-12-13 04:09:59.669+00	2026-12-13 04:09:59.669+00	demo-author@example.com	\N	\N	c8a46db82df1d4215efbfe5306d30c3c09a14a645c21b1ca641e256908ef1179	pbkdf2-sha256-v1:45112982e2825bafc63d836adb31c34915e74ab55c4bfb94ae275536fff3abbe	\N	0	\N
 3	Rev. Dr. Sako Mayrick (Admin)	admin	+255 754 000 100	2026-12-13 06:11:48.74+00	2026-12-13 06:11:48.737+00	admin@successchapel.or.tz	\N	\N	64274a00104a35e908156711ca52b48c6e50fbd73046512b9b09f5068c8c17c9	pbkdf2-sha256-v1:7f5366ff47141c1e9c1cd79cb04cb66bfc32ebd4beaa06a16b8a3b9c43842fad	\N	0	\N
 1	Renatus Bernardo	admin	0747003357	2026-12-13 04:05:18.58+00	2026-12-13 04:05:18.577+00	info@wolinet.com	\N	\N	b2ee2ad2cea5e510db0fab8da0107b3fcd590e15fdfe87fc47d90b8ec27a5cc3	pbkdf2-sha256-v1:0b1ee82b7922ec438038e9daf3397e4653ece53b5148f9a4e9a4e402f03d7402	\N	0	\N
+5	Ministry Content Author	author	+255 754 000 102	2026-12-14 06:24:02.415+00	2026-12-14 06:24:02.413+00	author@successchapel.or.tz	\N	\N	41374ac90c6a2bcded185f3c2870f05454573de7102f079c39d9e09c3eac56b8	pbkdf2-sha256-v1:be9fd6a1dc28f4cfab4bbdd28ca31230c33015913e708268d59011383e0498ed	\N	0	\N
 4	Church Media Editor	editor	+255 754 000 101	2026-12-13 06:11:49.221+00	2026-12-13 06:11:49.22+00	media@successchapel.or.tz	\N	\N	583aac670f72462356b4d880f4affd8f38b9d9508d1237505e25ce9c79759356	pbkdf2-sha256-v1:2fbe0b0d241a5251110289e29eafd7e345603b942676b7ebd3a7cd5b34515d0b	\N	0	\N
 \.
 
@@ -6898,21 +6899,21 @@ SELECT pg_catalog.setval('public.church_branches_id_seq', 3, true);
 -- Name: church_branches_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_branches_locales_id_seq', 13, true);
+SELECT pg_catalog.setval('public.church_branches_locales_id_seq', 17, true);
 
 
 --
 -- Name: church_branches_service_times_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_branches_service_times_locales_id_seq', 14, true);
+SELECT pg_catalog.setval('public.church_branches_service_times_locales_id_seq', 18, true);
 
 
 --
 -- Name: church_settings_giving_projects_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_settings_giving_projects_locales_id_seq', 9, true);
+SELECT pg_catalog.setval('public.church_settings_giving_projects_locales_id_seq', 30, true);
 
 
 --
@@ -6926,28 +6927,28 @@ SELECT pg_catalog.setval('public.church_settings_id_seq', 1, true);
 -- Name: church_settings_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_settings_locales_id_seq', 11, true);
+SELECT pg_catalog.setval('public.church_settings_locales_id_seq', 19, true);
 
 
 --
 -- Name: church_settings_ministry_objectives_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_settings_ministry_objectives_locales_id_seq', 21, true);
+SELECT pg_catalog.setval('public.church_settings_ministry_objectives_locales_id_seq', 70, true);
 
 
 --
 -- Name: church_settings_pillars_of_faith_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_settings_pillars_of_faith_locales_id_seq', 36, true);
+SELECT pg_catalog.setval('public.church_settings_pillars_of_faith_locales_id_seq', 120, true);
 
 
 --
 -- Name: church_settings_statement_of_faith_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_settings_statement_of_faith_locales_id_seq', 12, true);
+SELECT pg_catalog.setval('public.church_settings_statement_of_faith_locales_id_seq', 40, true);
 
 
 --
@@ -7199,7 +7200,7 @@ SELECT pg_catalog.setval('public.payload_preferences_id_seq', 42, true);
 -- Name: payload_preferences_rels_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payload_preferences_rels_id_seq', 149, true);
+SELECT pg_catalog.setval('public.payload_preferences_rels_id_seq', 151, true);
 
 
 --
@@ -7241,14 +7242,14 @@ SELECT pg_catalog.setval('public.radio_settings_id_seq', 1, true);
 -- Name: radio_settings_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.radio_settings_locales_id_seq', 2, true);
+SELECT pg_catalog.setval('public.radio_settings_locales_id_seq', 3, true);
 
 
 --
 -- Name: radio_settings_program_schedule_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.radio_settings_program_schedule_locales_id_seq', 6, true);
+SELECT pg_catalog.setval('public.radio_settings_program_schedule_locales_id_seq', 9, true);
 
 
 --
@@ -7325,7 +7326,7 @@ SELECT pg_catalog.setval('public.testimonies_locales_id_seq', 1, false);
 -- Name: users_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.users_id_seq', 4, true);
+SELECT pg_catalog.setval('public.users_id_seq', 5, true);
 
 
 --
@@ -12035,5 +12036,5 @@ ALTER TABLE ONLY public.users_sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict LGFzFDJJfRdqmeG9BLGhDhmAQOJf38Fhw4dlHLWZois4QWtVBMABDo5yj847ffn
+\unrestrict SFucebIjLH9UwEFvqHuBnpx7RP0iPi3ByJedBEh8OXcSymRNYWGjbg4ryZeqZ4b
 

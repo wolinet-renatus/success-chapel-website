@@ -43,6 +43,7 @@ export default buildConfig({
     components: {
       Nav: '@/components/admin/SuccessChapelNav',
       beforeLogin: ['@/components/BeforeLogin'],
+      afterLogin: ['@/components/AfterLogin'],
       graphics: {
         Logo: '@/components/admin/AdminLogo',
         Icon: '@/components/admin/AdminIcon',
