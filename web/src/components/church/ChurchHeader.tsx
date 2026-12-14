@@ -23,6 +23,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
   const pathname = usePathname() || '/'
   const searchParams = useSearchParams()
   const lang = searchParams.get('lang') === 'sw' ? 'sw' : 'en'
+  const mobileOnly = lang === 'sw' ? 'min-[70rem]:hidden' : 'lg:hidden'
   const nextLang = lang === 'en' ? 'sw' : 'en'
 
   const navItems = lang === 'sw' && navItemsSw.length > 0 ? navItemsSw : navItemsEn
@@ -30,7 +31,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#B8BCC1]/45 bg-[#FFFFFF]/98 text-[#0B5190] backdrop-blur-md shadow-xs">
-      <div className="flex h-20 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="flex h-20 w-full items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 min-[90rem]:gap-4 min-[90rem]:px-8">
         {/* Official SCC Logo Only — Crisp, Prominent, High Visibility */}
         <Link
           href={lang === 'sw' ? '/?lang=sw' : '/'}
@@ -48,9 +49,11 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
           />
         </Link>
 
-        {/* Full-Width Evenly Spread Desktop Navigation (100% Payload CMS Header Global) */}
+        {/* Desktop navigation */}
         <nav
-          className="hidden lg:flex flex-1 items-center justify-end gap-2 xl:gap-4 pr-3 xl:pr-5"
+          className={`hidden flex-1 items-center justify-end gap-1 pr-2 text-[13px] font-semibold xl:text-[14px] min-[85rem]:gap-3 min-[90rem]:text-[15px] min-[96rem]:gap-4 min-[96rem]:pr-5 ${
+            lang === 'sw' ? 'min-[70rem]:flex' : 'lg:flex min-[70rem]:gap-2 xl:gap-3'
+          }`}
           aria-label="Main navigation"
         >
           {navItems.map((item) =>
@@ -60,7 +63,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="whitespace-nowrap px-2 py-1 text-[15px] font-semibold tracking-tight text-[#0B5190] hover:text-[#3086BA] transition"
+                className="whitespace-nowrap px-1 py-1 min-[85rem]:px-2 text-[#0B5190] hover:text-[#3086BA] transition"
               >
                 {item.label}
               </a>
@@ -68,7 +71,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
               <Link
                 key={`${item.label}-${item.url}`}
                 href={item.url}
-                className="whitespace-nowrap px-2 py-1 text-[15px] font-semibold tracking-tight text-[#0B5190] hover:text-[#3086BA] transition"
+                className="whitespace-nowrap px-1 py-1 min-[85rem]:px-2 text-[#0B5190] hover:text-[#3086BA] transition"
               >
                 {item.label}
               </Link>
@@ -77,7 +80,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
         </nav>
 
         {/* Right Actions: Listen Live, Language, Login, Give */}
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2.5 max-[23rem]:gap-1 max-[23rem]:[&>*]:px-2 lg:max-xl:gap-1.5 lg:max-xl:[&>*]:px-2">
           <button
             type="button"
             onClick={openRadio}
@@ -116,7 +119,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle menu"
-            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#B8BCC1]/70 text-[#0B5190] hover:bg-[#0B5190]/5"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#B8BCC1]/70 text-[#0B5190] hover:bg-[#0B5190]/5 ${mobileOnly}`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -125,14 +128,14 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
 
       {/* Full-Width Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden w-full border-t border-[#B8BCC1]/45 bg-[#FFFFFF] px-4 sm:px-8 pb-5 pt-3 shadow-lg">
+        <div className={`w-full border-t border-[#B8BCC1]/45 bg-[#FFFFFF] px-4 sm:px-8 pb-5 pt-3 shadow-lg ${mobileOnly}`}>
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {navItems.map((item) => (
               <Link
                 key={`${item.label}-${item.url}`}
                 href={item.url}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-base font-semibold text-[#0B5190] hover:bg-[#3086BA]/10"
+                className="rounded-lg px-3 py-2.5 text-[14px] font-semibold text-[#0B5190] hover:bg-[#3086BA]/10"
               >
                 {item.label}
               </Link>

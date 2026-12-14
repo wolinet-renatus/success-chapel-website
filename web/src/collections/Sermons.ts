@@ -37,7 +37,20 @@ export const Sermons: CollectionConfig = {
       unique: true,
       label: 'YouTube Video ID',
       admin: {
-        description: 'The 11-character video ID from youtube.com/@rev.dr.sakomayrick4464',
+        components: { Field: '@/components/admin/SermonVideo' },
+      },
+      validate: (value: unknown) =>
+        (typeof value === 'string' && /^[a-zA-Z0-9_-]{11}$/.test(value)) ||
+        'Enter an 11-character YouTube ID or paste a video link.',
+    },
+    {
+      name: 'thumbnailBanner',
+      label: 'Thumbnail Banner Image',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { like: 'image/' } },
+      admin: {
+        description: 'Choose a 16:9 image, or leave blank to use the YouTube thumbnail.',
       },
     },
     {

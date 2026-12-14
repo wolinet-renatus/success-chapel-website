@@ -1,5 +1,6 @@
 'use client'
 
+import { useNav } from '@payloadcms/ui'
 import Link from 'next/link'
 import React, { useMemo, useState } from 'react'
 import {
@@ -122,6 +123,11 @@ export const DashboardClientWorkspace: React.FC<DashboardClientWorkspaceProps> =
   quickCreateLinks,
   mobileLinks,
 }) => {
+  const { hydrated, setNavOpen } = useNav()
+  React.useEffect(() => {
+    if (hydrated && window.matchMedia('(min-width: 1025px)').matches) setNavOpen(true)
+  }, [hydrated, setNavOpen])
+
   const [searchQuery, setSearchQuery] = useState('')
   const [activeTab, setActiveTab] = useState<string>('all')
   const [createMenuOpen, setCreateMenuOpen] = useState(false)

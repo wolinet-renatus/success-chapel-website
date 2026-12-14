@@ -33,6 +33,7 @@ export default async function SermonsPage({
     id: string | number
     title: string
     youtubeVideoId: string
+    thumbnailBanner?: { url?: string | null } | null
     speaker: string
     preachedDate: string
     scriptureReference?: string | null
@@ -183,7 +184,12 @@ export default async function SermonsPage({
                 className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-md transition"
               >
                 <div className="space-y-4">
-                  <LiteYouTubeEmbed videoId={s.youtubeVideoId} title={s.title} />
+                  <LiteYouTubeEmbed
+                    videoId={s.youtubeVideoId}
+                    fallbackUrl={youtubeChannelUrl}
+                    thumbnailUrl={s.thumbnailBanner?.url}
+                    title={s.title}
+                  />
                   <div>
                     <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                       <span className="inline-flex items-center gap-1">

@@ -13,6 +13,7 @@ import {
   type FooterBranchItem,
   type FooterChurchData,
 } from '@/components/church/ChurchFooter'
+import { BackToTop } from '@/components/church/BackToTop'
 import { ChurchHeader, type CmsNavItem } from '@/components/church/ChurchHeader'
 import { RadioProvider, type RadioConfig } from '@/components/church/RadioProvider'
 import { Providers } from '@/providers'
@@ -204,6 +205,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 branchesEn={cms.branchesEn}
                 branchesSw={cms.branchesSw}
               />
+            </Suspense>
+            <Suspense fallback={null}>
+              <BackToTop />
             </Suspense>
           </RadioProvider>
         </Providers>

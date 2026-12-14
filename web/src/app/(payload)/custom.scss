@@ -600,10 +600,19 @@ body {
 /* ==========================================================================
    Main Executive Dashboard Workspace
    ========================================================================== */
+@media (min-width: 769px) {
+  .template-default--nav-open:has(.scc-dashboard) {
+    grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  }
+}
+
 .scc-dashboard {
-  max-width: 1380px;
-  margin: 0 auto;
-  padding: 1.25rem 1.75rem 3rem;
+  container: dashboard / inline-size;
+  width: auto;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1.25rem clamp(10px, 1.2vw, 20px) 3rem;
   color: var(--scc-text-primary);
 }
 
@@ -627,7 +636,7 @@ body {
   display: flex;
   align-items: center;
   flex: 1;
-  min-width: 220px;
+  min-width: min(220px, 100%);
   max-width: 420px;
 }
 
@@ -1500,7 +1509,7 @@ body {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 1200px) {
+@container dashboard (max-width: 1200px) {
   .scc-main-grid {
     grid-template-columns: 1fr;
   }
@@ -1510,7 +1519,7 @@ body {
   }
 }
 
-@media (max-width: 900px) {
+@container dashboard (max-width: 900px) {
   .scc-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1518,7 +1527,7 @@ body {
 
 @media (max-width: 768px) {
   .scc-dashboard {
-    padding: 0.9rem 0.9rem 5.5rem;
+    padding-block: 0.9rem 5.5rem;
   }
 
   .scc-card-grid {
@@ -1982,6 +1991,13 @@ body {
 .document-fields__sidebar {
   background: var(--scc-surface) !important;
   border-left: 1px solid var(--scc-border) !important;
+}
+
+.scc-sermon-video {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
 }
 
 /* Form Fields, Labels, Inputs, Selects & Textareas across ALL Edit/Create Forms */

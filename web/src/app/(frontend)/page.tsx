@@ -93,6 +93,7 @@ export default async function HomePage({
     id: string | number
     title: string
     youtubeVideoId: string
+    thumbnailBanner?: { url?: string | null } | null
     speaker: string
     preachedDate: string
     scriptureReference?: string | null
@@ -131,6 +132,7 @@ export default async function HomePage({
         locale: lang,
         sort: '-preachedDate',
         limit: 3,
+        depth: 1,
       }),
       payload.find({
         collection: 'events',
@@ -286,7 +288,7 @@ export default async function HomePage({
         <div className="container mx-auto">
           <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#3086BA]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
                 {lang === 'sw' ? 'Tazama na Sikiliza' : 'Watch & Listen'}
               </p>
               <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#0B5190]">
@@ -322,6 +324,8 @@ export default async function HomePage({
 
                 <LiteYouTubeEmbed
                   videoId={latestSermon?.youtubeVideoId}
+                  fallbackUrl={youtubeChannelUrl}
+                  thumbnailUrl={latestSermon?.thumbnailBanner?.url}
                   title={latestSermon?.title || 'Rev. Dr. Sako Mayrick — Latest Teaching'}
                 />
 
@@ -428,7 +432,7 @@ export default async function HomePage({
       <section id="ministries" className="bg-[#FFFFFF] py-14 sm:py-20">
         <div className="container mx-auto">
           <div className="mb-10 max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#3086BA]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
               {lang === 'sw' ? 'Huduma Zetu' : 'Get Involved'}
             </p>
             <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#0B5190]">
@@ -545,7 +549,7 @@ export default async function HomePage({
           <div className="rounded-3xl bg-gradient-to-r from-[#0B5190] to-[#3086BA] p-8 sm:p-12 text-[#FFFFFF] shadow-xl">
             <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
               <div className="space-y-4">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#F7E31D]">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
                   {lang === 'sw' ? 'Utoaji na Sadaka Mtandaoni' : 'Online Giving'}
                 </p>
                 <h2 className="text-3xl sm:text-4xl font-extrabold">
@@ -594,7 +598,7 @@ export default async function HomePage({
       <section id="connect" className="bg-[#0B5190] py-14 sm:py-20 text-[#FFFFFF]">
         <div className="container mx-auto grid gap-10 lg:grid-cols-5 lg:items-start">
           <div className="lg:col-span-2 space-y-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#F7E31D]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
               {lang === 'sw' ? 'Kadi ya Mawasiliano & Maombi' : 'Connection Card & Prayer'}
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold">

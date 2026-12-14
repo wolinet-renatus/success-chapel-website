@@ -845,10 +845,11 @@ export interface Sermon {
   id: number;
   title: string;
   slug: string;
-  /**
-   * The 11-character video ID from youtube.com/@rev.dr.sakomayrick4464
-   */
   youtubeVideoId: string;
+  /**
+   * Choose a 16:9 image, or leave blank to use the YouTube thumbnail.
+   */
+  thumbnailBanner?: (number | null) | Media;
   speaker: string;
   preachedDate: string;
   scriptureReference?: string | null;
@@ -1692,6 +1693,7 @@ export interface SermonsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   youtubeVideoId?: T;
+  thumbnailBanner?: T;
   speaker?: T;
   preachedDate?: T;
   scriptureReference?: T;
