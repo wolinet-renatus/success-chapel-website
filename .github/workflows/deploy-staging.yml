@@ -1,0 +1,205 @@
+name: CD — Auto-Build & Deploy Staging (scw.wolinet.com)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '.github/workflows/deploy-staging.yml'
+  workflow_dispatch:
+    inputs:
+      force_seed:
+        description: 'Force re-import success_chapel_full.sql (overwrites staging DB!)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build-and-push:
+    name: Build Pre-Built Docker Image (linux/amd64)
+    runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{ steps.meta.outputs.image_tag }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute image tags
+        id: meta
+        run: |
+          LOWER_REPO="$(echo "${{ env.IMAGE_NAME }}" | tr '[:upper:]' '[:lower:]')"
+          echo "image_tag=${{ env.REGISTRY }}/${LOWER_REPO}:staging" >> "$GITHUB_OUTPUT"
+          echo "sha_tag=${{ env.REGISTRY }}/${LOWER_REPO}:sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push pre-built image (zero VPS compile)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./web
+          file: ./web/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image_tag }}
+            ${{ steps.meta.outputs.sha_tag }}
+          build-args: |
+            NEXT_PUBLIC_SERVER_URL=https://scw.wolinet.com
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-staging:
+    name: Deploy Pre-Built Image to CyberPanel VPS (scw.wolinet.com)
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    if: ${{ secrets.VPS_HOST != '' && secrets.VPS_SSH_KEY != '' }}
+
+    steps:
+      - name: Pull image, auto-seed on first boot & restart container on VPS
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER || 'root' }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          envs: IMAGE_TAG,GHCR_USER,GHCR_TOKEN,VPS_DB_PASS,FORCE_SEED
+          script: |
+            set -euo pipefail
+
+            APP_DIR="/home/scw.wolinet.com/public_html"
+            APP_PORT="3010"
+            DB_NAME="scw_scw"
+            DB_USER="scw_sc"
+            SITE_URL="https://scw.wolinet.com"
+
+            mkdir -p "$APP_DIR/public/media"
+            cd "$APP_DIR"
+
+            # 1. Authenticate & pull pre-built image from GHCR (ZERO server compile!)
+            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            docker pull "$IMAGE_TAG"
+
+            # 2. Generate .env on first deploy (URL-encodes password safely)
+            if [ ! -f "$APP_DIR/.env" ]; then
+              ENC_PASS="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$VPS_DB_PASS")"
+              GEN_SECRET="$(openssl rand -hex 32)"
+              GEN_CRON="$(openssl rand -hex 16)"
+              GEN_PREVIEW="$(openssl rand -hex 16)"
+
+              cat > "$APP_DIR/.env" <<EOF
+            NODE_ENV=production
+            PORT=3000
+            HOSTNAME=0.0.0.0
+            NEXT_PUBLIC_SERVER_URL=$SITE_URL
+            DB_NAME=$DB_NAME
+            DB_USER=$DB_USER
+            DB_PASS=$VPS_DB_PASS
+            DATABASE_URL=postgres://${DB_USER}:${ENC_PASS}@scw-postgres:5432/${DB_NAME}
+            PAYLOAD_SECRET=$GEN_SECRET
+            CRON_SECRET=$GEN_CRON
+            PREVIEW_SECRET=$GEN_PREVIEW
+            EOF
+              chmod 600 "$APP_DIR/.env"
+            fi
+
+            set -a
+            source "$APP_DIR/.env"
+            set +a
+
+            # 3. Ensure isolated Docker network & PostgreSQL 16 container
+            docker network inspect scw-net >/dev/null 2>&1 || docker network create scw-net >/dev/null
+
+            if ! docker ps -a --format '{{.Names}}' | grep -q '^scw-postgres$'; then
+              docker run -d \
+                --name scw-postgres \
+                --network scw-net \
+                --restart unless-stopped \
+                -p "127.0.0.1:5439:5432" \
+                -e "POSTGRES_USER=${DB_USER}" \
+                -e "POSTGRES_PASSWORD=${DB_PASS}" \
+                -e "POSTGRES_DB=${DB_NAME}" \
+                -v scw_pgdata:/var/lib/postgresql/data \
+                postgres:16-alpine >/dev/null
+            else
+              docker start scw-postgres >/dev/null
+            fi
+
+            for _ in $(seq 1 30); do
+              docker exec scw-postgres pg_isready -U "$DB_USER" -d "$DB_NAME" >/dev/null 2>&1 && break
+              sleep 1
+            done
+
+            # 4. Seed media & DB on FIRST deploy (or when force_seed=true) — preserves live edits on normal pushes!
+            TABLE_COUNT="$(docker exec scw-postgres psql -U "$DB_USER" -d "$DB_NAME" -tAc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public';" || echo "0")"
+            if [ "$TABLE_COUNT" = "0" ] || [ "$FORCE_SEED" = "true" ]; then
+              echo "[deploy] Extracting seeded media & importing full PostgreSQL snapshot..."
+              TMP_CID="$(docker create "$IMAGE_TAG")"
+              docker cp "$TMP_CID:/app/database/success_chapel_full.sql" "$APP_DIR/success_chapel_full.sql"
+              docker cp "$TMP_CID:/app/database/media-uploads.tar.gz" "$APP_DIR/media-uploads.tar.gz"
+              docker rm "$TMP_CID" >/dev/null
+
+              tar -xzf "$APP_DIR/media-uploads.tar.gz" -C "$APP_DIR/public"
+              chown -R 1001:1001 "$APP_DIR/public/media"
+              docker exec -i scw-postgres psql -U "$DB_USER" -d "$DB_NAME" < "$APP_DIR/success_chapel_full.sql" >/dev/null
+              rm -f "$APP_DIR/success_chapel_full.sql" "$APP_DIR/media-uploads.tar.gz"
+            else
+              echo "[deploy] Existing database detected ($TABLE_COUNT tables) — keeping live data intact."
+              chown -R 1001:1001 "$APP_DIR/public/media"
+            fi
+
+            # 5. Swap running scw-web container with new pre-built image
+            docker rm -f scw-web >/dev/null 2>&1 || true
+            docker run -d \
+              --name scw-web \
+              --network scw-net \
+              --restart unless-stopped \
+              -p "127.0.0.1:${APP_PORT}:3000" \
+              --env-file "$APP_DIR/.env" \
+              -v "$APP_DIR/public/media:/app/public/media" \
+              "$IMAGE_TAG" >/dev/null
+
+            # 6. Health check & cleanup old images
+            HTTP_CODE="000"
+            for _ in $(seq 1 15); do
+              HTTP_CODE="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${APP_PORT}/" || echo "000")"
+              [ "$HTTP_CODE" = "200" ] && break
+              sleep 2
+            done
+
+            echo "[deploy] Live health check HTTP status: $HTTP_CODE"
+            docker image prune -f >/dev/null || true
+
+            if [ "$HTTP_CODE" != "200" ]; then
+              docker logs --tail 40 scw-web
+              exit 1
+            fi
+        env:
+          IMAGE_TAG: ${{ needs.build-and-push.outputs.image_tag }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VPS_DB_PASS: ${{ secrets.VPS_DB_PASS }}
+          FORCE_SEED: ${{ github.event.inputs.force_seed || 'false' }}
