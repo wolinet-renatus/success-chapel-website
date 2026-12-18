@@ -3,10 +3,16 @@
 import React, { useState } from 'react'
 import { CheckCircle2, Lock, Send } from 'lucide-react'
 
-export function ConnectionCardForm({ lang = 'en' }: { lang?: 'en' | 'sw' }) {
+export function ConnectionCardForm({
+  lang = 'en',
+  defaultSubject,
+}: {
+  lang?: 'en' | 'sw'
+  defaultSubject?: string
+}) {
   const [fullName, setFullName] = useState('')
   const [contactInfo, setContactInfo] = useState('')
-  const [request, setRequest] = useState('')
+  const [request, setRequest] = useState(defaultSubject ? `[${defaultSubject}] ` : '')
   const [isConfidential, setIsConfidential] = useState(true)
   const [website, setWebsite] = useState('') // honeypot
   const [submitting, setSubmitting] = useState(false)

@@ -221,7 +221,7 @@ async function seedExtracted() {
       id: darBranch.docs[0].id,
       locale: 'en',
       data: {
-        address: 'Majumba Sita, Opposite Airwing along Nyerere Road, Dar es Salaam',
+        address: 'Kitunda Machimbo, Dar es Salaam',
       },
     })
     await payload.update({
@@ -229,7 +229,7 @@ async function seedExtracted() {
       id: darBranch.docs[0].id,
       locale: 'sw',
       data: {
-        address: 'Majumba Sita, Mkabili na Airwing barabara ya Nyerere, Dar es Salaam',
+        address: 'Kitunda Machimbo, Dar es Salaam',
       },
     })
     console.log('[extract-seed] Updated Dar es Salaam branch with exact Majumba Sita address')

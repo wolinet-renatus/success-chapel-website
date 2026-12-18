@@ -43,6 +43,8 @@ export default async function SermonsPage({
   }> = []
 
   let youtubeChannelUrl = 'https://www.youtube.com/@rev.dr.sakomayrick4464'
+  let heroHeading = ''
+  let heroDescription = ''
 
   try {
     const payload = await getPayload({ config: configPromise })
@@ -71,10 +73,11 @@ export default async function SermonsPage({
     ])
 
     sermons = sermonsRes.docs as unknown as typeof sermons
-    const settings = settingsRes as unknown as { livestream?: { youtubeChannelUrl?: string } }
-    if (settings?.livestream?.youtubeChannelUrl) {
-      youtubeChannelUrl = settings.livestream.youtubeChannelUrl
+    if (settingsRes?.livestream?.youtubeChannelUrl) {
+      youtubeChannelUrl = settingsRes.livestream.youtubeChannelUrl
     }
+    heroHeading = settingsRes?.sermonsPage?.heroHeading || ''
+    heroDescription = settingsRes?.sermonsPage?.heroDescription || ''
   } catch {
     // Graceful fallback
   }
@@ -98,13 +101,13 @@ export default async function SermonsPage({
             <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
           </Link>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            {lang === 'sw' ? 'Maktaba ya Mahubiri' : 'Sermon Library'}
+            {heroHeading || (lang === 'sw' ? 'Maktaba ya Mahubiri' : 'Sermon Library')}
           </h1>
-          <p className="max-w-2xl text-sm sm:text-base text-slate-200">
-            {lang === 'sw'
-              ? 'Tazama mafundisho na mahubiri ya Rev. Dr. Sako Mayrick kwa Kiingereza na Kiswahili.'
-              : 'Watch teachings and sermons from Senior Pastor Rev. Dr. Sako Mayrick in English and Kiswahili.'}
-          </p>
+          {heroDescription && (
+            <p className="max-w-2xl text-sm sm:text-base text-slate-200 leading-relaxed">
+              {heroDescription}
+            </p>
+          )}
           <a
             href={youtubeChannelUrl}
             target="_blank"

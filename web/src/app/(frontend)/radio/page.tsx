@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
-import { ArrowLeft, Clock, ExternalLink, Radio } from 'lucide-react'
+import { ArrowLeft, Clock, ExternalLink, Radio, Smartphone } from 'lucide-react'
 
 import { RadioListenButton } from '@/components/church/RadioListenButton'
 
@@ -16,38 +16,22 @@ export default async function RadioPage({
   const params = await searchParams
   const lang: 'en' | 'sw' = params?.lang === 'sw' ? 'sw' : 'en'
 
-  let radio: {
-    stationName?: string
-    tagline?: string
-    onlineRadioBoxUrl?: string
-    programSchedule?: Array<{
-      day: string
-      timeRange: string
-      programName: string
-      host?: string | null
-    }>
-  } = {}
-
-  try {
-    const payload = await getPayload({ config: configPromise })
-    radio = (await payload.findGlobal({ slug: 'radio-settings', locale: lang })) as typeof radio
-  } catch {
-    // Graceful fallback
-  }
+  const payload = await getPayload({ config: configPromise })
+  const radio = await payload.findGlobal({ slug: 'radio-settings', locale: lang })
 
   const stationName = radio.stationName || 'Success Online Radio'
   const onlineRadioBoxUrl = radio.onlineRadioBoxUrl || 'https://onlineradiobox.com/tz/success/'
   const schedule = radio.programSchedule || []
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
-      <section className="relative overflow-hidden bg-[#0B5190] py-16 text-white">
+    <div className="min-h-screen bg-[#FFFFFF] pb-20">
+      <section className="relative overflow-hidden bg-[#0B5190] py-16 text-[#FFFFFF]">
         <img
           src="/images/church/hero-prayer.jpg"
-          alt="Success Online Radio 24/7"
+          alt={stationName}
           className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/95 via-[#0B5190]/85 to-[#0B5190]/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/95 via-[#0B5190]/85 to-[#3086BA]/65" />
 
         <div className="container relative mx-auto space-y-5">
           <Link
@@ -58,18 +42,20 @@ export default async function RadioPage({
             <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
           </Link>
 
-          <div className="inline-flex items-center gap-2 rounded-full bg-red-600/20 px-3 py-1 text-xs font-bold text-red-300">
-            <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#ED2027]/25 px-3 py-1 text-xs font-bold text-[#FFFFFF]">
+            <span className="h-2 w-2 rounded-full bg-[#F7E31D] animate-pulse" />
             <span>24/7 GOSPEL INTERNET RADIO</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">{stationName}</h1>
-          <p className="max-w-2xl text-sm sm:text-base text-slate-200 leading-relaxed">
-            {radio.tagline ||
-              (lang === 'sw'
-                ? 'Redio ya injili ya saa 24 ya Success of Christ Ministries kutoka Dodoma, Tanzania.'
-                : '24/7 Gospel Internet Radio of Success of Christ Ministries, streaming worldwide from Dodoma, Tanzania.')}
-          </p>
+          {radio.tagline && (
+            <p className="text-base font-semibold text-[#F7E31D]">{radio.tagline}</p>
+          )}
+          {radio.description && (
+            <p className="max-w-2xl text-sm sm:text-base text-[#FFFFFF]/90 leading-relaxed">
+              {radio.description}
+            </p>
+          )}
 
           <div className="flex flex-wrap gap-3 pt-2">
             <RadioListenButton
@@ -80,7 +66,7 @@ export default async function RadioPage({
               href={onlineRadioBoxUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-bold text-white hover:bg-white/20 transition"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#FFFFFF]/35 bg-[#FFFFFF]/10 px-5 py-3.5 text-sm font-bold text-[#FFFFFF] hover:bg-[#FFFFFF]/20 transition"
             >
               <Radio className="h-4 w-4 text-[#F7E31D]" />
               <span>OnlineRadioBox</span>
@@ -90,34 +76,84 @@ export default async function RadioPage({
         </div>
       </section>
 
-      {/* Weekly Program Schedule */}
-      <section className="container mx-auto mt-12">
-        <div className="mb-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
-            {lang === 'sw' ? 'Ratiba ya Vipindi' : 'Programme Highlights'}
-          </p>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B5190]">
-            {lang === 'sw' ? 'Vipindi vya Wiki' : 'Weekly Broadcast Schedule (EAT)'}
-          </h2>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-3">
-          {schedule.map((item, idx) => (
-            <div
-              key={idx}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-            >
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0B5190]/10 px-3 py-1 text-xs font-bold text-[#0B5190]">
-                <Clock className="h-3.5 w-3.5 text-[#ED8D37]" />
-                <span>{item.day}</span>
-              </div>
-              <h3 className="mt-3 text-lg font-bold text-[#0B5190]">{item.programName}</h3>
-              <p className="mt-1 text-sm font-medium text-[#ED8D37]">{item.timeRange}</p>
-              {item.host && <p className="mt-2 text-xs text-slate-500">Host: {item.host}</p>}
+      {/* Mobile App Listings (§11.2) */}
+      {(radio.androidAppUrl || radio.iosAppUrl) && (
+        <section className="container mx-auto mt-10">
+          <div className="rounded-2xl border border-[#B8BCC1]/60 bg-[#B8BCC1]/10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+            <div className="space-y-1">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#3086BA]">
+                {lang === 'sw' ? 'Sikiliza Kwenye Simu' : 'Mobile Listening'}
+              </p>
+              <h2 className="text-xl font-extrabold text-[#0B5190]">
+                {lang === 'sw' ? 'Programu ya OnlineRadioBox' : 'Listen on the OnlineRadioBox App'}
+              </h2>
+              <p className="text-sm text-[#0B5190]/80">
+                {lang === 'sw'
+                  ? 'Pakua programu ya bure ya OnlineRadioBox na utafute “Success Radio”.'
+                  : 'Download the free OnlineRadioBox app on Android or iPhone and search for Success Radio.'}
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
+
+            <div className="flex flex-wrap gap-3 shrink-0">
+              {radio.androidAppUrl && (
+                <a
+                  href={radio.androidAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0B5190] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#FFFFFF] hover:bg-[#3086BA] transition"
+                >
+                  <Smartphone className="h-4 w-4 text-[#F7E31D]" />
+                  <span>Google Play</span>
+                  <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                </a>
+              )}
+              {radio.iosAppUrl && (
+                <a
+                  href={radio.iosAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#0B5190]/35 bg-[#FFFFFF] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0B5190] hover:bg-[#0B5190] hover:text-[#FFFFFF] transition"
+                >
+                  <Smartphone className="h-4 w-4 text-[#3086BA]" />
+                  <span>App Store</span>
+                  <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Weekly Program Schedule */}
+      {schedule.length > 0 && (
+        <section className="container mx-auto mt-12">
+          <div className="mb-6">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
+              {lang === 'sw' ? 'Ratiba ya Vipindi' : 'Programme Highlights'}
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B5190]">
+              {lang === 'sw' ? 'Vipindi vya Wiki' : 'Weekly Broadcast Schedule (EAT)'}
+            </h2>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {schedule.map((item, idx) => (
+              <div
+                key={item.id || idx}
+                className="rounded-2xl border border-[#B8BCC1]/60 bg-[#FFFFFF] p-6 shadow-xs"
+              >
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0B5190]/10 px-3 py-1 text-xs font-bold text-[#0B5190]">
+                  <Clock className="h-3.5 w-3.5 text-[#ED8D37]" />
+                  <span>{item.day}</span>
+                </div>
+                <h3 className="mt-3 text-lg font-bold text-[#0B5190]">{item.programName}</h3>
+                <p className="mt-1 text-sm font-medium text-[#ED8D37]">{item.timeRange}</p>
+                {item.host && <p className="mt-2 text-xs text-[#0B5190]/70">Host: {item.host}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   )
 }

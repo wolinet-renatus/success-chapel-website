@@ -8,12 +8,12 @@ import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 
 import { AdminBar } from '@/components/AdminBar'
+import { BackToTop } from '@/components/church/BackToTop'
 import {
   ChurchFooter,
   type FooterBranchItem,
   type FooterChurchData,
 } from '@/components/church/ChurchFooter'
-import { BackToTop } from '@/components/church/BackToTop'
 import { ChurchHeader, type CmsNavItem } from '@/components/church/ChurchHeader'
 import { RadioProvider, type RadioConfig } from '@/components/church/RadioProvider'
 import { Providers } from '@/providers'
@@ -74,8 +74,10 @@ async function getLayoutCmsData() {
 
   const emptyChurch = (radio: RadioConfig): FooterChurchData => ({
     churchName: 'Success of Christ Church (Success Chapel)',
+    ministryArmName: 'Success of Christ Ministries',
     tagline: '',
     registrationInfo: '',
+    postalAddress: '',
     visionText: '',
     youtubeChannelUrl: '',
     onlineRadioBoxUrl: radio.onlineRadioBoxUrl,
@@ -102,8 +104,8 @@ async function getLayoutCmsData() {
       payload.findGlobal({ slug: 'footer', locale: 'sw', depth: 1 }),
       payload.findGlobal({ slug: 'church-settings', locale: 'en', depth: 1 }),
       payload.findGlobal({ slug: 'church-settings', locale: 'sw', depth: 1 }),
-      payload.find({ collection: 'church-branches', locale: 'en', limit: 4 }),
-      payload.find({ collection: 'church-branches', locale: 'sw', limit: 4 }),
+      payload.find({ collection: 'church-branches', locale: 'en', limit: 10 }),
+      payload.find({ collection: 'church-branches', locale: 'sw', limit: 10 }),
     ])
 
     const radioConfig: RadioConfig = {
@@ -116,12 +118,16 @@ async function getLayoutCmsData() {
 
     const mapSettings = (s: typeof settingsEn): FooterChurchData => ({
       churchName: s.churchName || 'Success of Christ Church (Success Chapel)',
+      ministryArmName: s.ministryArmName || 'Success of Christ Ministries',
       tagline: s.tagline || '',
       registrationInfo: s.registrationInfo || '',
+      postalAddress: s.postalAddress || '',
       visionText: s.visionText || '',
       youtubeChannelUrl: s.livestream?.youtubeChannelUrl || '',
       onlineRadioBoxUrl: radioConfig.onlineRadioBoxUrl,
       radioStationName: radioConfig.stationName,
+      facebookUrl: s.socialLinks?.facebook || undefined,
+      instagramUrl: s.socialLinks?.instagram || undefined,
       contactEmail: s.primaryContact?.email || undefined,
       contactPhone: s.primaryContact?.phone || undefined,
     })
@@ -129,10 +135,13 @@ async function getLayoutCmsData() {
     const mapBranches = (docs: typeof branchesEnRes.docs): FooterBranchItem[] =>
       docs.map((b) => ({
         id: b.id,
+        slug: b.slug,
         name: b.name,
         address: b.address || b.city,
         city: b.city,
         status: b.status || 'active',
+        campusPastor: b.campusPastor || undefined,
+        phone: b.phone || undefined,
       }))
 
     return {
@@ -165,6 +174,29 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { isEnabled } = await draftMode()
   const cms = await getLayoutCmsData()
 
+  const churchJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Church',
+    name: cms.churchEn.churchName,
+    alternateName: cms.churchEn.ministryArmName,
+    url: getServerSideURL(),
+    telephone: cms.churchEn.contactPhone || undefined,
+    email: cms.churchEn.contactEmail || undefined,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '41208 Zuzu (Zinje kwa Pinda, Kawawa Road)',
+      postOfficeBoxNumber: 'P.O. Box 2743',
+      addressLocality: 'Dodoma',
+      addressCountry: 'TZ',
+    },
+    sameAs: [
+      cms.churchEn.youtubeChannelUrl,
+      cms.churchEn.facebookUrl,
+      cms.churchEn.instagramUrl,
+      cms.churchEn.onlineRadioBoxUrl,
+    ].filter(Boolean),
+  }
+
   return (
     <html
       className={cn(GeistSans.variable, GeistMono.variable, 'scroll-smooth')}
@@ -179,6 +211,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
         <link href="/site.webmanifest" rel="manifest" />
         <meta name="theme-color" content="#0B5190" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(churchJsonLd) }}
+        />
       </head>
       <body className="bg-white text-slate-900 antialiased">
         <Providers>
@@ -196,6 +232,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
             <main>{children}</main>
 
+            <Suspense fallback={null}>
+              <BackToTop />
+            </Suspense>
+
             <Suspense fallback={<div className="h-40 bg-[#0B5190]" />}>
               <ChurchFooter
                 navItemsEn={cms.footerNavEn}
@@ -205,9 +245,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 branchesEn={cms.branchesEn}
                 branchesSw={cms.branchesSw}
               />
-            </Suspense>
-            <Suspense fallback={null}>
-              <BackToTop />
             </Suspense>
           </RadioProvider>
         </Providers>
@@ -219,9 +256,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 export const metadata: Metadata = {
   metadataBase: new URL(getServerSideURL()),
   title: {
-    default: 'Success Chapel — Success of Christ Church | Dodoma, Tanzania',
+    default: 'Success Chapel — Success of Christ Church | Dodoma & Dar es Salaam',
     template: '%s | Success Chapel',
   },
   description:
-    'Success of Christ Church (Success Chapel) headquartered at Nzinje Zuzu, Dodoma, Tanzania. Watch sermons from Rev. Dr. Sako Mayrick, listen to Success Online Radio 24/7, plan your visit, and give online.',
+    'Success of Christ Church (Success Chapel), headquartered at Nzinje Zuzu, Dodoma with a branch in Kitunda Machimbo, Dar es Salaam. Watch sermons from Rev. Dr. Sako Mayrick, listen to Success Online Radio 24/7, explore Success Bible Institute, and plan your visit.',
 }
