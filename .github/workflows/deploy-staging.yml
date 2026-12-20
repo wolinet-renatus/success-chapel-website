@@ -83,7 +83,7 @@ jobs:
 
     steps:
       - name: Pull image, auto-seed on first boot & restart container on VPS
-        uses: appleboy/ssh-action@v1.2.2
+        uses: appleboy/ssh-action@v1.2.5
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER || 'root' }}
