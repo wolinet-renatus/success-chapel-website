@@ -8,12 +8,16 @@ import type { CmsNavItem } from './ChurchHeader'
 
 export interface FooterChurchData {
   churchName: string
+  ministryArmName: string
   tagline: string
   registrationInfo: string
+  postalAddress: string
   visionText: string
   youtubeChannelUrl: string
   onlineRadioBoxUrl: string
   radioStationName: string
+  facebookUrl?: string
+  instagramUrl?: string
   contactEmail?: string
   contactPhone?: string
   whatsapp?: string
@@ -21,10 +25,13 @@ export interface FooterChurchData {
 
 export interface FooterBranchItem {
   id: string | number
+  slug: string
   name: string
   address: string
   city: string
   status: string
+  campusPastor?: string
+  phone?: string
 }
 
 interface ChurchFooterProps {
@@ -49,7 +56,8 @@ export function ChurchFooter({
 
   const navItems = lang === 'sw' && navItemsSw.length > 0 ? navItemsSw : navItemsEn
   const church = lang === 'sw' ? churchSw : churchEn
-  const branches = lang === 'sw' && branchesSw.length > 0 ? branchesSw : branchesEn
+  const allBranches = lang === 'sw' && branchesSw.length > 0 ? branchesSw : branchesEn
+  const activeBranches = allBranches.filter((b) => b.status !== 'planned')
 
   return (
     <footer className="border-t-4 border-[#ED8D37] bg-[#0B5190] text-[#FFFFFF] pb-24">
@@ -66,7 +74,7 @@ export function ChurchFooter({
             </div>
             <div>
               <div className="font-extrabold text-[#FFFFFF]">Success Chapel</div>
-              <div className="text-xs text-[#F7E31D]">{church.churchName}</div>
+              <div className="text-xs text-[#F7E31D]">{church.ministryArmName || church.churchName}</div>
             </div>
           </div>
           {church.tagline && (
@@ -80,33 +88,51 @@ export function ChurchFooter({
           {church.registrationInfo && (
             <p className="text-xs text-[#B8BCC1]">{church.registrationInfo}</p>
           )}
+          {church.postalAddress && (
+            <p className="text-xs text-[#B8BCC1]">{church.postalAddress}</p>
+          )}
         </div>
 
-        {/* Service Times & Campuses (CMS ChurchBranches) */}
+        {/* Campuses & Authorized Contacts (CMS ChurchBranches) */}
         <div className="space-y-3">
           <h3 className="text-sm font-bold uppercase tracking-wider text-[#F7E31D]">
             {lang === 'sw' ? 'Abudu Nasi' : 'Worship With Us'}
           </h3>
-          <ul className="space-y-2.5 text-sm text-[#FFFFFF]/90">
-            {branches.map((branch) => (
-              <li key={branch.id} className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-[#ED8D37] shrink-0 mt-0.5" />
-                <span>
-                  <strong className="text-[#FFFFFF]">{branch.name}:</strong>{' '}
-                  {branch.address || branch.city}
-                </span>
+          <ul className="space-y-3 text-sm text-[#FFFFFF]/90">
+            {activeBranches.map((branch) => (
+              <li key={branch.id} className="space-y-1">
+                <div className="flex items-start gap-2">
+                  <MapPin className="h-4 w-4 text-[#ED8D37] shrink-0 mt-0.5" />
+                  <span>
+                    <Link
+                      href={lang === 'sw' ? `/visit/${branch.slug}?lang=sw` : `/visit/${branch.slug}`}
+                      className="font-bold text-[#FFFFFF] hover:text-[#F7E31D] transition"
+                    >
+                      {branch.name}
+                    </Link>
+                    <span className="block text-xs text-[#FFFFFF]/80 mt-0.5">
+                      {branch.address || branch.city}
+                    </span>
+                    {branch.campusPastor && branch.status === 'active' && (
+                      <span className="block text-xs text-[#F7E31D]/90">{branch.campusPastor}</span>
+                    )}
+                  </span>
+                </div>
+                {branch.phone && (
+                  <div className="pl-6 flex items-center gap-1.5 text-xs text-[#FFFFFF]/85">
+                    <Phone className="h-3 w-3 text-[#F7E31D] shrink-0" />
+                    <a
+                      href={`tel:${branch.phone.replace(/\s+/g, '')}`}
+                      className="hover:text-[#F7E31D] transition"
+                    >
+                      {branch.phone}
+                    </a>
+                  </div>
+                )}
               </li>
             ))}
-            {church.contactPhone && (
-              <li className="flex items-center gap-2 pt-1 text-xs text-[#FFFFFF]/85">
-                <Phone className="h-3.5 w-3.5 text-[#F7E31D] shrink-0" />
-                <a href={`tel:${church.contactPhone}`} className="hover:text-[#F7E31D] transition">
-                  {church.contactPhone}
-                </a>
-              </li>
-            )}
             {church.contactEmail && (
-              <li className="flex items-center gap-2 text-xs text-[#FFFFFF]/85">
+              <li className="flex items-center gap-2 pt-1 text-xs text-[#FFFFFF]/85">
                 <Mail className="h-3.5 w-3.5 text-[#F7E31D] shrink-0" />
                 <a
                   href={`mailto:${church.contactEmail}`}
@@ -149,6 +175,32 @@ export function ChurchFooter({
                 >
                   <Radio className="h-4 w-4 text-[#F7E31D]" />
                   <span>{church.radioStationName} (24/7)</span>
+                  <ExternalLink className="h-3 w-3 opacity-70" />
+                </a>
+              </li>
+            )}
+            {church.facebookUrl && (
+              <li>
+                <a
+                  href={church.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-[#F7E31D] transition"
+                >
+                  <span>Facebook (@sam.meck.9)</span>
+                  <ExternalLink className="h-3 w-3 opacity-70" />
+                </a>
+              </li>
+            )}
+            {church.instagramUrl && (
+              <li>
+                <a
+                  href={church.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-[#F7E31D] transition"
+                >
+                  <span>Instagram (@pastorsako)</span>
                   <ExternalLink className="h-3 w-3 opacity-70" />
                 </a>
               </li>

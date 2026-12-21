@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict SFucebIjLH9UwEFvqHuBnpx7RP0iPi3ByJedBEh8OXcSymRNYWGjbg4ryZeqZ4b
+\restrict xP4kHYjAcefrvbSn0w1hAv4IhjUIsn1LefAPqXNG1zPdl2UhGOm8wR8DrLzR3Mu
 
 -- Dumped from database version 16.16
 -- Dumped by pg_dump version 16.16
@@ -21,6 +21,7 @@ SET row_security = off;
 ALTER TABLE IF EXISTS ONLY public.users_sessions DROP CONSTRAINT IF EXISTS users_sessions_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.testimonies_locales DROP CONSTRAINT IF EXISTS testimonies_locales_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.sermons_topics DROP CONSTRAINT IF EXISTS sermons_topics_parent_fk;
+ALTER TABLE IF EXISTS ONLY public.sermons DROP CONSTRAINT IF EXISTS sermons_thumbnail_banner_id_media_id_fk;
 ALTER TABLE IF EXISTS ONLY public.sermons DROP CONSTRAINT IF EXISTS sermons_notes_pdf_id_media_id_fk;
 ALTER TABLE IF EXISTS ONLY public.sermons_locales DROP CONSTRAINT IF EXISTS sermons_locales_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.search_rels DROP CONSTRAINT IF EXISTS search_rels_posts_fk;
@@ -128,11 +129,20 @@ ALTER TABLE IF EXISTS ONLY public.church_settings_statement_of_faith_locales DRO
 ALTER TABLE IF EXISTS ONLY public.church_settings_pillars_of_faith DROP CONSTRAINT IF EXISTS church_settings_pillars_of_faith_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.church_settings_pillars_of_faith_locales DROP CONSTRAINT IF EXISTS church_settings_pillars_of_faith_locales_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.church_settings DROP CONSTRAINT IF EXISTS church_settings_pastor_welcome_pastor_photo_id_media_id_fk;
+ALTER TABLE IF EXISTS ONLY public.church_settings_next_steps_tiles DROP CONSTRAINT IF EXISTS church_settings_next_steps_tiles_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.church_settings_next_steps_tiles_locales DROP CONSTRAINT IF EXISTS church_settings_next_steps_tiles_locales_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.church_settings_ministry_objectives DROP CONSTRAINT IF EXISTS church_settings_ministry_objectives_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.church_settings_ministry_objectives_locales DROP CONSTRAINT IF EXISTS church_settings_ministry_objectives_locales_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.church_settings_locales DROP CONSTRAINT IF EXISTS church_settings_locales_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.church_settings_hero_slides DROP CONSTRAINT IF EXISTS church_settings_hero_slides_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.church_settings_hero_slides_locales DROP CONSTRAINT IF EXISTS church_settings_hero_slides_locales_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.church_settings_hero_slides DROP CONSTRAINT IF EXISTS church_settings_hero_slides_image_id_media_id_fk;
 ALTER TABLE IF EXISTS ONLY public.church_settings_giving_projects DROP CONSTRAINT IF EXISTS church_settings_giving_projects_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.church_settings_giving_projects_locales DROP CONSTRAINT IF EXISTS church_settings_giving_projects_locales_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.church_settings_giving_config_ways_to_give DROP CONSTRAINT IF EXISTS church_settings_giving_config_ways_to_give_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.church_settings_giving_config_ways_to_give_locales DROP CONSTRAINT IF EXISTS church_settings_giving_config_ways_to_give_locales_parent_fk;
+ALTER TABLE IF EXISTS ONLY public.church_settings_core_values DROP CONSTRAINT IF EXISTS church_settings_core_values_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.church_settings_core_values_locales DROP CONSTRAINT IF EXISTS church_settings_core_values_locales_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.church_branches_service_times DROP CONSTRAINT IF EXISTS church_branches_service_times_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.church_branches_service_times_locales DROP CONSTRAINT IF EXISTS church_branches_service_times_locales_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.church_branches_locales DROP CONSTRAINT IF EXISTS church_branches_locales_parent_id_fk;
@@ -140,6 +150,20 @@ ALTER TABLE IF EXISTS ONLY public.church_branches DROP CONSTRAINT IF EXISTS chur
 ALTER TABLE IF EXISTS ONLY public.categories DROP CONSTRAINT IF EXISTS categories_parent_id_categories_id_fk;
 ALTER TABLE IF EXISTS ONLY public.categories_breadcrumbs DROP CONSTRAINT IF EXISTS categories_breadcrumbs_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.categories_breadcrumbs DROP CONSTRAINT IF EXISTS categories_breadcrumbs_doc_id_categories_id_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_study_modes DROP CONSTRAINT IF EXISTS bible_institute_study_modes_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_study_modes_locales DROP CONSTRAINT IF EXISTS bible_institute_study_modes_locales_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes DROP CONSTRAINT IF EXISTS bible_institute_programmes_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes_locales DROP CONSTRAINT IF EXISTS bible_institute_programmes_locales_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes_curriculum_groups DROP CONSTRAINT IF EXISTS bible_institute_programmes_curriculum_groups_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes_curriculum_groups_locales DROP CONSTRAINT IF EXISTS bible_institute_programmes_curriculum_groups_locales_pare_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes_curriculum_groups_courses_locales DROP CONSTRAINT IF EXISTS bible_institute_programmes_curriculum_groups_courses_loca_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes_curriculum_groups_courses DROP CONSTRAINT IF EXISTS bible_institute_programmes_curriculum_groups_course_a746ccaa_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_locales DROP CONSTRAINT IF EXISTS bible_institute_locales_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_documents DROP CONSTRAINT IF EXISTS bible_institute_documents_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_documents_locales DROP CONSTRAINT IF EXISTS bible_institute_documents_locales_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_documents DROP CONSTRAINT IF EXISTS bible_institute_documents_file_id_media_id_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_application_steps DROP CONSTRAINT IF EXISTS bible_institute_application_steps_parent_id_fk;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_application_steps_locales DROP CONSTRAINT IF EXISTS bible_institute_application_steps_locales_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.announcements_locales DROP CONSTRAINT IF EXISTS announcements_locales_parent_id_fk;
 ALTER TABLE IF EXISTS ONLY public.announcements DROP CONSTRAINT IF EXISTS announcements_branch_id_church_branches_id_fk;
 ALTER TABLE IF EXISTS ONLY public._posts_v_version_populated_authors DROP CONSTRAINT IF EXISTS _posts_v_version_populated_authors_parent_id_fk;
@@ -182,6 +206,7 @@ DROP INDEX IF EXISTS public.sermons_youtube_video_id_idx;
 DROP INDEX IF EXISTS public.sermons_updated_at_idx;
 DROP INDEX IF EXISTS public.sermons_topics_parent_idx;
 DROP INDEX IF EXISTS public.sermons_topics_order_idx;
+DROP INDEX IF EXISTS public.sermons_thumbnail_banner_idx;
 DROP INDEX IF EXISTS public.sermons_slug_idx;
 DROP INDEX IF EXISTS public.sermons_preached_date_idx;
 DROP INDEX IF EXISTS public.sermons_notes_pdf_idx;
@@ -438,16 +463,33 @@ DROP INDEX IF EXISTS public.church_settings_pillars_of_faith_order_idx;
 DROP INDEX IF EXISTS public.church_settings_pillars_of_faith_locales_parent_id_idx;
 DROP INDEX IF EXISTS public.church_settings_pillars_of_faith_locales_locale_parent_id_un;
 DROP INDEX IF EXISTS public.church_settings_pastor_welcome_pastor_welcome_pastor_pho_idx;
+DROP INDEX IF EXISTS public.church_settings_next_steps_tiles_parent_id_idx;
+DROP INDEX IF EXISTS public.church_settings_next_steps_tiles_order_idx;
+DROP INDEX IF EXISTS public.church_settings_next_steps_tiles_locales_parent_id_idx;
+DROP INDEX IF EXISTS public.church_settings_next_steps_tiles_locales_locale_parent_id_un;
 DROP INDEX IF EXISTS public.church_settings_ministry_objectives_parent_id_idx;
 DROP INDEX IF EXISTS public.church_settings_ministry_objectives_order_idx;
 DROP INDEX IF EXISTS public.church_settings_ministry_objectives_locales_parent_id_idx;
 DROP INDEX IF EXISTS public.church_settings_ministry_objectives_locales_locale_parent_id;
 DROP INDEX IF EXISTS public.church_settings_locales_parent_id_idx;
 DROP INDEX IF EXISTS public.church_settings_locales_locale_parent_id_unique;
+DROP INDEX IF EXISTS public.church_settings_hero_slides_parent_id_idx;
+DROP INDEX IF EXISTS public.church_settings_hero_slides_order_idx;
+DROP INDEX IF EXISTS public.church_settings_hero_slides_locales_parent_id_idx;
+DROP INDEX IF EXISTS public.church_settings_hero_slides_locales_locale_parent_id_unique;
+DROP INDEX IF EXISTS public.church_settings_hero_slides_image_idx;
 DROP INDEX IF EXISTS public.church_settings_giving_projects_parent_id_idx;
 DROP INDEX IF EXISTS public.church_settings_giving_projects_order_idx;
 DROP INDEX IF EXISTS public.church_settings_giving_projects_locales_parent_id_idx;
 DROP INDEX IF EXISTS public.church_settings_giving_projects_locales_locale_parent_id_uni;
+DROP INDEX IF EXISTS public.church_settings_giving_config_ways_to_give_parent_id_idx;
+DROP INDEX IF EXISTS public.church_settings_giving_config_ways_to_give_order_idx;
+DROP INDEX IF EXISTS public.church_settings_giving_config_ways_to_give_locales_paren_idx;
+DROP INDEX IF EXISTS public.church_settings_giving_config_ways_to_give_locales_locale_pa;
+DROP INDEX IF EXISTS public.church_settings_core_values_parent_id_idx;
+DROP INDEX IF EXISTS public.church_settings_core_values_order_idx;
+DROP INDEX IF EXISTS public.church_settings_core_values_locales_parent_id_idx;
+DROP INDEX IF EXISTS public.church_settings_core_values_locales_locale_parent_id_unique;
 DROP INDEX IF EXISTS public.church_branches_updated_at_idx;
 DROP INDEX IF EXISTS public.church_branches_slug_idx;
 DROP INDEX IF EXISTS public.church_branches_service_times_parent_id_idx;
@@ -466,6 +508,33 @@ DROP INDEX IF EXISTS public.categories_breadcrumbs_parent_id_idx;
 DROP INDEX IF EXISTS public.categories_breadcrumbs_order_idx;
 DROP INDEX IF EXISTS public.categories_breadcrumbs_locale_idx;
 DROP INDEX IF EXISTS public.categories_breadcrumbs_doc_idx;
+DROP INDEX IF EXISTS public.bible_institute_study_modes_parent_id_idx;
+DROP INDEX IF EXISTS public.bible_institute_study_modes_order_idx;
+DROP INDEX IF EXISTS public.bible_institute_study_modes_locales_parent_id_idx;
+DROP INDEX IF EXISTS public.bible_institute_study_modes_locales_locale_parent_id_unique;
+DROP INDEX IF EXISTS public.bible_institute_programmes_parent_id_idx;
+DROP INDEX IF EXISTS public.bible_institute_programmes_order_idx;
+DROP INDEX IF EXISTS public.bible_institute_programmes_locales_parent_id_idx;
+DROP INDEX IF EXISTS public.bible_institute_programmes_locales_locale_parent_id_unique;
+DROP INDEX IF EXISTS public.bible_institute_programmes_curriculum_groups_parent_id_idx;
+DROP INDEX IF EXISTS public.bible_institute_programmes_curriculum_groups_order_idx;
+DROP INDEX IF EXISTS public.bible_institute_programmes_curriculum_groups_locales_par_idx;
+DROP INDEX IF EXISTS public.bible_institute_programmes_curriculum_groups_locales_locale_;
+DROP INDEX IF EXISTS public.bible_institute_programmes_curriculum_groups_courses_order_idx;
+DROP INDEX IF EXISTS public.bible_institute_programmes_curriculum_groups_courses_local_1;
+DROP INDEX IF EXISTS public.bible_institute_programmes_curriculum_groups_courses_loc_idx;
+DROP INDEX IF EXISTS public.bible_institute_programmes_curriculum_groups_cours_974ea4a4_idx;
+DROP INDEX IF EXISTS public.bible_institute_locales_parent_id_idx;
+DROP INDEX IF EXISTS public.bible_institute_locales_locale_parent_id_unique;
+DROP INDEX IF EXISTS public.bible_institute_documents_parent_id_idx;
+DROP INDEX IF EXISTS public.bible_institute_documents_order_idx;
+DROP INDEX IF EXISTS public.bible_institute_documents_locales_parent_id_idx;
+DROP INDEX IF EXISTS public.bible_institute_documents_locales_locale_parent_id_unique;
+DROP INDEX IF EXISTS public.bible_institute_documents_file_idx;
+DROP INDEX IF EXISTS public.bible_institute_application_steps_parent_id_idx;
+DROP INDEX IF EXISTS public.bible_institute_application_steps_order_idx;
+DROP INDEX IF EXISTS public.bible_institute_application_steps_locales_parent_id_idx;
+DROP INDEX IF EXISTS public.bible_institute_application_steps_locales_locale_parent_id_u;
 DROP INDEX IF EXISTS public.announcements_updated_at_idx;
 DROP INDEX IF EXISTS public.announcements_locales_parent_id_idx;
 DROP INDEX IF EXISTS public.announcements_locales_locale_parent_id_unique;
@@ -624,17 +693,39 @@ ALTER TABLE IF EXISTS ONLY public.church_settings_statement_of_faith_locales DRO
 ALTER TABLE IF EXISTS ONLY public.church_settings DROP CONSTRAINT IF EXISTS church_settings_pkey;
 ALTER TABLE IF EXISTS ONLY public.church_settings_pillars_of_faith DROP CONSTRAINT IF EXISTS church_settings_pillars_of_faith_pkey;
 ALTER TABLE IF EXISTS ONLY public.church_settings_pillars_of_faith_locales DROP CONSTRAINT IF EXISTS church_settings_pillars_of_faith_locales_pkey;
+ALTER TABLE IF EXISTS ONLY public.church_settings_next_steps_tiles DROP CONSTRAINT IF EXISTS church_settings_next_steps_tiles_pkey;
+ALTER TABLE IF EXISTS ONLY public.church_settings_next_steps_tiles_locales DROP CONSTRAINT IF EXISTS church_settings_next_steps_tiles_locales_pkey;
 ALTER TABLE IF EXISTS ONLY public.church_settings_ministry_objectives DROP CONSTRAINT IF EXISTS church_settings_ministry_objectives_pkey;
 ALTER TABLE IF EXISTS ONLY public.church_settings_ministry_objectives_locales DROP CONSTRAINT IF EXISTS church_settings_ministry_objectives_locales_pkey;
 ALTER TABLE IF EXISTS ONLY public.church_settings_locales DROP CONSTRAINT IF EXISTS church_settings_locales_pkey;
+ALTER TABLE IF EXISTS ONLY public.church_settings_hero_slides DROP CONSTRAINT IF EXISTS church_settings_hero_slides_pkey;
+ALTER TABLE IF EXISTS ONLY public.church_settings_hero_slides_locales DROP CONSTRAINT IF EXISTS church_settings_hero_slides_locales_pkey;
 ALTER TABLE IF EXISTS ONLY public.church_settings_giving_projects DROP CONSTRAINT IF EXISTS church_settings_giving_projects_pkey;
 ALTER TABLE IF EXISTS ONLY public.church_settings_giving_projects_locales DROP CONSTRAINT IF EXISTS church_settings_giving_projects_locales_pkey;
+ALTER TABLE IF EXISTS ONLY public.church_settings_giving_config_ways_to_give DROP CONSTRAINT IF EXISTS church_settings_giving_config_ways_to_give_pkey;
+ALTER TABLE IF EXISTS ONLY public.church_settings_giving_config_ways_to_give_locales DROP CONSTRAINT IF EXISTS church_settings_giving_config_ways_to_give_locales_pkey;
+ALTER TABLE IF EXISTS ONLY public.church_settings_core_values DROP CONSTRAINT IF EXISTS church_settings_core_values_pkey;
+ALTER TABLE IF EXISTS ONLY public.church_settings_core_values_locales DROP CONSTRAINT IF EXISTS church_settings_core_values_locales_pkey;
 ALTER TABLE IF EXISTS ONLY public.church_branches_service_times DROP CONSTRAINT IF EXISTS church_branches_service_times_pkey;
 ALTER TABLE IF EXISTS ONLY public.church_branches_service_times_locales DROP CONSTRAINT IF EXISTS church_branches_service_times_locales_pkey;
 ALTER TABLE IF EXISTS ONLY public.church_branches DROP CONSTRAINT IF EXISTS church_branches_pkey;
 ALTER TABLE IF EXISTS ONLY public.church_branches_locales DROP CONSTRAINT IF EXISTS church_branches_locales_pkey;
 ALTER TABLE IF EXISTS ONLY public.categories DROP CONSTRAINT IF EXISTS categories_pkey;
 ALTER TABLE IF EXISTS ONLY public.categories_breadcrumbs DROP CONSTRAINT IF EXISTS categories_breadcrumbs_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_study_modes DROP CONSTRAINT IF EXISTS bible_institute_study_modes_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_study_modes_locales DROP CONSTRAINT IF EXISTS bible_institute_study_modes_locales_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes DROP CONSTRAINT IF EXISTS bible_institute_programmes_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes_locales DROP CONSTRAINT IF EXISTS bible_institute_programmes_locales_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes_curriculum_groups DROP CONSTRAINT IF EXISTS bible_institute_programmes_curriculum_groups_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes_curriculum_groups_locales DROP CONSTRAINT IF EXISTS bible_institute_programmes_curriculum_groups_locales_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes_curriculum_groups_courses DROP CONSTRAINT IF EXISTS bible_institute_programmes_curriculum_groups_courses_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_programmes_curriculum_groups_courses_locales DROP CONSTRAINT IF EXISTS bible_institute_programmes_curriculum_groups_courses_local_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute DROP CONSTRAINT IF EXISTS bible_institute_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_locales DROP CONSTRAINT IF EXISTS bible_institute_locales_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_documents DROP CONSTRAINT IF EXISTS bible_institute_documents_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_documents_locales DROP CONSTRAINT IF EXISTS bible_institute_documents_locales_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_application_steps DROP CONSTRAINT IF EXISTS bible_institute_application_steps_pkey;
+ALTER TABLE IF EXISTS ONLY public.bible_institute_application_steps_locales DROP CONSTRAINT IF EXISTS bible_institute_application_steps_locales_pkey;
 ALTER TABLE IF EXISTS ONLY public.announcements DROP CONSTRAINT IF EXISTS announcements_pkey;
 ALTER TABLE IF EXISTS ONLY public.announcements_locales DROP CONSTRAINT IF EXISTS announcements_locales_pkey;
 ALTER TABLE IF EXISTS ONLY public._posts_v_version_populated_authors DROP CONSTRAINT IF EXISTS _posts_v_version_populated_authors_pkey;
@@ -708,14 +799,26 @@ ALTER TABLE IF EXISTS public.events_locales ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.events ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.church_settings_statement_of_faith_locales ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.church_settings_pillars_of_faith_locales ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.church_settings_next_steps_tiles_locales ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.church_settings_ministry_objectives_locales ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.church_settings_locales ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.church_settings_hero_slides_locales ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.church_settings_giving_projects_locales ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.church_settings_giving_config_ways_to_give_locales ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.church_settings_core_values_locales ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.church_settings ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.church_branches_service_times_locales ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.church_branches_locales ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.church_branches ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.categories ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.bible_institute_study_modes_locales ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.bible_institute_programmes_locales ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.bible_institute_programmes_curriculum_groups_locales ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.bible_institute_programmes_curriculum_groups_courses_locales ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.bible_institute_locales ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.bible_institute_documents_locales ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.bible_institute_application_steps_locales ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.bible_institute ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.announcements_locales ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.announcements ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public._posts_v_version_populated_authors ALTER COLUMN id DROP DEFAULT;
@@ -874,15 +977,27 @@ DROP TABLE IF EXISTS public.church_settings_statement_of_faith;
 DROP SEQUENCE IF EXISTS public.church_settings_pillars_of_faith_locales_id_seq;
 DROP TABLE IF EXISTS public.church_settings_pillars_of_faith_locales;
 DROP TABLE IF EXISTS public.church_settings_pillars_of_faith;
+DROP SEQUENCE IF EXISTS public.church_settings_next_steps_tiles_locales_id_seq;
+DROP TABLE IF EXISTS public.church_settings_next_steps_tiles_locales;
+DROP TABLE IF EXISTS public.church_settings_next_steps_tiles;
 DROP SEQUENCE IF EXISTS public.church_settings_ministry_objectives_locales_id_seq;
 DROP TABLE IF EXISTS public.church_settings_ministry_objectives_locales;
 DROP TABLE IF EXISTS public.church_settings_ministry_objectives;
 DROP SEQUENCE IF EXISTS public.church_settings_locales_id_seq;
 DROP TABLE IF EXISTS public.church_settings_locales;
 DROP SEQUENCE IF EXISTS public.church_settings_id_seq;
+DROP SEQUENCE IF EXISTS public.church_settings_hero_slides_locales_id_seq;
+DROP TABLE IF EXISTS public.church_settings_hero_slides_locales;
+DROP TABLE IF EXISTS public.church_settings_hero_slides;
 DROP SEQUENCE IF EXISTS public.church_settings_giving_projects_locales_id_seq;
 DROP TABLE IF EXISTS public.church_settings_giving_projects_locales;
 DROP TABLE IF EXISTS public.church_settings_giving_projects;
+DROP SEQUENCE IF EXISTS public.church_settings_giving_config_ways_to_give_locales_id_seq;
+DROP TABLE IF EXISTS public.church_settings_giving_config_ways_to_give_locales;
+DROP TABLE IF EXISTS public.church_settings_giving_config_ways_to_give;
+DROP SEQUENCE IF EXISTS public.church_settings_core_values_locales_id_seq;
+DROP TABLE IF EXISTS public.church_settings_core_values_locales;
+DROP TABLE IF EXISTS public.church_settings_core_values;
 DROP TABLE IF EXISTS public.church_settings;
 DROP SEQUENCE IF EXISTS public.church_branches_service_times_locales_id_seq;
 DROP TABLE IF EXISTS public.church_branches_service_times_locales;
@@ -894,6 +1009,28 @@ DROP TABLE IF EXISTS public.church_branches;
 DROP SEQUENCE IF EXISTS public.categories_id_seq;
 DROP TABLE IF EXISTS public.categories_breadcrumbs;
 DROP TABLE IF EXISTS public.categories;
+DROP SEQUENCE IF EXISTS public.bible_institute_study_modes_locales_id_seq;
+DROP TABLE IF EXISTS public.bible_institute_study_modes_locales;
+DROP TABLE IF EXISTS public.bible_institute_study_modes;
+DROP SEQUENCE IF EXISTS public.bible_institute_programmes_locales_id_seq;
+DROP TABLE IF EXISTS public.bible_institute_programmes_locales;
+DROP SEQUENCE IF EXISTS public.bible_institute_programmes_curriculum_groups_locales_id_seq;
+DROP TABLE IF EXISTS public.bible_institute_programmes_curriculum_groups_locales;
+DROP SEQUENCE IF EXISTS public.bible_institute_programmes_curriculum_groups_courses_loc_id_seq;
+DROP TABLE IF EXISTS public.bible_institute_programmes_curriculum_groups_courses_locales;
+DROP TABLE IF EXISTS public.bible_institute_programmes_curriculum_groups_courses;
+DROP TABLE IF EXISTS public.bible_institute_programmes_curriculum_groups;
+DROP TABLE IF EXISTS public.bible_institute_programmes;
+DROP SEQUENCE IF EXISTS public.bible_institute_locales_id_seq;
+DROP TABLE IF EXISTS public.bible_institute_locales;
+DROP SEQUENCE IF EXISTS public.bible_institute_id_seq;
+DROP SEQUENCE IF EXISTS public.bible_institute_documents_locales_id_seq;
+DROP TABLE IF EXISTS public.bible_institute_documents_locales;
+DROP TABLE IF EXISTS public.bible_institute_documents;
+DROP SEQUENCE IF EXISTS public.bible_institute_application_steps_locales_id_seq;
+DROP TABLE IF EXISTS public.bible_institute_application_steps_locales;
+DROP TABLE IF EXISTS public.bible_institute_application_steps;
+DROP TABLE IF EXISTS public.bible_institute;
 DROP SEQUENCE IF EXISTS public.announcements_locales_id_seq;
 DROP TABLE IF EXISTS public.announcements_locales;
 DROP SEQUENCE IF EXISTS public.announcements_id_seq;
@@ -959,6 +1096,8 @@ DROP TYPE IF EXISTS public.enum_giving_records_currency;
 DROP TYPE IF EXISTS public.enum_giving_records_channel;
 DROP TYPE IF EXISTS public.enum_forms_confirmation_type;
 DROP TYPE IF EXISTS public.enum_footer_nav_items_link_type;
+DROP TYPE IF EXISTS public.enum_church_settings_giving_config_ways_to_give_method_key;
+DROP TYPE IF EXISTS public.enum_church_settings_giving_config_giving_mode;
 DROP TYPE IF EXISTS public.enum_church_branches_status;
 DROP TYPE IF EXISTS public.enum_church_branches_service_times_day;
 DROP TYPE IF EXISTS public.enum_announcements_priority;
@@ -1164,6 +1303,27 @@ CREATE TYPE public.enum_church_branches_status AS ENUM (
 
 
 --
+-- Name: enum_church_settings_giving_config_giving_mode; Type: TYPE; Schema: public; Owner: -
+--
+
+CREATE TYPE public.enum_church_settings_giving_config_giving_mode AS ENUM (
+    'message_based',
+    'gateway_enabled'
+);
+
+
+--
+-- Name: enum_church_settings_giving_config_ways_to_give_method_key; Type: TYPE; Schema: public; Owner: -
+--
+
+CREATE TYPE public.enum_church_settings_giving_config_ways_to_give_method_key AS ENUM (
+    'bank',
+    'message',
+    'in_person'
+);
+
+
+--
 -- Name: enum_footer_nav_items_link_type; Type: TYPE; Schema: public; Owner: -
 --
 
@@ -1188,11 +1348,13 @@ CREATE TYPE public.enum_forms_confirmation_type AS ENUM (
 --
 
 CREATE TYPE public.enum_giving_records_channel AS ENUM (
+    'message',
+    'whatsapp',
+    'bank',
     'mpesa',
     'mixx_by_yas',
     'airtel_money',
-    'card',
-    'bank'
+    'card'
 );
 
 
@@ -1225,6 +1387,7 @@ CREATE TYPE public.enum_giving_records_fund AS ENUM (
     'offering',
     'missions',
     'building',
+    'bible_school',
     'thanksgiving'
 );
 
@@ -1234,11 +1397,12 @@ CREATE TYPE public.enum_giving_records_fund AS ENUM (
 --
 
 CREATE TYPE public.enum_giving_records_provider AS ENUM (
+    'message_inquiry',
+    'bank_transfer',
     'selcom',
     'pesapal',
     'clickpesa',
-    'azampay',
-    'bank_transfer'
+    'azampay'
 );
 
 
@@ -2123,6 +2287,359 @@ ALTER SEQUENCE public.announcements_locales_id_seq OWNED BY public.announcements
 
 
 --
+-- Name: bible_institute; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute (
+    id integer NOT NULL,
+    short_code character varying DEFAULT 'SBI'::character varying,
+    registrar_phone character varying,
+    registrar_whatsapp_url character varying,
+    registrar_email character varying,
+    updated_at timestamp(3) with time zone,
+    created_at timestamp(3) with time zone
+);
+
+
+--
+-- Name: bible_institute_application_steps; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_application_steps (
+    _order integer NOT NULL,
+    _parent_id integer NOT NULL,
+    id character varying NOT NULL
+);
+
+
+--
+-- Name: bible_institute_application_steps_locales; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_application_steps_locales (
+    title character varying NOT NULL,
+    description character varying NOT NULL,
+    id integer NOT NULL,
+    _locale public._locales NOT NULL,
+    _parent_id character varying NOT NULL
+);
+
+
+--
+-- Name: bible_institute_application_steps_locales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.bible_institute_application_steps_locales_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: bible_institute_application_steps_locales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.bible_institute_application_steps_locales_id_seq OWNED BY public.bible_institute_application_steps_locales.id;
+
+
+--
+-- Name: bible_institute_documents; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_documents (
+    _order integer NOT NULL,
+    _parent_id integer NOT NULL,
+    id character varying NOT NULL,
+    file_id integer
+);
+
+
+--
+-- Name: bible_institute_documents_locales; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_documents_locales (
+    title character varying NOT NULL,
+    language character varying,
+    description character varying,
+    id integer NOT NULL,
+    _locale public._locales NOT NULL,
+    _parent_id character varying NOT NULL
+);
+
+
+--
+-- Name: bible_institute_documents_locales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.bible_institute_documents_locales_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: bible_institute_documents_locales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.bible_institute_documents_locales_id_seq OWNED BY public.bible_institute_documents_locales.id;
+
+
+--
+-- Name: bible_institute_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.bible_institute_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: bible_institute_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.bible_institute_id_seq OWNED BY public.bible_institute.id;
+
+
+--
+-- Name: bible_institute_locales; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_locales (
+    institute_name character varying DEFAULT 'Success Bible Institute'::character varying NOT NULL,
+    hero_eyebrow character varying,
+    hero_heading character varying,
+    intro_text character varying,
+    tuition_heading character varying,
+    doctrinal_heading character varying,
+    tuition_body character varying,
+    doctrinal_body character varying,
+    assessment_heading character varying,
+    assessment_body character varying,
+    modes_heading character varying,
+    modes_intro character varying,
+    cohort_note character varying,
+    apply_heading character varying,
+    documents_heading character varying,
+    documents_note character varying,
+    study_centre_location character varying,
+    id integer NOT NULL,
+    _locale public._locales NOT NULL,
+    _parent_id integer NOT NULL
+);
+
+
+--
+-- Name: bible_institute_locales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.bible_institute_locales_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: bible_institute_locales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.bible_institute_locales_id_seq OWNED BY public.bible_institute_locales.id;
+
+
+--
+-- Name: bible_institute_programmes; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_programmes (
+    _order integer NOT NULL,
+    _parent_id integer NOT NULL,
+    id character varying NOT NULL,
+    programme_code character varying NOT NULL
+);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_programmes_curriculum_groups (
+    _order integer NOT NULL,
+    _parent_id character varying NOT NULL,
+    id character varying NOT NULL
+);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_programmes_curriculum_groups_courses (
+    _order integer NOT NULL,
+    _parent_id character varying NOT NULL,
+    id character varying NOT NULL,
+    code character varying NOT NULL
+);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses_locales; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_programmes_curriculum_groups_courses_locales (
+    title character varying NOT NULL,
+    summary character varying,
+    id integer NOT NULL,
+    _locale public._locales NOT NULL,
+    _parent_id character varying NOT NULL
+);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses_loc_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.bible_institute_programmes_curriculum_groups_courses_loc_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses_loc_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.bible_institute_programmes_curriculum_groups_courses_loc_id_seq OWNED BY public.bible_institute_programmes_curriculum_groups_courses_locales.id;
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_locales; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_programmes_curriculum_groups_locales (
+    group_title character varying NOT NULL,
+    id integer NOT NULL,
+    _locale public._locales NOT NULL,
+    _parent_id character varying NOT NULL
+);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_locales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.bible_institute_programmes_curriculum_groups_locales_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_locales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.bible_institute_programmes_curriculum_groups_locales_id_seq OWNED BY public.bible_institute_programmes_curriculum_groups_locales.id;
+
+
+--
+-- Name: bible_institute_programmes_locales; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_programmes_locales (
+    title character varying NOT NULL,
+    duration character varying NOT NULL,
+    target_audience character varying,
+    id integer NOT NULL,
+    _locale public._locales NOT NULL,
+    _parent_id character varying NOT NULL
+);
+
+
+--
+-- Name: bible_institute_programmes_locales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.bible_institute_programmes_locales_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: bible_institute_programmes_locales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.bible_institute_programmes_locales_id_seq OWNED BY public.bible_institute_programmes_locales.id;
+
+
+--
+-- Name: bible_institute_study_modes; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_study_modes (
+    _order integer NOT NULL,
+    _parent_id integer NOT NULL,
+    id character varying NOT NULL,
+    mode_key character varying NOT NULL
+);
+
+
+--
+-- Name: bible_institute_study_modes_locales; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bible_institute_study_modes_locales (
+    title character varying NOT NULL,
+    tag character varying,
+    description character varying NOT NULL,
+    id integer NOT NULL,
+    _locale public._locales NOT NULL,
+    _parent_id character varying NOT NULL
+);
+
+
+--
+-- Name: bible_institute_study_modes_locales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.bible_institute_study_modes_locales_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: bible_institute_study_modes_locales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.bible_institute_study_modes_locales_id_seq OWNED BY public.bible_institute_study_modes_locales.id;
+
+
+--
 -- Name: categories; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2302,13 +2819,13 @@ CREATE TABLE public.church_settings (
     pastor_welcome_welcome_video_url character varying,
     pastor_welcome_pastor_photo_id integer,
     livestream_youtube_channel_url character varying DEFAULT 'https://www.youtube.com/@rev.dr.sakomayrick4464'::character varying,
-    livestream_youtube_channel_id character varying,
+    livestream_youtube_channel_id character varying DEFAULT 'UCBPJ7RSGNF3pYoPXw09CcRw'::character varying,
     livestream_is_live_now boolean DEFAULT false,
     livestream_live_stream_url character varying,
-    bank_transfer_details_bank_name character varying,
-    bank_transfer_details_account_name character varying DEFAULT 'Success of Christ Church'::character varying,
-    bank_transfer_details_account_number character varying,
-    bank_transfer_details_swift_code character varying,
+    bank_transfer_details_bank_name character varying DEFAULT 'CRDB Bank Limited'::character varying,
+    bank_transfer_details_account_name character varying DEFAULT 'Success of Christ Ministries'::character varying,
+    bank_transfer_details_account_number character varying DEFAULT '015C784075900'::character varying,
+    bank_transfer_details_swift_code character varying DEFAULT 'CORUTZTZ'::character varying,
     bank_transfer_details_branch_name character varying,
     social_links_facebook character varying,
     social_links_instagram character varying,
@@ -2318,10 +2835,104 @@ CREATE TABLE public.church_settings (
     primary_contact_phone character varying,
     primary_contact_whatsapp_number character varying,
     primary_contact_email character varying,
-    primary_contact_address character varying DEFAULT 'Nzinje Zuzu, Dodoma, Tanzania'::character varying,
+    primary_contact_address character varying DEFAULT '41208 Zuzu (Zinje kwa Pinda, Kawawa Road), P.O. Box 2743, Dodoma, Tanzania'::character varying,
     updated_at timestamp(3) with time zone,
-    created_at timestamp(3) with time zone
+    created_at timestamp(3) with time zone,
+    ministry_arm_name character varying DEFAULT 'Success of Christ Ministries'::character varying,
+    postal_address character varying DEFAULT 'P.O. Box 2743, Dodoma, Tanzania'::character varying,
+    giving_config_giving_mode public.enum_church_settings_giving_config_giving_mode DEFAULT 'message_based'::public.enum_church_settings_giving_config_giving_mode NOT NULL,
+    primary_contact_dar_phone character varying,
+    primary_contact_dar_email character varying
 );
+
+
+--
+-- Name: church_settings_core_values; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.church_settings_core_values (
+    _order integer NOT NULL,
+    _parent_id integer NOT NULL,
+    id character varying NOT NULL
+);
+
+
+--
+-- Name: church_settings_core_values_locales; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.church_settings_core_values_locales (
+    title character varying NOT NULL,
+    description character varying NOT NULL,
+    id integer NOT NULL,
+    _locale public._locales NOT NULL,
+    _parent_id character varying NOT NULL
+);
+
+
+--
+-- Name: church_settings_core_values_locales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.church_settings_core_values_locales_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: church_settings_core_values_locales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.church_settings_core_values_locales_id_seq OWNED BY public.church_settings_core_values_locales.id;
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.church_settings_giving_config_ways_to_give (
+    _order integer NOT NULL,
+    _parent_id integer NOT NULL,
+    id character varying NOT NULL,
+    method_key public.enum_church_settings_giving_config_ways_to_give_method_key NOT NULL
+);
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give_locales; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.church_settings_giving_config_ways_to_give_locales (
+    title character varying NOT NULL,
+    description character varying NOT NULL,
+    id integer NOT NULL,
+    _locale public._locales NOT NULL,
+    _parent_id character varying NOT NULL
+);
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give_locales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.church_settings_giving_config_ways_to_give_locales_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give_locales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.church_settings_giving_config_ways_to_give_locales_id_seq OWNED BY public.church_settings_giving_config_ways_to_give_locales.id;
 
 
 --
@@ -2369,6 +2980,54 @@ ALTER SEQUENCE public.church_settings_giving_projects_locales_id_seq OWNED BY pu
 
 
 --
+-- Name: church_settings_hero_slides; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.church_settings_hero_slides (
+    _order integer NOT NULL,
+    _parent_id integer NOT NULL,
+    id character varying NOT NULL,
+    image_id integer,
+    fallback_image_path character varying
+);
+
+
+--
+-- Name: church_settings_hero_slides_locales; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.church_settings_hero_slides_locales (
+    badge character varying NOT NULL,
+    title character varying NOT NULL,
+    highlight character varying NOT NULL,
+    subtitle character varying NOT NULL,
+    id integer NOT NULL,
+    _locale public._locales NOT NULL,
+    _parent_id character varying NOT NULL
+);
+
+
+--
+-- Name: church_settings_hero_slides_locales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.church_settings_hero_slides_locales_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: church_settings_hero_slides_locales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.church_settings_hero_slides_locales_id_seq OWNED BY public.church_settings_hero_slides_locales.id;
+
+
+--
 -- Name: church_settings_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
@@ -2394,18 +3053,54 @@ ALTER SEQUENCE public.church_settings_id_seq OWNED BY public.church_settings.id;
 
 CREATE TABLE public.church_settings_locales (
     tagline character varying DEFAULT '"All things are possible by faith" — Luke 9:23'::character varying,
-    pastor_welcome_greeting_heading character varying DEFAULT 'Welcome Home to Success Chapel'::character varying,
+    pastor_welcome_greeting_heading character varying DEFAULT 'Welcome Home to Success of Christ Ministries'::character varying,
     pastor_welcome_greeting_text jsonb,
     id integer NOT NULL,
     _locale public._locales NOT NULL,
     _parent_id integer NOT NULL,
-    registration_info character varying DEFAULT 'Registered under CAP. 337 (Reg. No. 22292) · Member of CPCT'::character varying,
+    registration_info character varying DEFAULT 'Registered under CAP. 337 of the Laws of Tanzania (Reg. No. 22292) · Member of CPCT'::character varying,
     about_story character varying,
     vision_text character varying,
     mission_text character varying,
     community_overview character varying,
     legal_status_summary character varying,
-    pastor_welcome_greeting_summary character varying
+    pastor_welcome_greeting_summary character varying,
+    founders_story_heading character varying,
+    founders_story_body character varying,
+    founders_story_attribution character varying,
+    governance_heading character varying,
+    governance_body character varying,
+    pastor_welcome_pastor_title character varying DEFAULT 'General Overseer & Senior Pastor, Success of Christ Ministries (Success Chapel)'::character varying,
+    pastor_welcome_full_welcome_statement character varying,
+    pastor_welcome_sign_off_line character varying DEFAULT 'With love and blessings in His service,'::character varying,
+    pastor_welcome_pastor_bio character varying,
+    media_band_eyebrow character varying,
+    media_band_heading character varying,
+    media_band_sermon_card_intro character varying,
+    media_band_radio_card_intro character varying,
+    next_steps_eyebrow character varying,
+    next_steps_heading character varying,
+    visit_page_hero_heading character varying,
+    visit_page_what_to_expect_heading character varying,
+    visit_page_hero_subtitle character varying,
+    visit_page_what_to_expect_body character varying,
+    visit_page_expansion_heading character varying,
+    visit_page_expansion_body character varying,
+    sermons_page_hero_heading character varying,
+    sermons_page_hero_description character varying,
+    ministries_page_hero_heading character varying,
+    ministries_page_hero_description character varying,
+    connect_section_eyebrow character varying,
+    connect_section_heading character varying,
+    connect_section_description character varying,
+    giving_config_hero_heading character varying,
+    giving_config_why_we_give_heading character varying,
+    giving_config_hero_subtitle character varying,
+    giving_config_why_we_give_body character varying,
+    giving_config_pastor_training_heading character varying,
+    giving_config_pastor_training_body character varying,
+    giving_config_ownership_note character varying,
+    giving_config_phase_two_note character varying
 );
 
 
@@ -2470,6 +3165,52 @@ CREATE SEQUENCE public.church_settings_ministry_objectives_locales_id_seq
 --
 
 ALTER SEQUENCE public.church_settings_ministry_objectives_locales_id_seq OWNED BY public.church_settings_ministry_objectives_locales.id;
+
+
+--
+-- Name: church_settings_next_steps_tiles; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.church_settings_next_steps_tiles (
+    _order integer NOT NULL,
+    _parent_id integer NOT NULL,
+    id character varying NOT NULL,
+    href character varying NOT NULL
+);
+
+
+--
+-- Name: church_settings_next_steps_tiles_locales; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.church_settings_next_steps_tiles_locales (
+    title character varying NOT NULL,
+    cta_label character varying NOT NULL,
+    description character varying NOT NULL,
+    id integer NOT NULL,
+    _locale public._locales NOT NULL,
+    _parent_id character varying NOT NULL
+);
+
+
+--
+-- Name: church_settings_next_steps_tiles_locales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.church_settings_next_steps_tiles_locales_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: church_settings_next_steps_tiles_locales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.church_settings_next_steps_tiles_locales_id_seq OWNED BY public.church_settings_next_steps_tiles_locales.id;
 
 
 --
@@ -3363,7 +4104,7 @@ CREATE TABLE public.giving_records (
     reference character varying NOT NULL,
     provider public.enum_giving_records_provider NOT NULL,
     channel public.enum_giving_records_channel NOT NULL,
-    amount numeric NOT NULL,
+    amount numeric DEFAULT 0,
     currency public.enum_giving_records_currency DEFAULT 'TZS'::public.enum_giving_records_currency NOT NULL,
     frequency public.enum_giving_records_frequency DEFAULT 'one_time'::public.enum_giving_records_frequency,
     fund public.enum_giving_records_fund DEFAULT 'tithe'::public.enum_giving_records_fund,
@@ -3373,7 +4114,8 @@ CREATE TABLE public.giving_records (
     status public.enum_giving_records_status DEFAULT 'pending'::public.enum_giving_records_status NOT NULL,
     raw_webhook_payload jsonb,
     updated_at timestamp(3) with time zone DEFAULT now() NOT NULL,
-    created_at timestamp(3) with time zone DEFAULT now() NOT NULL
+    created_at timestamp(3) with time zone DEFAULT now() NOT NULL,
+    donor_message character varying
 );
 
 
@@ -3575,7 +4317,9 @@ CREATE TABLE public.ministries (
     cover_image_id integer,
     sort_order numeric DEFAULT 0,
     updated_at timestamp(3) with time zone DEFAULT now() NOT NULL,
-    created_at timestamp(3) with time zone DEFAULT now() NOT NULL
+    created_at timestamp(3) with time zone DEFAULT now() NOT NULL,
+    is_operational boolean DEFAULT true,
+    custom_href character varying
 );
 
 
@@ -3610,7 +4354,8 @@ CREATE TABLE public.ministries_locales (
     meeting_schedule character varying,
     id integer NOT NULL,
     _locale public._locales NOT NULL,
-    _parent_id integer NOT NULL
+    _parent_id integer NOT NULL,
+    leader_role character varying
 );
 
 
@@ -4404,7 +5149,8 @@ CREATE TABLE public.radio_settings_locales (
     tagline character varying DEFAULT '24/7 Gospel Radio of Success of Christ Ministries'::character varying,
     id integer NOT NULL,
     _locale public._locales NOT NULL,
-    _parent_id integer NOT NULL
+    _parent_id integer NOT NULL,
+    description character varying
 );
 
 
@@ -4674,7 +5420,8 @@ CREATE TABLE public.sermons (
     audio_url character varying,
     featured boolean DEFAULT false,
     updated_at timestamp(3) with time zone DEFAULT now() NOT NULL,
-    created_at timestamp(3) with time zone DEFAULT now() NOT NULL
+    created_at timestamp(3) with time zone DEFAULT now() NOT NULL,
+    thumbnail_banner_id integer
 );
 
 
@@ -5005,6 +5752,62 @@ ALTER TABLE ONLY public.announcements_locales ALTER COLUMN id SET DEFAULT nextva
 
 
 --
+-- Name: bible_institute id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute ALTER COLUMN id SET DEFAULT nextval('public.bible_institute_id_seq'::regclass);
+
+
+--
+-- Name: bible_institute_application_steps_locales id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_application_steps_locales ALTER COLUMN id SET DEFAULT nextval('public.bible_institute_application_steps_locales_id_seq'::regclass);
+
+
+--
+-- Name: bible_institute_documents_locales id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_documents_locales ALTER COLUMN id SET DEFAULT nextval('public.bible_institute_documents_locales_id_seq'::regclass);
+
+
+--
+-- Name: bible_institute_locales id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_locales ALTER COLUMN id SET DEFAULT nextval('public.bible_institute_locales_id_seq'::regclass);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses_locales id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_curriculum_groups_courses_locales ALTER COLUMN id SET DEFAULT nextval('public.bible_institute_programmes_curriculum_groups_courses_loc_id_seq'::regclass);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_locales id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_curriculum_groups_locales ALTER COLUMN id SET DEFAULT nextval('public.bible_institute_programmes_curriculum_groups_locales_id_seq'::regclass);
+
+
+--
+-- Name: bible_institute_programmes_locales id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_locales ALTER COLUMN id SET DEFAULT nextval('public.bible_institute_programmes_locales_id_seq'::regclass);
+
+
+--
+-- Name: bible_institute_study_modes_locales id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_study_modes_locales ALTER COLUMN id SET DEFAULT nextval('public.bible_institute_study_modes_locales_id_seq'::regclass);
+
+
+--
 -- Name: categories id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -5040,10 +5843,31 @@ ALTER TABLE ONLY public.church_settings ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
+-- Name: church_settings_core_values_locales id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_core_values_locales ALTER COLUMN id SET DEFAULT nextval('public.church_settings_core_values_locales_id_seq'::regclass);
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give_locales id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_giving_config_ways_to_give_locales ALTER COLUMN id SET DEFAULT nextval('public.church_settings_giving_config_ways_to_give_locales_id_seq'::regclass);
+
+
+--
 -- Name: church_settings_giving_projects_locales id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.church_settings_giving_projects_locales ALTER COLUMN id SET DEFAULT nextval('public.church_settings_giving_projects_locales_id_seq'::regclass);
+
+
+--
+-- Name: church_settings_hero_slides_locales id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_hero_slides_locales ALTER COLUMN id SET DEFAULT nextval('public.church_settings_hero_slides_locales_id_seq'::regclass);
 
 
 --
@@ -5058,6 +5882,13 @@ ALTER TABLE ONLY public.church_settings_locales ALTER COLUMN id SET DEFAULT next
 --
 
 ALTER TABLE ONLY public.church_settings_ministry_objectives_locales ALTER COLUMN id SET DEFAULT nextval('public.church_settings_ministry_objectives_locales_id_seq'::regclass);
+
+
+--
+-- Name: church_settings_next_steps_tiles_locales id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_next_steps_tiles_locales ALTER COLUMN id SET DEFAULT nextval('public.church_settings_next_steps_tiles_locales_id_seq'::regclass);
 
 
 --
@@ -5632,6 +6463,208 @@ COPY public.announcements_locales (title, body, id, _locale, _parent_id) FROM st
 
 
 --
+-- Data for Name: bible_institute; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute (id, short_code, registrar_phone, registrar_whatsapp_url, registrar_email, updated_at, created_at) FROM stdin;
+1	SBI	+255 758 531 973	https://wa.me/255758531973	info@successchapel.or.tz	2026-12-18 17:21:05.116+00	2026-12-18 17:20:49.697+00
+\.
+
+
+--
+-- Data for Name: bible_institute_application_steps; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_application_steps (_order, _parent_id, id) FROM stdin;
+1	1	6b256b71df250b377379cdc0
+2	1	6b256b71df250b377379cdc1
+3	1	6b256b71df250b377379cdc2
+4	1	6b256b71df250b377379cdc3
+5	1	6b256b71df250b377379cdc4
+\.
+
+
+--
+-- Data for Name: bible_institute_application_steps_locales; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_application_steps_locales (title, description, id, _locale, _parent_id) FROM stdin;
+Obtain the Registration Form	Available in English and Kiswahili under the Success Bible Institute letterhead (downloadable below once published, or requested directly from the Registrar).	6	en	6b256b71df250b377379cdc0
+Obtain the Registration Form	Available in English and Kiswahili under the Success Bible Institute letterhead (downloadable below once published, or requested directly from the Registrar).	7	sw	6b256b71df250b377379cdc0
+Complete & Submit Your Application	Complete Parts A–D (including your preferred Physical or Online study mode) and submit to the Registrar before the intake deadline.	8	en	6b256b71df250b377379cdc1
+Complete & Submit Your Application	Complete Parts A–D (including your preferred Physical or Online study mode) and submit to the Registrar before the intake deadline.	9	sw	6b256b71df250b377379cdc1
+Admissions Interview	Attend a short conversation with the Registrar in person, by phone, or via Zoom.	10	en	6b256b71df250b377379cdc2
+Admissions Interview	Attend a short conversation with the Registrar in person, by phone, or via Zoom.	11	sw	6b256b71df250b377379cdc2
+Letter of Acceptance	Successful applicants receive an official offer of admission detailing orientation date, semester start, study mode, and timetable.	12	en	6b256b71df250b377379cdc3
+Letter of Acceptance	Successful applicants receive an official offer of admission detailing orientation date, semester start, study mode, and timetable.	13	sw	6b256b71df250b377379cdc3
+Begin Classes	Bring your Bible, notebook, and writing materials and step into your season of equipping.	14	en	6b256b71df250b377379cdc4
+Begin Classes	Bring your Bible, notebook, and writing materials and step into your season of equipping.	15	sw	6b256b71df250b377379cdc4
+\.
+
+
+--
+-- Data for Name: bible_institute_documents; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_documents (_order, _parent_id, id, file_id) FROM stdin;
+1	1	6b256b71df250b377379cdc5	\N
+2	1	6b256b71df250b377379cdc6	\N
+3	1	6b256b71df250b377379cdc7	\N
+\.
+
+
+--
+-- Data for Name: bible_institute_documents_locales; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_documents_locales (title, language, description, id, _locale, _parent_id) FROM stdin;
+Student Registration Form (English)	English	Official Success Bible Institute application form for Certificate and Diploma cohorts.	4	en	6b256b71df250b377379cdc5
+Student Registration Form (English)	English	Official Success Bible Institute application form for Certificate and Diploma cohorts.	5	sw	6b256b71df250b377379cdc5
+Fomu ya Usajili wa Mwanafunzi (Kiswahili)	Kiswahili	Fomu rasmi ya kujiunga na Success Bible Institute (Cheti na Stashahada).	6	en	6b256b71df250b377379cdc6
+Fomu ya Usajili wa Mwanafunzi (Kiswahili)	Kiswahili	Fomu rasmi ya kujiunga na Success Bible Institute (Cheti na Stashahada).	7	sw	6b256b71df250b377379cdc6
+Prospective Student & Church Leaders Invitation	English	Overview of upcoming SBI intakes for pastors, elders, and prospective students.	8	en	6b256b71df250b377379cdc7
+Prospective Student & Church Leaders Invitation	English	Overview of upcoming SBI intakes for pastors, elders, and prospective students.	9	sw	6b256b71df250b377379cdc7
+\.
+
+
+--
+-- Data for Name: bible_institute_locales; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_locales (institute_name, hero_eyebrow, hero_heading, intro_text, tuition_heading, doctrinal_heading, tuition_body, doctrinal_body, assessment_heading, assessment_body, modes_heading, modes_intro, cohort_note, apply_heading, documents_heading, documents_note, study_centre_location, id, _locale, _parent_id) FROM stdin;
+Success Bible Institute	Success Bible Institute · Tuition-Free Biblical Training	Train for the call — tuition-free, in class or online.	Success Bible Institute exists to raise a generation of pastoral leaders and lay ministers in Tanzania and East Africa — deeply rooted in sound doctrine, skilled in handling the Scriptures, and effective in pastoral care and evangelism. Whether you are a new believer or a seasoned leader, our programmes give you a life-long toolkit for ministry: in the classroom at our study centre, or online from wherever you serve.	Tuition Is Free	Statement of Faith of the School	We believe financial constraint should never be a barrier to receiving biblical training; the institute runs on a faith-based model supported by partners. Students meet only their personal costs: stationery, printing of their own course notes and handouts, and transport to the study centre (for physical students).	The Institute adheres to a conservative evangelical statement of faith — the Trinity; the deity of Christ; the inspiration and inerrancy of Scripture; salvation by grace through faith; and the return of Jesus Christ — consistent with the church’s statement of faith.	Assessment & Core Texts	Assessment includes written examinations, book reviews, and practical ministry evaluations; Diploma students complete a final thesis or ministry project. Core texts include Hodge’s Systematic Theology, Finney’s Lectures on Systematic Theology, and C.S. Lewis’s Mere Christianity, alongside faculty class notes.	Two Ways to Study	Choose the delivery format that fits your calling and schedule — both cohorts follow the same rigorous biblical curriculum.	The student registration form captures each applicant’s preferred mode — Physical or Online — along with device and internet access so the Institute plans both cohorts from day one.	How to Apply	Admissions Forms & Official Documents	Official SBI-letterhead registration forms (English & Kiswahili), invitation letters, and intake schedules are published here as each intake opens. Contact the Registrar via WhatsApp or email to request the current intake pack immediately.	Nzinje Zuzu, Dodoma, Tanzania (Physical Study Centre & Online Worldwide)	2	en	1
+Success Bible Institute	Success Bible Institute · Mafunzo ya Biblia Bila Ada	Jifunze kwa ajili ya wito — bila ada, darasani au mtandaoni.	Success Bible Institute ipo kwa ajili ya kulea kizazi cha wachungaji na watenda kazi wa kanisa Tanzania na Afrika Mashariki — waliokita mizizi katika mafundisho sahihi, stadi za Maandiko, na huduma ya kichungaji na uinjilisti.	Mafunzo Ni Bila Ada	Tamko la Imani la Chuo	Tunaamini changamoto ya kifedha haipaswi kuzuia mafunzo ya Biblia; chuo kinaendeshwa kwa mfumo wa imani kwa msaada wa washirika. Wanafunzi hugharamia tu mahitaji yao binafsi: vifaa vya kuandikia, uchapishaji wa notisi zao na usafiri kwenda kituoni.	Chuo kinasimama katika tamko la imani la kiinjili: Utatu Mtakatifu; Uungu wa Kristo; uvuvio na ukweli wa Maandiko Matakatifu; wokovu kwa neema kupitia imani; na kurudi kwa Yesu Kristo.	Tathmini na Vitabu Vikuu	Tathmini inajumuisha mitihani ya kuandika, mapitio ya vitabu na tathmini za huduma; wanafunzi wa Stashahada hukamilisha mradi wa mwisho.	Njia Mbili za Kusoma	Chagua mfumo unaoendana na ratiba yako — darasani kituoni au mtandaoni popote ulipo.	The student registration form captures each applicant’s preferred mode — Physical or Online — along with device and internet access so the Institute plans both cohorts from day one.	Jinsi ya Kuomba Kujiunga	Fomu za Usajili na Nyaraka Rasmi	Fomu rasmi za usajili za SBI (Kiingereza na Kiswahili) huchapishwa hapa kila muhula. Wasiliana na Msajili kupitia WhatsApp au barua pepe kupata fomu mara moja.	Nzinje Zuzu, Dodoma, Tanzania (Darasani & Mtandaoni Duniani Kote)	3	sw	1
+\.
+
+
+--
+-- Data for Name: bible_institute_programmes; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_programmes (_order, _parent_id, id, programme_code) FROM stdin;
+1	1	6b256b71df250b377379cdb1	CERT
+2	1	6b256b71df250b377379cdbd	DIP
+\.
+
+
+--
+-- Data for Name: bible_institute_programmes_curriculum_groups; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_programmes_curriculum_groups (_order, _parent_id, id) FROM stdin;
+1	6b256b71df250b377379cdb1	6b256b71df250b377379cdb0
+1	6b256b71df250b377379cdbd	6b256b71df250b377379cdb6
+2	6b256b71df250b377379cdbd	6b256b71df250b377379cdbc
+\.
+
+
+--
+-- Data for Name: bible_institute_programmes_curriculum_groups_courses; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_programmes_curriculum_groups_courses (_order, _parent_id, id, code) FROM stdin;
+1	6b256b71df250b377379cdb0	6b256b71df250b377379cdab	C101
+2	6b256b71df250b377379cdb0	6b256b71df250b377379cdac	C102
+3	6b256b71df250b377379cdb0	6b256b71df250b377379cdad	C103
+4	6b256b71df250b377379cdb0	6b256b71df250b377379cdae	C104
+5	6b256b71df250b377379cdb0	6b256b71df250b377379cdaf	C105
+1	6b256b71df250b377379cdb6	6b256b71df250b377379cdb2	TH111
+2	6b256b71df250b377379cdb6	6b256b71df250b377379cdb3	TH112
+3	6b256b71df250b377379cdb6	6b256b71df250b377379cdb4	OT201
+4	6b256b71df250b377379cdb6	6b256b71df250b377379cdb5	NT201
+1	6b256b71df250b377379cdbc	6b256b71df250b377379cdb7	H301
+2	6b256b71df250b377379cdbc	6b256b71df250b377379cdb8	PM302
+3	6b256b71df250b377379cdbc	6b256b71df250b377379cdb9	PM303
+4	6b256b71df250b377379cdbc	6b256b71df250b377379cdba	PM304
+5	6b256b71df250b377379cdbc	6b256b71df250b377379cdbb	PM305
+\.
+
+
+--
+-- Data for Name: bible_institute_programmes_curriculum_groups_courses_locales; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_programmes_curriculum_groups_courses_locales (title, summary, id, _locale, _parent_id) FROM stdin;
+Orientation to Theological Study & the Biblical Narrative	Introduction to sound biblical interpretation and the overarching story of Scripture.	15	en	6b256b71df250b377379cdab
+Orientation to Theological Study & the Biblical Narrative	Introduction to sound biblical interpretation and the overarching story of Scripture.	16	sw	6b256b71df250b377379cdab
+Old Testament Survey	Comprehensive walkthrough from Genesis to Malachi.	17	en	6b256b71df250b377379cdac
+Old Testament Survey	Comprehensive walkthrough from Genesis to Malachi.	18	sw	6b256b71df250b377379cdac
+New Testament Survey	The Gospels, the early church, and the apostolic writings.	19	en	6b256b71df250b377379cdad
+New Testament Survey	The Gospels, the early church, and the apostolic writings.	20	sw	6b256b71df250b377379cdad
+Fundamentals of Evangelism	Biblical evangelism, honest witness, and prayer.	21	en	6b256b71df250b377379cdae
+Fundamentals of Evangelism	Biblical evangelism, honest witness, and prayer.	22	sw	6b256b71df250b377379cdae
+The Believer's Life	Personal devotion, Christian ethics, and godly character.	23	en	6b256b71df250b377379cdaf
+The Believer's Life	Personal devotion, Christian ethics, and godly character.	24	sw	6b256b71df250b377379cdaf
+Systematic Theology I	Bibliology, Theology Proper, Christology, Pneumatology, Angelology, and Anthropology.	25	en	6b256b71df250b377379cdb2
+Systematic Theology I	Bibliology, Theology Proper, Christology, Pneumatology, Angelology, and Anthropology.	26	sw	6b256b71df250b377379cdb2
+Systematic Theology II	Hamartiology, Soteriology, Ecclesiology, and Eschatology.	27	en	6b256b71df250b377379cdb3
+Systematic Theology II	Hamartiology, Soteriology, Ecclesiology, and Eschatology.	28	sw	6b256b71df250b377379cdb3
+Old Testament Introduction	Historical background, structure, and theological themes of the Old Testament.	29	en	6b256b71df250b377379cdb4
+Old Testament Introduction	Historical background, structure, and theological themes of the Old Testament.	30	sw	6b256b71df250b377379cdb4
+New Testament Introduction	Historical setting, canon, and message of the New Testament writings.	31	en	6b256b71df250b377379cdb5
+New Testament Introduction	Historical setting, canon, and message of the New Testament writings.	32	sw	6b256b71df250b377379cdb5
+Church History	From the early church through the Reformation and Great Awakenings to the modern church.	33	en	6b256b71df250b377379cdb7
+Church History	From the early church through the Reformation and Great Awakenings to the modern church.	34	sw	6b256b71df250b377379cdb7
+Pastoral Theology	Shepherding the congregation, preaching, sacraments, and spiritual leadership.	35	en	6b256b71df250b377379cdb8
+Pastoral Theology	Shepherding the congregation, preaching, sacraments, and spiritual leadership.	36	sw	6b256b71df250b377379cdb8
+Church Administration	Biblical stewardship, governance, planning, and ministry operations.	37	en	6b256b71df250b377379cdb9
+Church Administration	Biblical stewardship, governance, planning, and ministry operations.	38	sw	6b256b71df250b377379cdb9
+Christian Counselling	Biblical care for individuals, marriages, and families.	39	en	6b256b71df250b377379cdba
+Christian Counselling	Biblical care for individuals, marriages, and families.	40	sw	6b256b71df250b377379cdba
+Apologetics & Evangelism	Defending the Christian faith with clarity and reaching the nations.	41	en	6b256b71df250b377379cdbb
+Apologetics & Evangelism	Defending the Christian faith with clarity and reaching the nations.	42	sw	6b256b71df250b377379cdbb
+\.
+
+
+--
+-- Data for Name: bible_institute_programmes_curriculum_groups_locales; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_programmes_curriculum_groups_locales (group_title, id, _locale, _parent_id) FROM stdin;
+Core Certificate Courses	4	en	6b256b71df250b377379cdb0
+Core Certificate Courses	5	sw	6b256b71df250b377379cdb0
+Year 1 — Theological & Biblical Foundations	6	en	6b256b71df250b377379cdb6
+Year 1 — Theological & Biblical Foundations	7	sw	6b256b71df250b377379cdb6
+Year 2 — Church History & Pastoral Practice	8	en	6b256b71df250b377379cdbc
+Year 2 — Church History & Pastoral Practice	9	sw	6b256b71df250b377379cdbc
+\.
+
+
+--
+-- Data for Name: bible_institute_programmes_locales; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_programmes_locales (title, duration, target_audience, id, _locale, _parent_id) FROM stdin;
+Certificate in Christian Theology	1 Year	Foundations of the faith & biblical literacy. Designed for new believers, lay leaders, and church workers.	3	en	6b256b71df250b377379cdb1
+Certificate in Christian Theology	1 Year	Foundations of the faith & biblical literacy. Designed for new believers, lay leaders, and church workers.	4	sw	6b256b71df250b377379cdb1
+Diploma in Christian Theology	2 Years	Systematic theology, church history, and pastoral leadership. Designed for aspiring pastors, missionaries, and church leaders.	5	en	6b256b71df250b377379cdbd
+Diploma in Christian Theology	2 Years	Systematic theology, church history, and pastoral leadership. Designed for aspiring pastors, missionaries, and church leaders.	6	sw	6b256b71df250b377379cdbd
+\.
+
+
+--
+-- Data for Name: bible_institute_study_modes; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_study_modes (_order, _parent_id, id, mode_key) FROM stdin;
+1	1	6b256b71df250b377379cdbe	physical
+2	1	6b256b71df250b377379cdbf	online
+\.
+
+
+--
+-- Data for Name: bible_institute_study_modes_locales; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.bible_institute_study_modes_locales (title, tag, description, id, _locale, _parent_id) FROM stdin;
+Physical (In-Class)	Study Centre	Attend classes in person at the designated study centre. Residential intensives follow the modular rhythm: lecture day, practicum and assessment, then ministry assignments in your local church.	3	en	6b256b71df250b377379cdbe
+Physical (In-Class)	Study Centre	Attend classes in person at the designated study centre. Residential intensives follow the modular rhythm: lecture day, practicum and assessment, then ministry assignments in your local church.	4	sw	6b256b71df250b377379cdbe
+Online Cohort	Study Anywhere	Study from anywhere via structured digital courseware: recorded lectures (audio/video shared as unlisted YouTube links), notes and quizzes through Google Classroom, announcements via WhatsApp broadcast, and automated tests via Google Forms — designed for working adults and students with smartphones and modest data budgets.	5	en	6b256b71df250b377379cdbf
+Online Cohort	Study Anywhere	Study from anywhere via structured digital courseware: recorded lectures (audio/video shared as unlisted YouTube links), notes and quizzes through Google Classroom, announcements via WhatsApp broadcast, and automated tests via Google Forms — designed for working adults and students with smartphones and modest data budgets.	6	sw	6b256b71df250b377379cdbf
+\.
+
+
+--
 -- Data for Name: categories; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -5664,9 +6697,11 @@ COPY public.categories_breadcrumbs (_order, _parent_id, _locale, id, doc_id, url
 --
 
 COPY public.church_branches (id, slug, status, city, google_maps_url, google_maps_embed_url, campus_pastor, phone, whatsapp, email, hero_image_id, updated_at, created_at) FROM stdin;
-1	dodoma-hq	headquarters	Dodoma	\N	\N	Rev. Dr. Sako Mayrick	+255 754 000 100	\N	\N	7	2026-12-13 06:11:52.454+00	2026-12-13 06:11:52.404+00
-3	expansion-2027	planned	Mbeya · Arusha · Mwanza	\N	\N	\N	\N	\N	\N	10	2026-12-13 06:11:52.594+00	2026-12-13 06:11:52.561+00
-2	dar-es-salaam	active	Dar es Salaam	\N	\N	Success Chapel Pastoral Team	+255 754 000 102	\N	\N	5	2026-12-14 06:24:33.655+00	2026-12-13 06:11:52.485+00
+1	dodoma-hq	headquarters	Dodoma	https://www.google.com/maps/search/?api=1&query=Success+Chapel+NZINJE+Dodoma+00255	https://www.google.com/maps?q=Success+Chapel,+NZINJE,+Dodoma+00255&output=embed	Rev. Dr. Sako Mayrick	+255 758 531 973	+255 758 531 973	info@successchapel.or.tz	7	2026-12-18 17:20:09.411+00	2026-12-13 06:11:52.404+00
+2	dar-es-salaam	active	Dar es Salaam	https://www.google.com/maps/search/?api=1&query=Kitunda+Machimbo+Dar+es+Salaam	https://www.google.com/maps?q=Kitunda+Machimbo,+Dar+es+Salaam&output=embed	Pastor Ayubu Machimo	+255 785 403 076	+255 785 403 076	successofchristchurch19@gmail.com	5	2026-12-18 17:20:10.406+00	2026-12-13 06:11:52.485+00
+4	mbeya	planned	Mbeya	https://www.google.com/maps/search/?api=1&query=Mbeya+Tanzania			+255 758 531 973	+255 758 531 973	info@successchapel.or.tz	\N	2026-12-18 17:20:10.865+00	2026-12-18 17:20:10.687+00
+5	arusha	planned	Arusha	https://www.google.com/maps/search/?api=1&query=Arusha+Tanzania			+255 758 531 973	+255 758 531 973	info@successchapel.or.tz	\N	2026-12-18 17:20:11.318+00	2026-12-18 17:20:11.055+00
+6	mwanza	planned	Mwanza	https://www.google.com/maps/search/?api=1&query=Mwanza+Tanzania			+255 758 531 973	+255 758 531 973	info@successchapel.or.tz	\N	2026-12-18 17:20:11.804+00	2026-12-18 17:20:11.554+00
 \.
 
 
@@ -5675,12 +6710,16 @@ COPY public.church_branches (id, slug, status, city, google_maps_url, google_map
 --
 
 COPY public.church_branches_locales (name, address, id, _locale, _parent_id) FROM stdin;
-Dodoma Headquarters (Nzinje Zuzu)	Nzinje Zuzu, Dodoma, Tanzania	2	en	1
-Makao Makuu Dodoma (Nzinje Zuzu)	Nzinje Zuzu, Dodoma, Tanzania	3	sw	1
-2027 Expansion Campuses	Planned branches in Mbeya, Arusha, and Mwanza by 2027	8	en	3
-Matawi Mapya ya 2027	Matawi yanayotarajiwa Mbeya, Arusha na Mwanza kufikia 2027	9	sw	3
-Dar es Salaam Branch	Majumba Sita, Opposite Airwing along Nyerere Road, Dar es Salaam	16	en	2
-Tawi la Dar es Salaam	Majumba Sita, Mkabili na Airwing barabara ya Nyerere, Dar es Salaam	17	sw	2
+Headquarters — Nzinje Zuzu, Dodoma	41208 Zuzu (Zinje kwa Pinda, Kawawa Road), P.O. Box 2743, Dodoma	20	en	1
+Makao Makuu — Nzinje Zuzu, Dodoma	41208 Zuzu (Zinje kwa Pinda, Barabara ya Kawawa), S.L.P 2743, Dodoma	21	sw	1
+Dar es Salaam Branch — Kitunda Machimbo	Kitunda Machimbo, Dar es Salaam	24	en	2
+Tawi la Dar es Salaam — Kitunda Machimbo	Kitunda Machimbo, Dar es Salaam	25	sw	2
+Mbeya Branch (Planned 2027)	Mbeya Region, Tanzania — Launching under the 2027 National Expansion Plan	27	en	4
+Tawi la Mbeya (Mpango wa 2027)	Mkoa wa Mbeya, Tanzania — Katika Mpango wa Upanuzi wa 2027	28	sw	4
+Arusha Branch (Planned 2027)	Arusha Region, Tanzania — Launching under the 2027 National Expansion Plan	30	en	5
+Tawi la Arusha (Mpango wa 2027)	Mkoa wa Arusha, Tanzania — Katika Mpango wa Upanuzi wa 2027	31	sw	5
+Mwanza Branch (Planned 2027)	Mwanza Region, Tanzania — Launching under the 2027 National Expansion Plan	33	en	6
+Tawi la Mwanza (Mpango wa 2027)	Mkoa wa Mwanza, Tanzania — Katika Mpango wa Upanuzi wa 2027	34	sw	6
 \.
 
 
@@ -5689,11 +6728,12 @@ Tawi la Dar es Salaam	Majumba Sita, Mkabili na Airwing barabara ya Nyerere, Dar 
 --
 
 COPY public.church_branches_service_times (_order, _parent_id, id, day, "time") FROM stdin;
-1	1	6b1e3728ab2fba2ea0fb0456	sunday	08:30 AM - 12:00 PM
-2	1	6b1e3728ab2fba2ea0fb0457	wednesday	05:00 PM - 07:00 PM
-3	1	6b1e3728ab2fba2ea0fb0458	friday	05:00 PM - 07:30 PM
-1	2	6b1e3728ab2fba2ea0fb0459	sunday	09:00 AM - 12:00 PM
-2	2	6b1e3728ab2fba2ea0fb045a	wednesday	05:30 PM - 07:00 PM
+1	1	6b256b49df250b377379cd68	sunday	Kila Jumapili
+2	1	6b256b49df250b377379cd69	wednesday	Kila Jumatano
+3	1	6b256b49df250b377379cd6a	friday	Kila Ijumaa
+1	2	6b256b4adf250b377379cd6e	sunday	Kila Jumapili
+2	2	6b256b4adf250b377379cd6f	wednesday	Kila Jumatano
+3	2	6b256b4adf250b377379cd70	friday	Kila Ijumaa
 \.
 
 
@@ -5702,11 +6742,12 @@ COPY public.church_branches_service_times (_order, _parent_id, id, day, "time") 
 --
 
 COPY public.church_branches_service_times_locales (label, id, _locale, _parent_id) FROM stdin;
-Sunday Celebration Service	4	en	6b1e3728ab2fba2ea0fb0456
-Midweek Word & Prayer	5	en	6b1e3728ab2fba2ea0fb0457
-Friday Worship & Breakthrough	6	en	6b1e3728ab2fba2ea0fb0458
-Sunday Worship Service	17	en	6b1e3728ab2fba2ea0fb0459
-Midweek Fellowship	18	en	6b1e3728ab2fba2ea0fb045a
+Ibada ya Jumapili	22	sw	6b256b49df250b377379cd68
+Ibada ya Neno na Maombi	23	sw	6b256b49df250b377379cd69
+Ibada ya Maombi na Huduma	24	sw	6b256b49df250b377379cd6a
+Ibada ya Jumapili	28	sw	6b256b4adf250b377379cd6e
+Ushirika wa Katikati ya Wiki	29	sw	6b256b4adf250b377379cd6f
+Ibada ya Maombi	30	sw	6b256b4adf250b377379cd70
 \.
 
 
@@ -5714,8 +6755,58 @@ Midweek Fellowship	18	en	6b1e3728ab2fba2ea0fb045a
 -- Data for Name: church_settings; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.church_settings (id, church_name, pastor_welcome_pastor_name, pastor_welcome_welcome_video_url, pastor_welcome_pastor_photo_id, livestream_youtube_channel_url, livestream_youtube_channel_id, livestream_is_live_now, livestream_live_stream_url, bank_transfer_details_bank_name, bank_transfer_details_account_name, bank_transfer_details_account_number, bank_transfer_details_swift_code, bank_transfer_details_branch_name, social_links_facebook, social_links_instagram, social_links_youtube, social_links_whatsapp, social_links_tiktok, primary_contact_phone, primary_contact_whatsapp_number, primary_contact_email, primary_contact_address, updated_at, created_at) FROM stdin;
-1	Success of Christ Church (Success Chapel)	Rev. Dr. Sako Mayrick		6	https://www.youtube.com/@rev.dr.sakomayrick4464		f	https://www.youtube.com/@rev.dr.sakomayrick4464/live	CRDB Bank Tanzania (Demo)	Success of Christ Church	0150-XXXX-XXXX-00	CORUTZTZ	Dodoma Main Branch	https://facebook.com/pastorsako	https://instagram.com/pastorsako	https://www.youtube.com/@rev.dr.sakomayrick4464	https://wa.me/255754000100	https://tiktok.com/@successchapel	+255 754 000 100	+255 754 000 100	office@successchapel.or.tz	Success Chapel, Nzinje Zuzu, Dodoma, Tanzania	2026-12-14 06:24:33.462+00	2026-12-13 06:11:52.288+00
+COPY public.church_settings (id, church_name, pastor_welcome_pastor_name, pastor_welcome_welcome_video_url, pastor_welcome_pastor_photo_id, livestream_youtube_channel_url, livestream_youtube_channel_id, livestream_is_live_now, livestream_live_stream_url, bank_transfer_details_bank_name, bank_transfer_details_account_name, bank_transfer_details_account_number, bank_transfer_details_swift_code, bank_transfer_details_branch_name, social_links_facebook, social_links_instagram, social_links_youtube, social_links_whatsapp, social_links_tiktok, primary_contact_phone, primary_contact_whatsapp_number, primary_contact_email, primary_contact_address, updated_at, created_at, ministry_arm_name, postal_address, giving_config_giving_mode, primary_contact_dar_phone, primary_contact_dar_email) FROM stdin;
+1	Success of Christ Church (Success Chapel)	Rev. Dr. Sako Mayrick		13	https://www.youtube.com/@rev.dr.sakomayrick4464	UCBPJ7RSGNF3pYoPXw09CcRw	f	https://www.youtube.com/@rev.dr.sakomayrick4464/live	CRDB Bank Limited	Success of Christ Ministries	015C784075900	CORUTZTZ	Dodoma, Tanzania	https://www.facebook.com/sam.meck.9	https://www.instagram.com/pastorsako/	https://www.youtube.com/@rev.dr.sakomayrick4464	https://wa.me/255758531973		+255 758 531 973	+255 758 531 973	info@successchapel.or.tz	41208 Zuzu (Zinje kwa Pinda, Kawawa Road), P.O. Box 2743, Dodoma, Tanzania	2026-12-18 17:20:18.485+00	2026-12-13 06:11:52.288+00	Success of Christ Ministries	P.O. Box 2743, Dodoma, Tanzania	message_based	+255 785 403 076	successofchristchurch19@gmail.com
+\.
+
+
+--
+-- Data for Name: church_settings_core_values; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.church_settings_core_values (_order, _parent_id, id) FROM stdin;
+1	1	6b256b50df250b377379cd9c
+2	1	6b256b50df250b377379cd9d
+3	1	6b256b50df250b377379cd9e
+4	1	6b256b50df250b377379cd9f
+5	1	6b256b50df250b377379cda0
+6	1	6b256b50df250b377379cda1
+\.
+
+
+--
+-- Data for Name: church_settings_core_values_locales; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.church_settings_core_values_locales (title, description, id, _locale, _parent_id) FROM stdin;
+Imani	“Yote yanawezekana kwake aaminiye” (Luka 9:23) — tunamwamini Mungu na kutenda Neno Lake.	7	sw	6b256b50df250b377379cd9c
+Neno la Mungu	Biblia ni Neno la Mungu — linahubiriwa kwa uwazi, linafundishwa kwa kina na kuishiwa.	8	sw	6b256b50df250b377379cd9d
+Familia	Familia jumuishi ambapo kila rika na historia inapata nyumbani na mahali pa kukua.	9	sw	6b256b50df250b377379cd9e
+Ukamilifu	Wokovu unaogusa mtu mzima — roho, uchumi, na afya.	10	sw	6b256b50df250b377379cd9f
+Maombi	Maombi ya bidii na kushuhudia Kristo — kila mshirika ni shahidi.	11	sw	6b256b50df250b377379cda0
+Kuandaa Watenda Kazi	Kila mshirika anafundishwa na kutumwa kupitia huduma za kanisa na Chuo cha Biblia (SBI).	12	sw	6b256b50df250b377379cda1
+\.
+
+
+--
+-- Data for Name: church_settings_giving_config_ways_to_give; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.church_settings_giving_config_ways_to_give (_order, _parent_id, id, method_key) FROM stdin;
+1	1	6b256b50df250b377379cda8	bank
+2	1	6b256b50df250b377379cda9	message
+3	1	6b256b50df250b377379cdaa	in_person
+\.
+
+
+--
+-- Data for Name: church_settings_giving_config_ways_to_give_locales; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.church_settings_giving_config_ways_to_give_locales (title, description, id, _locale, _parent_id) FROM stdin;
+Uhamisho wa Benki / Kuweka Benki	Weka moja kwa moja kwenye akaunti ya Success of Christ Ministries — CRDB Bank Limited (Namba 015C784075900, SWIFT: CORUTZTZ).	4	sw	6b256b50df250b377379cda8
+Tutumie Ujumbe (“Nataka Kutoa”)	Unahitaji mwongozo wa kutoa (ikiwemo simu ya mkononi)? Jaza fomu hapa chini au bonyeza WhatsApp na timu yetu itakuongoza binafsi.	5	sw	6b256b50df250b377379cda9
+Ana kwa Ana Kanisani	Toa wakati wa ibada yoyote ya Jumatano, Ijumaa au Jumapili Nzinje Zuzu Dodoma au Kitunda Machimbo Dar es Salaam.	6	sw	6b256b50df250b377379cdaa
 \.
 
 
@@ -5724,9 +6815,9 @@ COPY public.church_settings (id, church_name, pastor_welcome_pastor_name, pastor
 --
 
 COPY public.church_settings_giving_projects (_order, _parent_id, id) FROM stdin;
-1	1	6b1f8ba1d4ff8332d7b6d1e3
-2	1	6b1f8ba1d4ff8332d7b6d1e4
-3	1	6b1f8ba1d4ff8332d7b6d1e5
+1	1	6b256b4cdf250b377379cd99
+2	1	6b256b4cdf250b377379cd9a
+3	1	6b256b4cdf250b377379cd9b
 \.
 
 
@@ -5735,12 +6826,34 @@ COPY public.church_settings_giving_projects (_order, _parent_id, id) FROM stdin;
 --
 
 COPY public.church_settings_giving_projects_locales (title, description, id, _locale, _parent_id) FROM stdin;
-100 Million to Jesus 2030 (Outreach)	Partnering with local village authorities across Tanzania and DRC to establish autonomous places of worship with local clergy, reaching 100 million people from underserved communities spiritually, emotionally, and physically.	25	en	6b1f8ba1d4ff8332d7b6d1e3
-100 Million to Jesus 2030 (Outreach)	Partnering with local village authorities across Tanzania and DRC to establish autonomous places of worship with local clergy, reaching 100 million people from underserved communities spiritually, emotionally, and physically.	26	sw	6b1f8ba1d4ff8332d7b6d1e3
-City of God Project 2026 & Prayer House	Developing the Ministry's 5-acre plot 12 km off Dodoma Capital City — featuring prayer rooms, a 50,000-seater Chapel & Conference Facility, 50 family recreational rooms, Bible School, Vocational Skills Training Center, Leadership Institute, and Youth Talent Center.	27	en	6b1f8ba1d4ff8332d7b6d1e4
-City of God Project 2026 & Prayer House	Developing the Ministry's 5-acre plot 12 km off Dodoma Capital City — featuring prayer rooms, a 50,000-seater Chapel & Conference Facility, 50 family recreational rooms, Bible School, Vocational Skills Training Center, Leadership Institute, and Youth Talent Center.	28	sw	6b1f8ba1d4ff8332d7b6d1e4
-Empower Staff & Support Missionaries	Sustaining full-time pastoral staff, counseling, and missionaries spreading the Gospel across Tanzania and around the world.	29	en	6b1f8ba1d4ff8332d7b6d1e5
-Empower Staff & Support Missionaries	Sustaining full-time pastoral staff, counseling, and missionaries spreading the Gospel across Tanzania and around the world.	30	sw	6b1f8ba1d4ff8332d7b6d1e5
+100 Million to Jesus (2030 Vision)	Reaching millions with the Gospel through evangelistic outreach, digital broadcasts, YouTube teachings, and 24/7 Success Online Radio.	46	en	6b256b4cdf250b377379cd99
+100 Million to Jesus (2030 Vision)	Reaching millions with the Gospel through evangelistic outreach, digital broadcasts, YouTube teachings, and 24/7 Success Online Radio.	47	sw	6b256b4cdf250b377379cd99
+City of God Project & Prayer House	Developing our headquarters sanctuary and Prayer House facilities in Dodoma to serve a growing congregation and host national gatherings.	48	en	6b256b4cdf250b377379cd9a
+City of God Project & Prayer House	Developing our headquarters sanctuary and Prayer House facilities in Dodoma to serve a growing congregation and host national gatherings.	49	sw	6b256b4cdf250b377379cd9a
+Support the Training of a Pastor (SBI)	Sustaining tuition-free Certificate and Diploma biblical training for pastors and church workers across Tanzania and East Africa.	50	en	6b256b4cdf250b377379cd9b
+Support the Training of a Pastor (SBI)	Sustaining tuition-free Certificate and Diploma biblical training for pastors and church workers across Tanzania and East Africa.	51	sw	6b256b4cdf250b377379cd9b
+\.
+
+
+--
+-- Data for Name: church_settings_hero_slides; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.church_settings_hero_slides (_order, _parent_id, id, image_id, fallback_image_path) FROM stdin;
+1	1	6b256b50df250b377379cda2	\N	/images/church/hero-worship.jpg
+2	1	6b256b50df250b377379cda3	\N	/images/church/hero-preaching.jpg
+3	1	6b256b50df250b377379cda4	\N	/images/church/hero-prayer.jpg
+\.
+
+
+--
+-- Data for Name: church_settings_hero_slides_locales; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.church_settings_hero_slides_locales (badge, title, highlight, subtitle, id, _locale, _parent_id) FROM stdin;
+Ibada kila Jumatano, Ijumaa na Jumapili · Nzinje Zuzu, Dodoma na Kitunda Machimbo, Dar es Salaam	Karibu nyumbani.	Success Chapel	Kanisa la Mafanikio ya Kristo — “Yote yanawezekana kwake aaminiye” (Luka 9:23). Tunalea familia ya waamini wanaomjua Yesu binafsi na kufanikiwa kiroho, kifedha na kiafya.	4	sw	6b256b50df250b377379cda2
+Mafundisho ya Biblia · Kiingereza na Kiswahili · Dodoma na Dar es Salaam	Ujumbe Unaojenga	Imani Yako	Tazama mafundisho ya Rev. Dr. Sako Mayrick mtandaoni au jiunge nasi Nzinje Zuzu Dodoma na Kitunda Machimbo Dar es Salaam.	5	sw	6b256b50df250b377379cda3
+Success Bible Institute · Bila Ada · Darasani au Mtandaoni	Jifunze Kwa Ajili	Ya Wito Wako	Cheti na Stashahada ya Theolojia ya Kikristo kuwaandaa wachungaji na watenda kazi Tanzania na Afrika Mashariki.	6	sw	6b256b50df250b377379cda4
 \.
 
 
@@ -5748,9 +6861,9 @@ Empower Staff & Support Missionaries	Sustaining full-time pastoral staff, counse
 -- Data for Name: church_settings_locales; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.church_settings_locales (tagline, pastor_welcome_greeting_heading, pastor_welcome_greeting_text, id, _locale, _parent_id, registration_info, about_story, vision_text, mission_text, community_overview, legal_status_summary, pastor_welcome_greeting_summary) FROM stdin;
-"All things are possible by faith" — Luke 9:23	A Warm Welcome from Rev. Dr. Sako Mayrick	\N	18	en	1	Registered under CAP. 337 of the Laws of Tanzania (Reg. No. 22292) · Member of CPCT	Our Church started as a home fellowship and moved to its city headquarters in Dodoma (Nzinje Zuzu). Our church (SCC) is registered under CAP. 337 of the Laws of Tanzania by the Ministry of Home Affairs with registration number 22292 and is a member institution of the Council of Pentecostal Churches of Tanzania (CPCT). The governance of the church is comprised of the Registered Board of Trustees of Success of Christ Ministries and the local Church Board that oversees church finances and administration.	The vision of the church is to raise a family of inclusive believers who are empowered to know Jesus in person and prosper spiritually, financially, and in health to the glory of God (3 John 1:2).	To raise members of the body of Christ with abilities and capabilities to hear the voice of God for sustainable success in every area of life — helping people experience Christ rather than man-made religion, so they grow strong in Christ and take the Christ experience to the world.	Christ never guaranteed us a smooth ride to heaven; there may be tough times of pain or crisis, yet you do not have to walk it alone. Our pastoral staff and volunteers are here to support you with both prayer support and face-to-face ministry, building self-governing churches and loving communities across Tanzania and the nations.	Success of Christ Church (Success Chapel) is established and registered as a religious, voluntary, non-political, and charitable non-profit organization under CAP. 337 of the Laws of Tanzania (Registration No. 22292), in perpetual existence and affiliated with the Council of Pentecostal Churches of Tanzania (CPCT).	From the moment you walk through the doors of Success Chapel, you are welcomed into a safe, loving family where people from all walks of life experience Christ, uplifting worship, and a relevant Word for everyday life.
-"Yote yanawezekana kwake aaminiye" — Luka 9:23	Karibu Nyumbani — Ujumbe wa Rev. Dr. Sako Mayrick	\N	19	sw	1	Imesajiliwa chini ya Sheria ya Tanzania CAP. 337 (Usajili Na. 22292) · Mwanachama wa CPCT	Kanisa letu lilianza kama ushirika wa nyumbani na kuhamia Makao Makuu huko Nzinje Zuzu, Dodoma. Success of Christ Church (SCC) limesajiliwa chini ya CAP. 337 (Usajili Na. 22292) na ni mwanachama wa CPCT, likiongozwa na Bodi ya Wadhamini na Bodi ya Kanisa.	Maono ya kanisa ni kulea familia ya waamini jumuishi wanaomjua Yesu binafsi na kufanikiwa kiroho, kifedha na kiafya kwa utukufu wa Mungu (3 Yohana 1:2).	Kuwajenga waamini wenye uwezo wa kusikia sauti ya Mungu kwa mafanikio endelevu katika kila eneo la maisha na kuwasaidia watu kumfahamu Kristo binafsi.	Wachungaji na watumishi wetu wako tayari kusimama nawe katika maombi, ushauri na huduma ya ana kwa ana ili usitembee peke yako katika nyakati ngumu.	Success of Christ Church (Success Chapel) is established and registered as a religious, voluntary, non-political, and charitable non-profit organization under CAP. 337 of the Laws of Tanzania (Registration No. 22292), in perpetual existence and affiliated with the Council of Pentecostal Churches of Tanzania (CPCT).	Tangu unapoingia katika milango ya Success Chapel, unakaribishwa katika familia yenye upendo, ibada yenye kuinua, na Neno la Mungu linalogusa maisha yako ya kila siku.
+COPY public.church_settings_locales (tagline, pastor_welcome_greeting_heading, pastor_welcome_greeting_text, id, _locale, _parent_id, registration_info, about_story, vision_text, mission_text, community_overview, legal_status_summary, pastor_welcome_greeting_summary, founders_story_heading, founders_story_body, founders_story_attribution, governance_heading, governance_body, pastor_welcome_pastor_title, pastor_welcome_full_welcome_statement, pastor_welcome_sign_off_line, pastor_welcome_pastor_bio, media_band_eyebrow, media_band_heading, media_band_sermon_card_intro, media_band_radio_card_intro, next_steps_eyebrow, next_steps_heading, visit_page_hero_heading, visit_page_what_to_expect_heading, visit_page_hero_subtitle, visit_page_what_to_expect_body, visit_page_expansion_heading, visit_page_expansion_body, sermons_page_hero_heading, sermons_page_hero_description, ministries_page_hero_heading, ministries_page_hero_description, connect_section_eyebrow, connect_section_heading, connect_section_description, giving_config_hero_heading, giving_config_why_we_give_heading, giving_config_hero_subtitle, giving_config_why_we_give_body, giving_config_pastor_training_heading, giving_config_pastor_training_body, giving_config_ownership_note, giving_config_phase_two_note) FROM stdin;
+“All things are possible by faith” — Luke 9:23	Welcome Home to Success of Christ Ministries	\N	26	en	1	Registered under CAP. 337 of the Laws of Tanzania (Reg. No. 22292) · Member of CPCT	Success of Christ Church — Success Chapel — began in 2019 in Dar es Salaam as a home fellowship. The work then moved to Dodoma, where it again took root as a home fellowship, before moving to its current headquarters at Nzinje Zuzu, Dodoma, in 2022. From those beginnings the church has grown into a family with services every Wednesday, Friday and Sunday, a branch in Dar es Salaam, and new branches planned for Mbeya, Arusha and Mwanza by 2027 — while reaching the world through its YouTube sermons and 24/7 online radio.	To raise a family of inclusive believers, empowered to know Jesus in person and to prosper spiritually, financially and in health — to the glory of God.	To raise members of the body of Christ with the ability and capability to hear the voice of God, for sustainable success in every area of life. We help people experience Christ rather than man’s creation of religion — so they grow strong in Christ and carry the Christ-experience to the world.	Christ never guaranteed us a smooth ride to heaven; there may be tough times of pain or crisis, yet you do not have to walk it alone. Our pastoral staff and intercessory team are here to stand with you in confidential prayer and face-to-face ministry, building loving communities across Tanzania and the nations.	Success of Christ Church (SCC) is duly registered under CAP. 337 of the Laws of Tanzania by the Ministry of Home Affairs (Registration No. 22292) and is a member institution of the Council of Pentecostal Churches of Tanzania (CPCT).	Grace, peace, and the overwhelming love of our Lord Jesus Christ be multiplied unto you. From the deepest part of my heart, I welcome you to Success of Christ Ministries — a family born out of prayer, sustained by grace, and anchored in the unshakable truth that with God, all things are possible by faith (Luke 9:23). Whether you are stepping through our doors for the very first time, tuning in from across the globe, or searching for a place where your soul can finally breathe, please know this: you are not here by accident. You are home.	From the Founder's Heart	Success of Christ Church did not begin with a building. It began in 2019 in Dar es Salaam — a small home fellowship of believers who met, prayed, and refused to stop believing that all things are possible by faith. In the Lord’s timing the work moved to Dodoma, where again it started as a home fellowship — the seed being planted afresh in a new city. In 2022 that fellowship moved into its present headquarters at Nzinje Zuzu, Dodoma, and the home fellowship became a church with a city-wide call.\n\nFrom the beginning our conviction has been simple: God does not save people to make them religious — He saves them to make them whole. That is why our vision speaks of believers who prosper spiritually, financially and in health. We preach the whole Gospel for the whole person: the soul reconciled to God, the family restored, the work of your hands blessed, the body healed.\n\nToday the Lord has grown this seed beyond one room: services every Wednesday, Friday and Sunday; a branch in Dar es Salaam — where it all began; branches planned for Mbeya, Arusha and Mwanza; sermons reaching the nations through YouTube in English and Kiswahili; the Word going out around the clock on Success Online Radio; and, now, Success Bible Institute — raising pastors and workers for Tanzania and East Africa.\n\nWhether you are reading this in Dodoma, in Dar es Salaam, or on another continent: there is a place for you in this family. Come and see. All things are possible by faith.	Rev. Dr. Sako Mayrick — General Overseer & Senior Pastor, Success of Christ Church	Leadership & Governance	The governance of the church comprises the Registered Board of Trustees of Success of Christ Ministries and the local Church Board, which together oversee the church’s finances and administration. The ministry is led day to day by the General Overseer & Senior Pastor, Rev. Dr. Sako Mayrick, supported by the pastoral and ministry teams — including the leadership of the Dar es Salaam branch at Kitunda Machimbo under Pastor Ayubu Machimo.	General Overseer & Senior Pastor, Success of Christ Ministries (Success Chapel)	Grace, peace, and the overwhelming love of our Lord Jesus Christ be multiplied unto you.\n\nFrom the deepest part of my heart, I welcome you to Success of Christ Ministries—a family born out of prayer, sustained by grace, and anchored in the unshakable truth that with God, all things are possible by faith (Luke 9:23). Whether you are stepping through our doors for the very first time, tuning in from across the globe, or searching for a place where your soul can finally breathe, please know this: you are not here by accident. You are home.\n\nWhat began as a humble home fellowship has blossomed into a vibrant spiritual sanctuary because of one burning passion—to help people experience the living, breathing reality of Jesus Christ, rather than the empty weight of man-made religion. We know that life carries heavy burdens, quiet tears, and unanswered questions. That is why we have built a safe, loving, and inclusive home where people from every walk of life are embraced without judgment, healed by the power of the Holy Spirit, and empowered to know Jesus personally.\n\nAt the very heartbeat of our ministry is the sacred, urgent call of our Savior in Matthew 28:19–20: “Go therefore and make disciples of all the nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all things that I have commanded you; and lo, I am with you always, even to the end of the age.”\n\nWe do not take this mandate lightly. Every soul matters to God, and every life carries a divine blueprint. Our vision is to raise a family of believers who are not merely spectators in the pews, but true disciples—men, women, and youth equipped to hear the voice of God for themselves and walk in sustainable, holistic success: spiritually, financially, and in divine health, all to the glory of God.\n\nWhen you walk with us, we don’t just want you to attend church; we want to walk beside you until Christ is formed in you. We are committed to baptizing you into new life, grounding you in the uncompromised Word of God, and sending you back into your family, your workplace, and the nations carrying the undeniable fragrance and victory of Christ. Come as you are—with your hopes, your scars, your dreams, and your family. Let us worship together, grow together, and carry the light of the Gospel to the ends of the earth, resting in His promise that He is with us always. Welcome to the family. Welcome to your season of supernatural growth and true success in Christ.	With love and blessings in His service,	Rev. Dr. Sako Mayrick is the General Overseer and Senior Pastor of Success of Christ Ministries (Success Chapel), headquartered at Nzinje Zuzu, Dodoma, Tanzania. Called to plant the work in Dar es Salaam in 2019 and to lead its establishment in Dodoma, he shepherds the church’s Wednesday, Friday and Sunday services and oversees its growing network of branches and digital ministries: the YouTube channel “Rev. Dr. Sako Mayrick – Success Chapel”, the 24/7 Success Online Radio, and Success Bible Institute, which trains pastors and lay ministers for Tanzania and East Africa.	Watch & Listen	Latest Sermon & Online Radio	Missed a service? Watch the latest message from Rev. Dr. Sako Mayrick — and browse the full sermon library, in English and Kiswahili.	Success Online Radio — gospel music and the Word, 24 hours a day, 7 days a week, wherever you are in the world. Tap Listen Live and keep it playing as you browse.	Take Your Next Step	Connect, Pray & Grow With Us	Plan Your Visit	What to Expect	Join us every Wednesday, Friday, and Sunday at our headquarters in Nzinje Zuzu, Dodoma or our branch in Kitunda Machimbo, Dar es Salaam.	Come as you are. There is no dress code and no fitting-in test — from the moment you walk through the doors you are welcomed as family. A typical service includes uplifting worship (in English and Kiswahili), a friendly atmosphere, and a relevant, Bible-based message you can apply to your life. Children are cared for in a safe and loving children’s church. Parking and ushers are available; if it is your first time, mention it to an usher or fill the connection card — we would love to say hi.	National Expansion — Planned Branches by 2027	Under our national expansion plan, Success of Christ Church is preparing to open new branches in Mbeya, Arusha, and Mwanza by 2027. Each campus page is ready with updates as launch dates are announced.	Messages That Build Faith	Browse sermons and teachings from Rev. Dr. Sako Mayrick — preached at Success Chapel and published in English and Kiswahili. Watch the latest message below, search the archive by title and topic, and subscribe on YouTube so you never miss a service. When the church is live on YouTube, you can join the service right here.	Ministries & Service Teams	Every member has a place to belong, grow, and serve. Explore our ministry arms across Dodoma, Dar es Salaam, and online, and connect directly with a team.	Connection Card & Prayer	We'd Love to Say Hi	Have a prayer request, planning your first visit, or want to connect with a ministry? Send us a note — our pastors and intercessory team will stand with you in prayer.	Give & Partner With the Ministry	Why We Give	Giving is an act of worship and faith. Support worship services, outreach, 24/7 radio ministry, and tuition-free Bible training through our official bank account or direct church guidance.	Giving is an act of worship and faith. “Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver” (2 Corinthians 9:7). Your tithes, offerings and gifts fuel worship services, children’s ministry, outreach and church planting across Tanzania, the 24/7 radio ministry, and tuition-free Bible training for future pastors.	Support the Training of a Pastor	Success Bible Institute runs on a faith-based, tuition-free model supported by partners so that financial constraint is never a barrier to biblical training. Your partnership helps equip rural pastors and lay ministers across Tanzania and East Africa with sound doctrine, study materials, and ministry mentorship.	Records of gifts belong strictly to Success of Christ Church (Success Chapel) and are kept confidential. No payment card numbers are ever collected or stored on church servers.	Direct automated mobile-money and card checkout is planned as a future Phase-2 enhancement. For immediate mobile-money giving guidance today, message our church team below or via WhatsApp.
+“Yote yanawezekana kwake aaminiye” — Luka 9:23	Welcome Home to Success of Christ Ministries	\N	27	sw	1	Limesajiliwa chini ya Sheria ya Tanzania CAP. 337 (Usajili Na. 22292) · Mwanachama wa CPCT	Kanisa la Success of Christ Church — Success Chapel — lilianza mwaka 2019 jijini Dar es Salaam kama ushirika wa nyumbani. Kazi ilihamia Dodoma, ambako pia ilianza kama ushirika wa nyumbani, kabla ya kuhamia Makao Makuu yake ya sasa huko Nzinje Zuzu, Dodoma mwaka 2022. Leo tuna ibada kila Jumatano, Ijumaa na Jumapili, tawi huko Kitunda Machimbo Dar es Salaam, na mpango wa matawi Mbeya, Arusha na Mwanza kufikia 2027.	Kulea familia ya waamini jumuishi, waliowezeshwa kumjua Yesu binafsi na kufanikiwa kiroho, kifedha na kiafya — kwa utukufu wa Mungu.	Kuwajenga washirika wa mwili wa Kristo wenye uwezo wa kusikia sauti ya Mungu kwa mafanikio endelevu katika kila eneo la maisha — kusaidia watu kumwona Kristo badala ya dini ya wanadamu.	Hupaswi kutembea peke yako katika nyakati ngumu. Wachungaji wetu na timu ya maombi wako tayari kusimama nawe katika maombi ya siri na huduma ya ana kwa ana.	Success of Christ Church (Success Chapel) is established and registered as a religious, voluntary, non-political, and charitable non-profit organization under CAP. 337 of the Laws of Tanzania (Registration No. 22292), in perpetual existence and affiliated with the Council of Pentecostal Churches of Tanzania (CPCT).	Grace, peace, and the overwhelming love of our Lord Jesus Christ be multiplied unto you. From the deepest part of my heart, I welcome you to Success of Christ Ministries — a family born out of prayer, sustained by grace, and anchored in the unshakable truth that with God, all things are possible by faith (Luke 9:23). Whether you are stepping through our doors for the very first time, tuning in from across the globe, or searching for a place where your soul can finally breathe, please know this: you are not here by accident. You are home.	Kutoka Moyoni mwa Mwanzilishi	Success of Christ Church did not begin with a building. It began in 2019 in Dar es Salaam — a small home fellowship of believers who met, prayed, and refused to stop believing that all things are possible by faith. In the Lord’s timing the work moved to Dodoma, where again it started as a home fellowship — the seed being planted afresh in a new city. In 2022 that fellowship moved into its present headquarters at Nzinje Zuzu, Dodoma, and the home fellowship became a church with a city-wide call.\n\nFrom the beginning our conviction has been simple: God does not save people to make them religious — He saves them to make them whole. That is why our vision speaks of believers who prosper spiritually, financially and in health. We preach the whole Gospel for the whole person: the soul reconciled to God, the family restored, the work of your hands blessed, the body healed.\n\nToday the Lord has grown this seed beyond one room: services every Wednesday, Friday and Sunday; a branch in Dar es Salaam — where it all began; branches planned for Mbeya, Arusha and Mwanza; sermons reaching the nations through YouTube in English and Kiswahili; the Word going out around the clock on Success Online Radio; and, now, Success Bible Institute — raising pastors and workers for Tanzania and East Africa.\n\nWhether you are reading this in Dodoma, in Dar es Salaam, or on another continent: there is a place for you in this family. Come and see. All things are possible by faith.	Rev. Dr. Sako Mayrick — Mwangalizi Mkuu na Mchungaji Kiongozi, Success of Christ Church	Uongozi na Utawala	Utawala wa kanisa unajumuisha Bodi ya Wadhamini ya Success of Christ Ministries na Bodi ya Kanisa inayoshughulikia fedha na utawala. Huduma inaongozwa na Mwangalizi Mkuu na Mchungaji Kiongozi Rev. Dr. Sako Mayrick, pamoja na timu ya wachungaji ikiwemo uongozi wa tawi la Dar es Salaam (Kitunda Machimbo) chini ya Mchungaji Ayubu Machimo.	Mwangalizi Mkuu na Mchungaji Kiongozi, Success of Christ Ministries (Success Chapel)	Grace, peace, and the overwhelming love of our Lord Jesus Christ be multiplied unto you.\n\nFrom the deepest part of my heart, I welcome you to Success of Christ Ministries—a family born out of prayer, sustained by grace, and anchored in the unshakable truth that with God, all things are possible by faith (Luke 9:23). Whether you are stepping through our doors for the very first time, tuning in from across the globe, or searching for a place where your soul can finally breathe, please know this: you are not here by accident. You are home.\n\nWhat began as a humble home fellowship has blossomed into a vibrant spiritual sanctuary because of one burning passion—to help people experience the living, breathing reality of Jesus Christ, rather than the empty weight of man-made religion. We know that life carries heavy burdens, quiet tears, and unanswered questions. That is why we have built a safe, loving, and inclusive home where people from every walk of life are embraced without judgment, healed by the power of the Holy Spirit, and empowered to know Jesus personally.\n\nAt the very heartbeat of our ministry is the sacred, urgent call of our Savior in Matthew 28:19–20: “Go therefore and make disciples of all the nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all things that I have commanded you; and lo, I am with you always, even to the end of the age.”\n\nWe do not take this mandate lightly. Every soul matters to God, and every life carries a divine blueprint. Our vision is to raise a family of believers who are not merely spectators in the pews, but true disciples—men, women, and youth equipped to hear the voice of God for themselves and walk in sustainable, holistic success: spiritually, financially, and in divine health, all to the glory of God.\n\nWhen you walk with us, we don’t just want you to attend church; we want to walk beside you until Christ is formed in you. We are committed to baptizing you into new life, grounding you in the uncompromised Word of God, and sending you back into your family, your workplace, and the nations carrying the undeniable fragrance and victory of Christ. Come as you are—with your hopes, your scars, your dreams, and your family. Let us worship together, grow together, and carry the light of the Gospel to the ends of the earth, resting in His promise that He is with us always. Welcome to the family. Welcome to your season of supernatural growth and true success in Christ.	With love and blessings in His service,	Rev. Dr. Sako Mayrick ni Mwangalizi Mkuu na Mchungaji Kiongozi wa Success of Christ Ministries (Success Chapel), yenye makao makuu Nzinje Zuzu, Dodoma, Tanzania. Anaongoza ibada za Jumatano, Ijumaa na Jumapili pamoja na matawi, YouTube, Success Online Radio na Success Bible Institute.	Tazama na Sikiliza	Mahubiri & Success Online Radio	Ulikosa ibada? Tazama ujumbe wa hivi karibuni kutoka kwa Rev. Dr. Sako Mayrick — na vinjari maktaba nzima ya mahubiri kwa Kiingereza na Kiswahili.	Success Online Radio — muziki wa injili na Neno la Mungu, saa 24 siku 7 popote ulipo duniani. Bonyeza Sikiliza na uendelee kuvinjari tovuti.	Hatua Yako Inayofuata	Jiunge, Omba na Ukue Nasi	Panga Kutembelea	Cha Kutarajia Unapotembelea	Jiunge nasi kila Jumatano, Ijumaa na Jumapili katika Makao Makuu Nzinje Zuzu, Dodoma au Tawi la Kitunda Machimbo, Dar es Salaam.	Njoo kama ulivyo. Hakuna mtindo maalum wa mavazi wala sharti la kufanana na mtu — kuanzia unapoingia mlangoni, unakaribishwa kama mwanafamilia. Ibada yetu ina ibada ya kuabudu yenye kusisimua (kwa Kiingereza na Kiswahili), mazingira mazuri, na ujumbe wa Biblia unaoweza kutumika katika maisha yako. Watoto wanahudumiwa kwa usalama na upendo katika Ibada ya Watoto.	Mpango wa Upanuzi wa Kitaifa — Matawi ya 2027	Chini ya mpango wetu wa upanuzi, Success of Christ Church inajiandaa kufungua matawi mapya Mbeya, Arusha na Mwanza kufikia 2027.	Mafundisho Yanayojenga Imani	Vinjari mahubiri na mafundisho ya Rev. Dr. Sako Mayrick kwa Kiingereza na Kiswahili. Tazama ujumbe wa hivi karibuni, tafuta kwa kichwa au mada, na jiunge na YouTube yetu.	Huduma na Timu za Kanisa	Kila mshirika ana nafasi ya kukua na kutumika. Gundua huduma zetu Dodoma, Dar es Salaam na mtandaoni.	Kadi ya Mawasiliano & Maombi	Tungependa Kukusalimia	Una ombi la maombi, unapanga kututembelea, au unataka kujiunga na huduma? Tutumie ujumbe — wachungaji na timu ya maombi watasimama nawe.	Utoaji na Ushirika wa Huduma	Kwa Nini Tunatoa	Utoaji ni tendo la ibada na imani. Shiriki katika huduma kupitia akaunti yetu rasmi ya benki au tutumie ujumbe kwa mwongozo wa karibu.	Utoaji ni tendo la ibada na imani (2 Wakorintho 9:7). Zaka, sadaka na michango yako inasaidia ibada, huduma ya watoto, uinjilisti, upandaji wa makanisa Tanzania, redio ya saa 24/7, na mafunzo ya Biblia bila ada kwa wachungaji wajao.	Saidia Mafunzo ya Mchungaji (SBI)	Success Bible Institute inaendeshwa kwa imani bila ada kwa msaada wa washirika ili changamoto ya fedha isizuie mafunzo ya Biblia kwa wachungaji na watenda kazi.	Kumbukumbu za michango ni mali ya Success of Christ Church (Success Chapel) na zinahifadhiwa kwa usiri. Hakuna taarifa za kadi ya benki zinazokusanywa kwenye seva za kanisa.	Mfumo wa malipo ya moja kwa moja kwa simu na kadi umepangwa katika Awamu ya 2. Kwa mwongozo wa haraka leo, tuma ujumbe au tumia WhatsApp.
 \.
 
 
@@ -5759,13 +6872,12 @@ COPY public.church_settings_locales (tagline, pastor_welcome_greeting_heading, p
 --
 
 COPY public.church_settings_ministry_objectives (_order, _parent_id, id) FROM stdin;
-1	1	6b1f8ba1d4ff8332d7b6d1dc
-2	1	6b1f8ba1d4ff8332d7b6d1dd
-3	1	6b1f8ba1d4ff8332d7b6d1de
-4	1	6b1f8ba1d4ff8332d7b6d1df
-5	1	6b1f8ba1d4ff8332d7b6d1e0
-6	1	6b1f8ba1d4ff8332d7b6d1e1
-7	1	6b1f8ba1d4ff8332d7b6d1e2
+1	1	6b256b4cdf250b377379cd8a
+2	1	6b256b4cdf250b377379cd8b
+3	1	6b256b4cdf250b377379cd8c
+4	1	6b256b4cdf250b377379cd8d
+5	1	6b256b4cdf250b377379cd8e
+6	1	6b256b4cdf250b377379cd8f
 \.
 
 
@@ -5774,20 +6886,40 @@ COPY public.church_settings_ministry_objectives (_order, _parent_id, id) FROM st
 --
 
 COPY public.church_settings_ministry_objectives_locales (objective, id, _locale, _parent_id) FROM stdin;
-Promote mutual understanding, love, peace, and unity among men and women.	57	en	6b1f8ba1d4ff8332d7b6d1dc
-Promote mutual understanding, love, peace, and unity among men and women.	58	sw	6b1f8ba1d4ff8332d7b6d1dc
-Conduct seminars and conferences on personal development, kingdom mindset, family life, and youth empowerment.	59	en	6b1f8ba1d4ff8332d7b6d1dd
-Conduct seminars and conferences on personal development, kingdom mindset, family life, and youth empowerment.	60	sw	6b1f8ba1d4ff8332d7b6d1dd
-Establish and manage Vocational and Bible Schools in Tanzania.	61	en	6b1f8ba1d4ff8332d7b6d1de
-Establish and manage Vocational and Bible Schools in Tanzania.	62	sw	6b1f8ba1d4ff8332d7b6d1de
-Preach the Gospel across the nation via crusades, indoor prayer sessions, and autonomous places of worship.	63	en	6b1f8ba1d4ff8332d7b6d1df
-Preach the Gospel across the nation via crusades, indoor prayer sessions, and autonomous places of worship.	64	sw	6b1f8ba1d4ff8332d7b6d1df
-Embark on evangelical missions and outreach programs worldwide to win souls for Jesus Christ.	65	en	6b1f8ba1d4ff8332d7b6d1e0
-Embark on evangelical missions and outreach programs worldwide to win souls for Jesus Christ.	66	sw	6b1f8ba1d4ff8332d7b6d1e0
-Minister the Word of God in hospitals, prisons, schools, colleges, and institutions of higher learning as permitted by law.	67	en	6b1f8ba1d4ff8332d7b6d1e1
-Minister the Word of God in hospitals, prisons, schools, colleges, and institutions of higher learning as permitted by law.	68	sw	6b1f8ba1d4ff8332d7b6d1e1
-Visit and care for orphans and widows in their affliction — providing food, clothing, and shelter (Matthew 25:43; James 1:27; Psalm 146:9).	69	en	6b1f8ba1d4ff8332d7b6d1e2
-Visit and care for orphans and widows in their affliction — providing food, clothing, and shelter (Matthew 25:43; James 1:27; Psalm 146:9).	70	sw	6b1f8ba1d4ff8332d7b6d1e2
+Spread the Gospel of our Lord Jesus Christ in Tanzania and worldwide.	105	en	6b256b4cdf250b377379cd8a
+Spread the Gospel of our Lord Jesus Christ in Tanzania and worldwide.	106	sw	6b256b4cdf250b377379cd8a
+Establish self-governing local churches and ministries across Tanzania and abroad.	107	en	6b256b4cdf250b377379cd8b
+Establish self-governing local churches and ministries across Tanzania and abroad.	108	sw	6b256b4cdf250b377379cd8b
+Nurture holistic personal growth — spiritual, financial, and in divine health.	109	en	6b256b4cdf250b377379cd8c
+Nurture holistic personal growth — spiritual, financial, and in divine health.	110	sw	6b256b4cdf250b377379cd8c
+Train and equip pastors and lay ministers through Success Bible Institute.	111	en	6b256b4cdf250b377379cd8d
+Train and equip pastors and lay ministers through Success Bible Institute.	112	sw	6b256b4cdf250b377379cd8d
+Establish and operate community social services, education, and compassionate outreach.	113	en	6b256b4cdf250b377379cd8e
+Establish and operate community social services, education, and compassionate outreach.	114	sw	6b256b4cdf250b377379cd8e
+Provide Christian fellowship, prayer, and pastoral care to families and communities.	115	en	6b256b4cdf250b377379cd8f
+Provide Christian fellowship, prayer, and pastoral care to families and communities.	116	sw	6b256b4cdf250b377379cd8f
+\.
+
+
+--
+-- Data for Name: church_settings_next_steps_tiles; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.church_settings_next_steps_tiles (_order, _parent_id, id, href) FROM stdin;
+1	1	6b256b50df250b377379cda5	/visit?lang=sw
+2	1	6b256b50df250b377379cda6	/?lang=sw#connect
+3	1	6b256b50df250b377379cda7	/bible-school?lang=sw
+\.
+
+
+--
+-- Data for Name: church_settings_next_steps_tiles_locales; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.church_settings_next_steps_tiles_locales (title, cta_label, description, id, _locale, _parent_id) FROM stdin;
+Panga Kutembelea	Panga Kutembelea	Jiunge nasi Jumatano, Ijumaa au Jumapili hii. Jua cha kutarajia na jinsi ya kutufikia Dodoma na Dar es Salaam.	4	sw	6b256b50df250b377379cda5
+Ombi la Maombi	Tuma Ombi	Wachungaji wetu na timu ya maombi wanafurahi kusimama nawe katika maombi ya siri.	5	sw	6b256b50df250b377379cda6
+Chuo cha Biblia (SBI)	Tembelea SBI	Jifunze huduma kupitia Success Bible Institute. Cheti na Stashahada ya Theolojia — darasani au mtandaoni, bila ada.	6	sw	6b256b50df250b377379cda7
 \.
 
 
@@ -5796,18 +6928,18 @@ Visit and care for orphans and widows in their affliction — providing food, cl
 --
 
 COPY public.church_settings_pillars_of_faith (_order, _parent_id, id, scripture) FROM stdin;
-1	1	6b1f8ba1d4ff8332d7b6d1cc	John 1:1-5 · 2 Timothy 3:16
-2	1	6b1f8ba1d4ff8332d7b6d1cd	John 3:16 · John 1:12 · Hebrews 12:14
-3	1	6b1f8ba1d4ff8332d7b6d1ce	Matthew 28:18-20 · Exodus 23:25-26 · Proverbs 27:23
-4	1	6b1f8ba1d4ff8332d7b6d1cf	Job 33:14-18 · Acts 2:17
-5	1	6b1f8ba1d4ff8332d7b6d1d0	Matthew 18:18-19 · Matthew 6:5-18
-6	1	6b1f8ba1d4ff8332d7b6d1d1	1 Thessalonians 5:23 · Hebrews 12:14 · Philippians 3:12-14
-7	1	6b1f8ba1d4ff8332d7b6d1d2	Job 28:28 · Proverbs 1:7 · 1 Corinthians 1:30
-8	1	6b1f8ba1d4ff8332d7b6d1d3	Genesis 2:18 · Ephesians 5:22-27
-9	1	6b1f8ba1d4ff8332d7b6d1d4	Matthew 28:18 · Romans 6:4 · Acts 1:8
-10	1	6b1f8ba1d4ff8332d7b6d1d5	John 6:53-54 · Matthew 26:26-29 · 1 Corinthians 11:27-28
-11	1	6b1f8ba1d4ff8332d7b6d1d6	Mark 6:13 · James 5:14 · Mark 16:15-20
-12	1	6b1f8ba1d4ff8332d7b6d1d7	Acts 1:11 · 1 Thessalonians 4:16-18
+1	1	6b256b4cdf250b377379cd77	John 1:1-5 · 2 Timothy 3:16
+2	1	6b256b4cdf250b377379cd78	John 3:16 · John 1:12 · Hebrews 12:14
+3	1	6b256b4cdf250b377379cd79	Matthew 28:18-20 · Exodus 23:25-26 · Proverbs 27:23
+4	1	6b256b4cdf250b377379cd7a	Job 33:14-18 · Acts 2:17
+5	1	6b256b4cdf250b377379cd7b	Matthew 18:18-19 · Matthew 6:5-18
+6	1	6b256b4cdf250b377379cd7c	1 Thessalonians 5:23 · Hebrews 12:14 · Philippians 3:12-14
+7	1	6b256b4cdf250b377379cd7d	Job 28:28 · Proverbs 1:7 · 1 Corinthians 1:30
+8	1	6b256b4cdf250b377379cd7e	Genesis 2:18 · Ephesians 5:22-27
+9	1	6b256b4cdf250b377379cd7f	Matthew 28:18 · Romans 6:4 · Acts 1:8
+10	1	6b256b4cdf250b377379cd80	John 6:53-54 · Matthew 26:26-29 · 1 Corinthians 11:27-28
+11	1	6b256b4cdf250b377379cd81	Mark 6:13 · James 5:14 · Mark 16:15-20
+12	1	6b256b4cdf250b377379cd82	Acts 1:11 · 1 Thessalonians 4:16-18
 \.
 
 
@@ -5816,30 +6948,30 @@ COPY public.church_settings_pillars_of_faith (_order, _parent_id, id, scripture)
 --
 
 COPY public.church_settings_pillars_of_faith_locales (title, id, _locale, _parent_id) FROM stdin;
-Word of God	97	en	6b1f8ba1d4ff8332d7b6d1cc
-Word of God	98	sw	6b1f8ba1d4ff8332d7b6d1cc
-Salvation & Righteousness by Faith	99	en	6b1f8ba1d4ff8332d7b6d1cd
-Salvation & Righteousness by Faith	100	sw	6b1f8ba1d4ff8332d7b6d1cd
-Stewardship	101	en	6b1f8ba1d4ff8332d7b6d1ce
-Stewardship	102	sw	6b1f8ba1d4ff8332d7b6d1ce
-Dreams & Vision	103	en	6b1f8ba1d4ff8332d7b6d1cf
-Dreams & Vision	104	sw	6b1f8ba1d4ff8332d7b6d1cf
-Prayer	105	en	6b1f8ba1d4ff8332d7b6d1d0
-Prayer	106	sw	6b1f8ba1d4ff8332d7b6d1d0
-Sanctification	107	en	6b1f8ba1d4ff8332d7b6d1d1
-Sanctification	108	sw	6b1f8ba1d4ff8332d7b6d1d1
-Wisdom	109	en	6b1f8ba1d4ff8332d7b6d1d2
-Wisdom	110	sw	6b1f8ba1d4ff8332d7b6d1d2
-Marriage	111	en	6b1f8ba1d4ff8332d7b6d1d3
-Marriage	112	sw	6b1f8ba1d4ff8332d7b6d1d3
-Baptism	113	en	6b1f8ba1d4ff8332d7b6d1d4
-Baptism	114	sw	6b1f8ba1d4ff8332d7b6d1d4
-Holy Eucharist	115	en	6b1f8ba1d4ff8332d7b6d1d5
-Holy Eucharist	116	sw	6b1f8ba1d4ff8332d7b6d1d5
-Healings	117	en	6b1f8ba1d4ff8332d7b6d1d6
-Healings	118	sw	6b1f8ba1d4ff8332d7b6d1d6
-Resurrection	119	en	6b1f8ba1d4ff8332d7b6d1d7
-Resurrection	120	sw	6b1f8ba1d4ff8332d7b6d1d7
+Word of God	181	en	6b256b4cdf250b377379cd77
+Word of God	182	sw	6b256b4cdf250b377379cd77
+Salvation & Righteousness by Faith	183	en	6b256b4cdf250b377379cd78
+Salvation & Righteousness by Faith	184	sw	6b256b4cdf250b377379cd78
+Stewardship	185	en	6b256b4cdf250b377379cd79
+Stewardship	186	sw	6b256b4cdf250b377379cd79
+Dreams & Vision	187	en	6b256b4cdf250b377379cd7a
+Dreams & Vision	188	sw	6b256b4cdf250b377379cd7a
+Prayer	189	en	6b256b4cdf250b377379cd7b
+Prayer	190	sw	6b256b4cdf250b377379cd7b
+Sanctification	191	en	6b256b4cdf250b377379cd7c
+Sanctification	192	sw	6b256b4cdf250b377379cd7c
+Wisdom	193	en	6b256b4cdf250b377379cd7d
+Wisdom	194	sw	6b256b4cdf250b377379cd7d
+Marriage	195	en	6b256b4cdf250b377379cd7e
+Marriage	196	sw	6b256b4cdf250b377379cd7e
+Baptism	197	en	6b256b4cdf250b377379cd7f
+Baptism	198	sw	6b256b4cdf250b377379cd7f
+Holy Eucharist	199	en	6b256b4cdf250b377379cd80
+Holy Eucharist	200	sw	6b256b4cdf250b377379cd80
+Healings	201	en	6b256b4cdf250b377379cd81
+Healings	202	sw	6b256b4cdf250b377379cd81
+Resurrection	203	en	6b256b4cdf250b377379cd82
+Resurrection	204	sw	6b256b4cdf250b377379cd82
 \.
 
 
@@ -5848,10 +6980,13 @@ Resurrection	120	sw	6b1f8ba1d4ff8332d7b6d1d7
 --
 
 COPY public.church_settings_statement_of_faith (_order, _parent_id, id) FROM stdin;
-1	1	6b1f8ba1d4ff8332d7b6d1d8
-2	1	6b1f8ba1d4ff8332d7b6d1d9
-3	1	6b1f8ba1d4ff8332d7b6d1da
-4	1	6b1f8ba1d4ff8332d7b6d1db
+1	1	6b256b4cdf250b377379cd83
+2	1	6b256b4cdf250b377379cd84
+3	1	6b256b4cdf250b377379cd85
+4	1	6b256b4cdf250b377379cd86
+5	1	6b256b4cdf250b377379cd87
+6	1	6b256b4cdf250b377379cd88
+7	1	6b256b4cdf250b377379cd89
 \.
 
 
@@ -5860,14 +6995,20 @@ COPY public.church_settings_statement_of_faith (_order, _parent_id, id) FROM std
 --
 
 COPY public.church_settings_statement_of_faith_locales (heading, body, id, _locale, _parent_id) FROM stdin;
-1. The Word of God	The Scriptures of the Old and New Testaments are the inspired Word of God (2 Timothy 3:16), presenting to us the complete revelation of His will for the salvation of men and constituting the Divine and only rule of Christian faith and practice (2 Peter 1:21).	33	en	6b1f8ba1d4ff8332d7b6d1d8
-1. The Word of God	The Scriptures of the Old and New Testaments are the inspired Word of God (2 Timothy 3:16), presenting to us the complete revelation of His will for the salvation of men and constituting the Divine and only rule of Christian faith and practice (2 Peter 1:21).	34	sw	6b1f8ba1d4ff8332d7b6d1d8
-2. The Triune God	We believe that there is ONE living and Triune God, eternally existing in three persons: the Father, the Son, and the Holy Spirit; equal in power and in glory; and that this Triune God created, upholds, and governs all.	35	en	6b1f8ba1d4ff8332d7b6d1d9
-2. The Triune God	We believe that there is ONE living and Triune God, eternally existing in three persons: the Father, the Son, and the Holy Spirit; equal in power and in glory; and that this Triune God created, upholds, and governs all.	36	sw	6b1f8ba1d4ff8332d7b6d1d9
-3. Man, His Fall, Redemption and Salvation	Man is created in the likeness and image of God, but through transgression sin entered the world (Romans 5:12). Jesus Christ gave His life and shed His blood to redeem and restore man to God (1 John 3:8). Salvation is the gift of God by grace through faith in Jesus Christ (Ephesians 2:8).	37	en	6b1f8ba1d4ff8332d7b6d1da
-3. Man, His Fall, Redemption and Salvation	Man is created in the likeness and image of God, but through transgression sin entered the world (Romans 5:12). Jesus Christ gave His life and shed His blood to redeem and restore man to God (1 John 3:8). Salvation is the gift of God by grace through faith in Jesus Christ (Ephesians 2:8).	38	sw	6b1f8ba1d4ff8332d7b6d1da
-4. The Church & The Great Commission	It is the responsibility of every church member to share the Good News with those whom God brings into contact, establishing loving, Spirit-empowered churches and bringing the Christ experience to every nation, tribe, and tongue (Revelation 5:9).	39	en	6b1f8ba1d4ff8332d7b6d1db
-4. The Church & The Great Commission	It is the responsibility of every church member to share the Good News with those whom God brings into contact, establishing loving, Spirit-empowered churches and bringing the Christ experience to every nation, tribe, and tongue (Revelation 5:9).	40	sw	6b1f8ba1d4ff8332d7b6d1db
+The Holy Scriptures	We believe the Bible is the inspired, trustworthy Word of God — our final authority in faith and conduct.	64	en	6b256b4cdf250b377379cd83
+The Holy Scriptures	We believe the Bible is the inspired, trustworthy Word of God — our final authority in faith and conduct.	65	sw	6b256b4cdf250b377379cd83
+The Triune God	We believe in one God, eternally existing in three persons: Father, Son and Holy Spirit.	66	en	6b256b4cdf250b377379cd84
+The Triune God	We believe in one God, eternally existing in three persons: Father, Son and Holy Spirit.	67	sw	6b256b4cdf250b377379cd84
+Jesus Christ Our Lord	We believe in the deity, lordship, death, resurrection and return of our Lord Jesus Christ.	68	en	6b256b4cdf250b377379cd85
+Jesus Christ Our Lord	We believe in the deity, lordship, death, resurrection and return of our Lord Jesus Christ.	69	sw	6b256b4cdf250b377379cd85
+Salvation by Grace Through Faith	We believe salvation is by grace through faith in Jesus Christ — not by works.	70	en	6b256b4cdf250b377379cd86
+Salvation by Grace Through Faith	We believe salvation is by grace through faith in Jesus Christ — not by works.	71	sw	6b256b4cdf250b377379cd86
+The Person and Work of the Holy Spirit	We believe in the person and present work of the Holy Spirit — empowering believers for worship, witness and holy living.	72	en	6b256b4cdf250b377379cd87
+The Person and Work of the Holy Spirit	We believe in the person and present work of the Holy Spirit — empowering believers for worship, witness and holy living.	73	sw	6b256b4cdf250b377379cd87
+The Church	We believe the Church is one family of all believers, called to worship, discipleship, fellowship and evangelism.	74	en	6b256b4cdf250b377379cd88
+The Church	We believe the Church is one family of all believers, called to worship, discipleship, fellowship and evangelism.	75	sw	6b256b4cdf250b377379cd88
+Holistic Kingdom Blessing	We believe God still saves, heals, delivers and prospers His people today — spiritually, financially and in health — to the glory of God.	76	en	6b256b4cdf250b377379cd89
+Holistic Kingdom Blessing	We believe God still saves, heals, delivers and prospers His people today — spiritually, financially and in health — to the glory of God.	77	sw	6b256b4cdf250b377379cd89
 \.
 
 
@@ -5922,22 +7063,24 @@ COPY public.footer (id, updated_at, created_at) FROM stdin;
 --
 
 COPY public.footer_nav_items (_order, _parent_id, id, link_type, link_new_tab, link_url, link_label, _locale) FROM stdin;
-1	1	6b1f8ba1d4ff8332d7b6d1bc	custom	\N	/#visit	Plan Your Visit	en
-2	1	6b1f8ba1d4ff8332d7b6d1bd	custom	\N	/about	About Us & Statement of Faith	en
-3	1	6b1f8ba1d4ff8332d7b6d1be	custom	\N	/sermons	Sermon Archive	en
-4	1	6b1f8ba1d4ff8332d7b6d1bf	custom	\N	/events	Events Calendar	en
-5	1	6b1f8ba1d4ff8332d7b6d1c0	custom	\N	/radio	Success Online Radio	en
-6	1	6b1f8ba1d4ff8332d7b6d1c1	custom	\N	/community	Community, Prayer & Care	en
-7	1	6b1f8ba1d4ff8332d7b6d1c2	custom	\N	/give	Online Giving & Projects	en
-8	1	6b1f8ba1d4ff8332d7b6d1c3	custom	\N	/#connect	Contact & Prayer Requests	en
-1	1	6b1f8ba1d4ff8332d7b6d1c4	custom	\N	/?lang=sw#visit	Panga Kutembelea	sw
-2	1	6b1f8ba1d4ff8332d7b6d1c5	custom	\N	/about?lang=sw	Kuhusu Sisi & Tamko la Imani	sw
-3	1	6b1f8ba1d4ff8332d7b6d1c6	custom	\N	/sermons?lang=sw	Maktaba ya Mahubiri	sw
-4	1	6b1f8ba1d4ff8332d7b6d1c7	custom	\N	/events?lang=sw	Kalenda ya Matukio	sw
-5	1	6b1f8ba1d4ff8332d7b6d1c8	custom	\N	/radio?lang=sw	Success Online Radio	sw
-6	1	6b1f8ba1d4ff8332d7b6d1c9	custom	\N	/community?lang=sw	Jamii, Maombi na Huduma	sw
-7	1	6b1f8ba1d4ff8332d7b6d1ca	custom	\N	/give?lang=sw	Utoaji na Miradi	sw
-8	1	6b1f8ba1d4ff8332d7b6d1cb	custom	\N	/?lang=sw#connect	Wasiliana & Maombi	sw
+1	1	6b256b46df250b377379cd53	custom	\N	/visit	Plan Your Visit	en
+2	1	6b256b46df250b377379cd54	custom	\N	/about	About & Statement of Faith	en
+3	1	6b256b46df250b377379cd55	custom	\N	/bible-school	Success Bible Institute	en
+4	1	6b256b46df250b377379cd56	custom	\N	/ministries	Ministries	en
+5	1	6b256b46df250b377379cd57	custom	\N	/sermons	Sermon Library	en
+6	1	6b256b46df250b377379cd58	custom	\N	/radio	Success Online Radio	en
+7	1	6b256b46df250b377379cd59	custom	\N	/events	Events Calendar	en
+8	1	6b256b46df250b377379cd5a	custom	\N	/community	Community & Prayer	en
+9	1	6b256b46df250b377379cd5b	custom	\N	/give	Give	en
+1	1	6b256b47df250b377379cd5c	custom	\N	/visit?lang=sw	Panga Kutembelea	sw
+2	1	6b256b47df250b377379cd5d	custom	\N	/about?lang=sw	Kuhusu & Tamko la Imani	sw
+3	1	6b256b47df250b377379cd5e	custom	\N	/bible-school?lang=sw	Chuo cha Biblia (SBI)	sw
+4	1	6b256b47df250b377379cd5f	custom	\N	/ministries?lang=sw	Huduma za Kanisa	sw
+5	1	6b256b47df250b377379cd60	custom	\N	/sermons?lang=sw	Maktaba ya Mahubiri	sw
+6	1	6b256b47df250b377379cd61	custom	\N	/radio?lang=sw	Success Online Radio	sw
+7	1	6b256b47df250b377379cd62	custom	\N	/events?lang=sw	Kalenda ya Matukio	sw
+8	1	6b256b47df250b377379cd63	custom	\N	/community?lang=sw	Jamii na Maombi	sw
+9	1	6b256b47df250b377379cd64	custom	\N	/give?lang=sw	Toa Sadaka	sw
 \.
 
 
@@ -6173,8 +7316,8 @@ Submit	{"root": {"type": "root", "format": "", "indent": 0, "version": 1, "child
 -- Data for Name: giving_records; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.giving_records (id, reference, provider, channel, amount, currency, frequency, fund, donor_name, donor_phone, donor_email, status, raw_webhook_payload, updated_at, created_at) FROM stdin;
-1	SCC-1797157682871-7429	selcom	mpesa	50000	TZS	one_time	tithe	Test Member	+255754000999		pending	\N	2026-12-13 10:28:02.897+00	2026-12-13 10:28:02.894+00
+COPY public.giving_records (id, reference, provider, channel, amount, currency, frequency, fund, donor_name, donor_phone, donor_email, status, raw_webhook_payload, updated_at, created_at, donor_message) FROM stdin;
+1	SCC-1797157682871-7429	selcom	mpesa	50000	TZS	one_time	tithe	Test Member	+255754000999		pending	\N	2026-12-13 10:28:02.897+00	2026-12-13 10:28:02.894+00	\N
 \.
 
 
@@ -6192,22 +7335,20 @@ COPY public.header (id, updated_at, created_at) FROM stdin;
 --
 
 COPY public.header_nav_items (_order, _parent_id, id, link_type, link_new_tab, link_url, link_label, _locale) FROM stdin;
-1	1	6b1f8ba1d4ff8332d7b6d1ac	custom	\N	/	Home	en
-2	1	6b1f8ba1d4ff8332d7b6d1ad	custom	\N	/about	About Us	en
-3	1	6b1f8ba1d4ff8332d7b6d1ae	custom	\N	/sermons	Sermons	en
-4	1	6b1f8ba1d4ff8332d7b6d1af	custom	\N	/events	Events	en
-5	1	6b1f8ba1d4ff8332d7b6d1b0	custom	\N	/radio	Radio	en
-6	1	6b1f8ba1d4ff8332d7b6d1b1	custom	\N	/community	Community	en
-7	1	6b1f8ba1d4ff8332d7b6d1b2	custom	\N	/give	Give	en
-8	1	6b1f8ba1d4ff8332d7b6d1b3	custom	\N	/#connect	Contact	en
-1	1	6b1f8ba1d4ff8332d7b6d1b4	custom	\N	/?lang=sw	Nyumbani	sw
-2	1	6b1f8ba1d4ff8332d7b6d1b5	custom	\N	/about?lang=sw	Kuhusu Sisi	sw
-3	1	6b1f8ba1d4ff8332d7b6d1b6	custom	\N	/sermons?lang=sw	Mahubiri	sw
-4	1	6b1f8ba1d4ff8332d7b6d1b7	custom	\N	/events?lang=sw	Matukio	sw
-5	1	6b1f8ba1d4ff8332d7b6d1b8	custom	\N	/radio?lang=sw	Redio	sw
-6	1	6b1f8ba1d4ff8332d7b6d1b9	custom	\N	/community?lang=sw	Jamii	sw
-7	1	6b1f8ba1d4ff8332d7b6d1ba	custom	\N	/give?lang=sw	Toa Sadaka	sw
-8	1	6b1f8ba1d4ff8332d7b6d1bb	custom	\N	/?lang=sw#connect	Wasiliana	sw
+1	1	6b256b45df250b377379cd45	custom	\N	/about	About	en
+2	1	6b256b45df250b377379cd46	custom	\N	/sermons	Watch	en
+3	1	6b256b45df250b377379cd47	custom	\N	/radio	Radio	en
+4	1	6b256b45df250b377379cd48	custom	\N	/events	Events	en
+5	1	6b256b45df250b377379cd49	custom	\N	/ministries	Ministries	en
+6	1	6b256b45df250b377379cd4a	custom	\N	/bible-school	Bible School	en
+7	1	6b256b45df250b377379cd4b	custom	\N	/visit	Visit	en
+1	1	6b256b46df250b377379cd4c	custom	\N	/about?lang=sw	Kuhusu	sw
+2	1	6b256b46df250b377379cd4d	custom	\N	/sermons?lang=sw	Mahubiri	sw
+3	1	6b256b46df250b377379cd4e	custom	\N	/radio?lang=sw	Redio	sw
+4	1	6b256b46df250b377379cd4f	custom	\N	/events?lang=sw	Matukio	sw
+5	1	6b256b46df250b377379cd50	custom	\N	/ministries?lang=sw	Huduma	sw
+6	1	6b256b46df250b377379cd51	custom	\N	/bible-school?lang=sw	Chuo cha Biblia	sw
+7	1	6b256b46df250b377379cd52	custom	\N	/visit?lang=sw	Tutembelee	sw
 \.
 
 
@@ -6235,6 +7376,8 @@ COPY public.media (id, alt, caption, folder_id, updated_at, created_at, url, thu
 9	Success Chapel Children Church Sunday School	\N	\N	2026-12-13 06:11:51.761+00	2026-12-13 06:11:51.761+00	/api/media/file/ministry-children.jpg	\N	ministry-children.jpg	image/jpeg	712302	1152	864	50	50	/api/media/file/ministry-children-300x225.jpg	300	225	image/jpeg	16884	ministry-children-300x225.jpg	/api/media/file/ministry-children-500x500.jpg	500	500	image/jpeg	48924	ministry-children-500x500.jpg	/api/media/file/ministry-children-600x450.jpg	600	450	image/jpeg	52853	ministry-children-600x450.jpg	/api/media/file/ministry-children-900x675.jpg	900	675	image/jpeg	102697	ministry-children-900x675.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	/api/media/file/ministry-children-1200x630.jpg	1200	630	image/jpeg	122689	ministry-children-1200x630.jpg
 10	Success Chapel Adult Bible Fellowship Dodoma	\N	\N	2026-12-13 06:11:52.254+00	2026-12-13 06:11:52.254+00	/api/media/file/ministry-fellowship.jpg	\N	ministry-fellowship.jpg	image/jpeg	765927	1152	864	50	50	/api/media/file/ministry-fellowship-300x225.jpg	300	225	image/jpeg	18801	ministry-fellowship-300x225.jpg	/api/media/file/ministry-fellowship-500x500.jpg	500	500	image/jpeg	54225	ministry-fellowship-500x500.jpg	/api/media/file/ministry-fellowship-600x450.jpg	600	450	image/jpeg	59775	ministry-fellowship-600x450.jpg	/api/media/file/ministry-fellowship-900x675.jpg	900	675	image/jpeg	118342	ministry-fellowship-900x675.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	/api/media/file/ministry-fellowship-1200x630.jpg	1200	630	image/jpeg	134990	ministry-fellowship-1200x630.jpg
 11	Success Chapel Community Outreach Dodoma	\N	\N	2026-12-13 06:33:33.059+00	2026-12-13 06:33:33.056+00	/api/media/file/event-outreach.jpg	\N	event-outreach.jpg	image/jpeg	1174096	1344	756	50	50	/api/media/file/event-outreach-300x169.jpg	300	169	image/jpeg	19594	event-outreach-300x169.jpg	/api/media/file/event-outreach-500x500.jpg	500	500	image/jpeg	82766	event-outreach-500x500.jpg	/api/media/file/event-outreach-600x338.jpg	600	338	image/jpeg	73164	event-outreach-600x338.jpg	/api/media/file/event-outreach-900x506.jpg	900	506	image/jpeg	157236	event-outreach-900x506.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	/api/media/file/event-outreach-1200x630.jpg	1200	630	image/jpeg	239670	event-outreach-1200x630.jpg
+12	Rev. Dr. Sako Mayrick — Senior Pastor, Success Chapel	\N	\N	2026-12-14 15:24:11.525+00	2026-12-14 15:24:11.523+00	/api/media/file/rev-dr-sako-mayrick.jpg	\N	rev-dr-sako-mayrick.jpg	image/jpeg	132489	932	700	50	50	/api/media/file/rev-dr-sako-mayrick-300x225.jpg	300	225	image/jpeg	16217	rev-dr-sako-mayrick-300x225.jpg	/api/media/file/rev-dr-sako-mayrick-500x500.jpg	500	500	image/jpeg	38771	rev-dr-sako-mayrick-500x500.jpg	/api/media/file/rev-dr-sako-mayrick-600x451.jpg	600	451	image/jpeg	44319	rev-dr-sako-mayrick-600x451.jpg	/api/media/file/rev-dr-sako-mayrick-900x676.jpg	900	676	image/jpeg	78819	rev-dr-sako-mayrick-900x676.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	/api/media/file/rev-dr-sako-mayrick-1200x630.jpg	1200	630	image/jpeg	84225	rev-dr-sako-mayrick-1200x630.jpg
+13	Rev. Dr. Sako Mayrick — General Overseer & Senior Pastor, Success of Christ Ministries (Success Chapel)	\N	\N	2026-12-18 17:20:02.757+00	2026-12-18 17:20:02.688+00	/api/media/file/welcome-photo.jpg	\N	welcome-photo.jpg	image/jpeg	170997	937	1226	50	50	/api/media/file/welcome-photo-300x393.jpg	300	393	image/jpeg	22409	welcome-photo-300x393.jpg	/api/media/file/welcome-photo-500x500.jpg	500	500	image/jpeg	37188	welcome-photo-500x500.jpg	/api/media/file/welcome-photo-600x785.jpg	600	785	image/jpeg	61601	welcome-photo-600x785.jpg	/api/media/file/welcome-photo-900x1178.jpg	900	1178	image/jpeg	109973	welcome-photo-900x1178.jpg	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	/api/media/file/welcome-photo-1200x630.jpg	1200	630	image/jpeg	68349	welcome-photo-1200x630.jpg
 \.
 
 
@@ -6242,12 +7385,24 @@ COPY public.media (id, alt, caption, folder_id, updated_at, created_at, url, thu
 -- Data for Name: ministries; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.ministries (id, slug, leader_name, cover_image_id, sort_order, updated_at, created_at) FROM stdin;
-1	adults	\N	10	1	2026-12-13 06:11:52.657+00	2026-12-13 06:11:52.626+00
-2	youth	\N	8	2	2026-12-13 06:11:52.71+00	2026-12-13 06:11:52.682+00
-3	children	\N	9	3	2026-12-13 06:11:52.756+00	2026-12-13 06:11:52.735+00
-4	women	\N	5	4	2026-12-13 06:11:52.796+00	2026-12-13 06:11:52.776+00
-5	men	\N	7	5	2026-12-13 06:11:52.831+00	2026-12-13 06:11:52.812+00
+COPY public.ministries (id, slug, leader_name, cover_image_id, sort_order, updated_at, created_at, is_operational, custom_href) FROM stdin;
+1	adults	\N	10	1	2026-12-13 06:11:52.657+00	2026-12-13 06:11:52.626+00	t	\N
+2	youth	\N	8	2	2026-12-13 06:11:52.71+00	2026-12-13 06:11:52.682+00	t	\N
+3	children	\N	9	3	2026-12-13 06:11:52.756+00	2026-12-13 06:11:52.735+00	t	\N
+4	women	\N	5	4	2026-12-13 06:11:52.796+00	2026-12-13 06:11:52.776+00	t	\N
+5	men	\N	7	5	2026-12-13 06:11:52.831+00	2026-12-13 06:11:52.812+00	t	\N
+6	adults-ministry	\N	\N	1	2026-12-18 17:21:06.546+00	2026-12-18 17:21:06.429+00	t	
+7	womens-ministry	\N	\N	2	2026-12-18 17:21:06.729+00	2026-12-18 17:21:06.649+00	t	
+8	mens-ministry	\N	\N	3	2026-12-18 17:21:07.012+00	2026-12-18 17:21:06.864+00	t	
+9	youth-ministry	\N	\N	4	2026-12-18 17:21:07.18+00	2026-12-18 17:21:07.098+00	t	
+10	childrens-church	\N	\N	5	2026-12-18 17:21:07.39+00	2026-12-18 17:21:07.283+00	t	
+11	worship-and-music	\N	\N	6	2026-12-18 17:21:07.588+00	2026-12-18 17:21:07.501+00	t	
+12	intercessory-prayer	\N	\N	7	2026-12-18 17:21:07.774+00	2026-12-18 17:21:07.668+00	t	
+13	evangelism-and-missions	\N	\N	8	2026-12-18 17:21:07.956+00	2026-12-18 17:21:07.849+00	t	
+14	ushering-and-hospitality	\N	\N	9	2026-12-18 17:21:08.163+00	2026-12-18 17:21:08.051+00	t	
+15	media-and-communications	\N	\N	10	2026-12-18 17:21:08.364+00	2026-12-18 17:21:08.259+00	t	
+16	bible-school-leadership	\N	\N	11	2026-12-18 17:21:08.603+00	2026-12-18 17:21:08.497+00	t	/bible-school
+17	chaplaincy-and-care	\N	\N	12	2026-12-18 17:21:08.833+00	2026-12-18 17:21:08.694+00	t	
 \.
 
 
@@ -6255,17 +7410,41 @@ COPY public.ministries (id, slug, leader_name, cover_image_id, sort_order, updat
 -- Data for Name: ministries_locales; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.ministries_locales (name, short_summary, description, meeting_schedule, id, _locale, _parent_id) FROM stdin;
-Adults Ministry	Biblical discipleship, home fellowships, and purposeful community across Dodoma and Dar es Salaam.	\N	\N	2	en	1
-Huduma ya Watu Wazima	Uanafunzi wa Kibiblia, ushirika wa nyumbani na jamii yenye kusudi.	\N	\N	3	sw	1
-Youth Ministry	Empowering Tanzanian young adults and university students to lead with bold faith and excellence.	\N	\N	5	en	2
-Huduma ya Vijana	Kuwajenga vijana kuongoza kwa imani, ubunifu na ubora.	\N	\N	6	sw	2
-Children's Church	A joyful, safe Sunday School where children grow in the love and knowledge of Jesus.	\N	\N	8	en	3
-Kanisa la Watoto	Shule ya Jumapili yenye furaha na usalama kwa watoto kumjua Yesu.	\N	\N	9	sw	3
-Women of Faith	Prayer, mentorship, and sisterhood equipping women to thrive in family and leadership.	\N	\N	11	en	4
-Huduma ya Wanawake	Maombi, malezi na umoja wa wanawake katika familia na uongozi.	\N	\N	12	sw	4
-Men of Purpose	Building godly husbands, fathers, and marketplace leaders anchored in Christ.	\N	\N	14	en	5
-Huduma ya Wanaume	Kujenga waume, baba na viongozi wanaomcha Mungu.	\N	\N	15	sw	5
+COPY public.ministries_locales (name, short_summary, description, meeting_schedule, id, _locale, _parent_id, leader_role) FROM stdin;
+Adults Ministry	Biblical discipleship, home fellowships, and purposeful community across Dodoma and Dar es Salaam.	\N	\N	2	en	1	\N
+Huduma ya Watu Wazima	Uanafunzi wa Kibiblia, ushirika wa nyumbani na jamii yenye kusudi.	\N	\N	3	sw	1	\N
+Youth Ministry	Empowering Tanzanian young adults and university students to lead with bold faith and excellence.	\N	\N	5	en	2	\N
+Huduma ya Vijana	Kuwajenga vijana kuongoza kwa imani, ubunifu na ubora.	\N	\N	6	sw	2	\N
+Children's Church	A joyful, safe Sunday School where children grow in the love and knowledge of Jesus.	\N	\N	8	en	3	\N
+Kanisa la Watoto	Shule ya Jumapili yenye furaha na usalama kwa watoto kumjua Yesu.	\N	\N	9	sw	3	\N
+Women of Faith	Prayer, mentorship, and sisterhood equipping women to thrive in family and leadership.	\N	\N	11	en	4	\N
+Huduma ya Wanawake	Maombi, malezi na umoja wa wanawake katika familia na uongozi.	\N	\N	12	sw	4	\N
+Men of Purpose	Building godly husbands, fathers, and marketplace leaders anchored in Christ.	\N	\N	14	en	5	\N
+Huduma ya Wanaume	Kujenga waume, baba na viongozi wanaomcha Mungu.	\N	\N	15	sw	5	\N
+Adults & Main Congregation	Sunday worship, Wednesday and Friday services, home fellowships, and biblical discipleship — the entry point for every adult member.	\N	Wednesday, Friday & Sunday Services	17	en	6	\N
+Watu Wazima & Ushirika Mkuu	Ibada ya Jumapili, Jumatano na Ijumaa, ushirika wa nyumbani na uanafunzi wa Kibiblia kwa kila mtu mzima.	\N	Ibada za Jumatano, Ijumaa na Jumapili	18	sw	6	\N
+Women's Ministry	Encouraging women in faith, family, and enterprise through fellowship, prayer retreats, and practical support for wives and mothers.	\N	Monthly Fellowship & Prayer Retreats	20	en	7	\N
+Huduma ya Wanawake	Kuwatia moyo wanawake katika imani, familia na ujasiriamali kupitia ushirika, maombi na malezi.	\N	Ushirika na Maombi ya Kila Mwezi	21	sw	7	\N
+Men's Ministry	Raising men of integrity who lead their families in the fear of God through fellowship, mentoring, and service projects.	\N	Monthly Fellowship & Mentoring	23	en	8	\N
+Huduma ya Wanaume	Kulea wanaume waadilifu wanaoongoza familia zao katika hofu ya Mungu kupitia ushirika na malezi.	\N	Ushirika na Malezi ya Kila Mwezi	24	sw	8	\N
+Youth Ministry	Winning and grounding young people through vibrant worship, Bible study, talent development, and mentoring for career and calling.	\N	Weekly Youth Gatherings	26	en	9	\N
+Huduma ya Vijana	Kuwavuta na kuwajenga vijana kupitia ibada, mafunzo ya Biblia, vipaji na malezi ya wito na taaluma.	\N	Mikutano ya Vijana Kila Wiki	27	sw	9	\N
+Children's Church (Kids)	A safe, loving, age-appropriate class during Sunday services where children learn the Bible, sing, and meet Jesus so families can worship with peace of mind.	\N	Every Sunday During Main Service	29	en	10	\N
+Kanisa la Watoto	Darasa salama na lenye upendo wakati wa ibada ya Jumapili ambapo watoto hujifunza Biblia, huimba na kumjua Yesu.	\N	Kila Jumapili Wakati wa Ibada Kuu	30	sw	10	\N
+Worship & Music	Leading the congregation into God’s presence through praise and worship in English and Kiswahili across choir, instruments, and sanctuary audio.	\N	Weekly Rehearsals & All Services	32	en	11	\N
+Kusifu na Kuabudu	Kuongoza kusanyiko mbele za Mungu kwa sifa na kuabudu kwa Kiingereza na Kiswahili kupitia kwaya na vyombo.	\N	Mazoezi ya Kila Wiki & Ibada Zote	33	sw	11	\N
+Intercessory & Prayer	Standing in the gap for the church, families, and the nation; receives and prays faithfully over every prayer request submitted through the website.	\N	Daily & Weekly Prayer Watches	35	en	12	\N
+Waombaji na Maombezi	Kusimama katika pengo kwa ajili ya kanisa, familia na taifa; kupokea na kuombea kila ombi la maombi.	\N	Zamu za Maombi za Kila Wiki	36	sw	12	\N
+Evangelism & Missions	Personal evangelism, community outreach, and the planting of new branches across Tanzania (Dar es Salaam, and Mbeya, Arusha, and Mwanza by 2027).	\N	Outreach Campaigns & Missions	38	en	13	\N
+Uinjilisti na Umisheni	Uinjilisti binafsi, mikutano ya nje na upandaji wa matawi mapya kote Tanzania.	\N	Kampeni za Uinjilisti na Umisheni	39	sw	13	\N
+Ushering & Hospitality	The first smile a visitor meets — welcoming guests, seating, maintaining order during services, and warm follow-up of first-time visitors.	\N	All Weekly Worship Services	41	en	14	\N
+Wahudumu na Ukarimu	Tabasamu la kwanza kwa mgeni — kupokea wageni, mpangilio wa ibada na ufuatiliaji wa wageni wapya.	\N	Ibada Zote za Wiki	42	sw	14	\N
+Media & Communications	Operating the YouTube livestream, 24/7 Success Online Radio, photography, sermon archiving, social media, and church website.	\N	All Services & Digital Broadcasts	44	en	15	\N
+Habari na Mawasiliano (Media)	Kuendesha matangazo ya YouTube, Success Online Radio 24/7, picha, kumbukumbu za mahubiri na tovuti.	\N	Ibada Zote & Matangazo ya Kidijitali	45	sw	15	\N
+Bible School & Leadership Development	Success Bible Institute (SBI) — tuition-free Certificate and Diploma in Christian Theology training pastors and lay ministers in class or online.	\N	Modular Intakes (In-Class & Online)	47	en	16	\N
+Chuo cha Biblia & Uongozi (SBI)	Success Bible Institute — mafunzo ya Cheti na Stashahada ya Theolojia bila ada kwa wachungaji na watenda kazi.	\N	Mihula ya Masomo (Darasani & Mtandaoni)	48	sw	16	\N
+Chaplaincy & Pastoral Care	Compassionate visitation of the sick, family counselling, weddings, and pastoral care during life’s milestones and difficult seasons.	\N	Ongoing Pastoral Visitation	50	en	17	\N
+Huduma ya Kichungaji na Faraja	Kutembelea wagonjwa, ushauri wa familia, ndoa na huduma ya faraja katika jamii.	\N	Huduma Endelevu ya Kichungaji	51	sw	17	\N
 \.
 
 
@@ -6441,7 +7620,7 @@ COPY public.payload_locked_documents_rels (id, "order", parent_id, path, pages_i
 --
 
 COPY public.payload_migrations (id, name, batch, updated_at, created_at) FROM stdin;
-1	dev	-1	2026-12-14 06:24:32.798+00	2026-12-13 00:29:16.875+00
+1	dev	-1	2026-12-18 17:28:39.179+00	2026-12-13 00:29:16.875+00
 \.
 
 
@@ -6487,7 +7666,6 @@ COPY public.payload_preferences (id, key, value, updated_at, created_at) FROM st
 4	collection-giving-records	{"editViewType": "default"}	2026-12-13 20:40:54.984+00	2026-12-13 04:05:38.976+00
 42	collection-giving-records-1	{"fields": {"_index-2": {"activeTab": 1}}}	2026-12-13 20:48:41.378+00	2026-12-13 20:48:41.38+00
 23	collection-prayer-requests	{"editViewType": "default"}	2026-12-13 20:48:52.108+00	2026-12-13 19:50:50.85+00
-39	collection-church-branches-3	{"fields": {"_index-3": {"activeTab": 1}}}	2026-12-13 20:49:06.137+00	2026-12-13 20:29:13.145+00
 41	collection-users	{"limit": 10, "editViewType": "default"}	2026-12-13 21:21:13.283+00	2026-12-13 20:31:06.247+00
 9	nav	{"open": true, "groups": {"Globals": {"open": true}, "Collections": {"open": false}, "Church Content": {"open": false}, "Media & Ministry": {"open": false}, "Community & Giving": {"open": false}}}	2026-12-13 21:21:42.913+00	2026-12-13 04:07:52.682+00
 11	collection-pages	{"limit": 10, "editViewType": "live-preview"}	2026-12-13 21:21:53.832+00	2026-12-13 04:08:14.384+00
@@ -6537,7 +7715,6 @@ COPY public.payload_preferences_rels (id, "order", parent_id, path, users_id) FR
 122	\N	4	user	1
 123	\N	42	user	1
 124	\N	23	user	1
-125	\N	39	user	1
 140	\N	41	user	1
 146	\N	9	user	1
 147	\N	9	user	1
@@ -6607,7 +7784,7 @@ COPY public.prayer_requests (id, full_name, contact_info, request, is_confidenti
 --
 
 COPY public.radio_settings (id, station_name, stream_url, online_radio_box_url, is_live, android_app_url, ios_app_url, updated_at, created_at) FROM stdin;
-1	Success Online Radio		https://onlineradiobox.com/tz/success/	t	\N	\N	2026-12-14 06:24:02.789+00	2026-12-13 06:11:52.367+00
+1	Success Online Radio		https://onlineradiobox.com/tz/success/	t	https://play.google.com/store/apps/details?id=com.finallevel.radiobox	https://apps.apple.com/app/online-radio-box-player/id1101437391	2026-12-18 17:21:06.228+00	2026-12-13 06:11:52.367+00
 \.
 
 
@@ -6615,8 +7792,9 @@ COPY public.radio_settings (id, station_name, stream_url, online_radio_box_url, 
 -- Data for Name: radio_settings_locales; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.radio_settings_locales (tagline, id, _locale, _parent_id) FROM stdin;
-24/7 Gospel Radio of Success of Christ Ministries — Streaming Worldwide from Dodoma	3	en	1
+COPY public.radio_settings_locales (tagline, id, _locale, _parent_id, description) FROM stdin;
+The Word and worship, 24/7 — Success of Christ Ministries	5	en	1	Success Radio is the gospel internet station of Success of Christ Ministries, streaming worldwide day and night: gospel music, teachings and prayer, in Kiswahili and English. Listen here on this page, on the OnlineRadioBox website, or on the free OnlineRadioBox mobile app — wherever you are in the world.
+Neno na ibada, saa 24/7 — Success of Christ Ministries	6	sw	1	Success Radio ni kituo cha redio ya injili mtandaoni cha Success of Christ Ministries, kinachorusha matangazo duniani kote mchana na usiku: muziki wa injili, mafundisho na maombi kwa Kiswahili na Kiingereza. Sikiliza hapa, kwenye OnlineRadioBox, au kupitia programu ya simu ya OnlineRadioBox.
 \.
 
 
@@ -6636,9 +7814,12 @@ COPY public.radio_settings_program_schedule (_order, _parent_id, id, day, time_r
 --
 
 COPY public.radio_settings_program_schedule_locales (program_name, id, _locale, _parent_id) FROM stdin;
-Morning Glory & Prayer	7	en	6b1f8b8218a5d20c1a869194
-Word of Faith Midday Teaching	8	en	6b1f8b8218a5d20c1a869195
-Sunday Live Worship Broadcast	9	en	6b1f8b8218a5d20c1a869196
+Morning Glory & Prayer	13	en	6b1f8b8218a5d20c1a869194
+Morning Glory & Prayer	14	sw	6b1f8b8218a5d20c1a869194
+Word of Faith Midday Teaching	15	en	6b1f8b8218a5d20c1a869195
+Word of Faith Midday Teaching	16	sw	6b1f8b8218a5d20c1a869195
+Sunday Live Worship Broadcast	17	en	6b1f8b8218a5d20c1a869196
+Sunday Live Worship Broadcast	18	sw	6b1f8b8218a5d20c1a869196
 \.
 
 
@@ -6703,9 +7884,22 @@ COPY public.search_rels (id, "order", parent_id, path, posts_id) FROM stdin;
 -- Data for Name: sermons; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.sermons (id, slug, youtube_video_id, speaker, preached_date, scripture_reference, series, language, notes_pdf_id, audio_url, featured, updated_at, created_at) FROM stdin;
-1	all-things-are-possible-by-faith	dQw4w9WgXcQ	Rev. Dr. Sako Mayrick	2026-12-10 06:11:52.845+00	Luke 9:23 · Mark 9:23	\N	bilingual	\N	\N	t	2026-12-13 06:11:52.884+00	2026-12-13 06:11:52.86+00
-2	building-a-godly-family	M7lc1UVf-VE	Rev. Dr. Sako Mayrick	2026-12-03 06:11:52.845+00	Joshua 24:15	\N	bilingual	\N	\N	f	2026-12-13 06:11:52.921+00	2026-12-13 06:11:52.902+00
+COPY public.sermons (id, slug, youtube_video_id, speaker, preached_date, scripture_reference, series, language, notes_pdf_id, audio_url, featured, updated_at, created_at, thumbnail_banner_id) FROM stdin;
+3	shilingi-iliyopotea-3ofdxk	3oFDxKuqlqI	Rev. Dr. Sako Mayrick	2026-12-14 11:09:51+00	Mwanzo 8:22,Yohana 1:12,Luka 15:1-23 na 1John 1:7	\N	sw	\N	\N	t	2026-12-18 17:21:11.502+00	2026-12-18 17:21:11.496+00	\N
+4	ninafunga-2026-vizuri-naingia-2027-kwa-nguvu-jsroul	jsroUL_UwHY	Rev. Dr. Sako Mayrick	2026-12-14 05:28:50+00	ISAYA 43:18-19 · YEREMIA 29:11 · ZABURI 90:12 · WAFILIPI 3:13-14	\N	sw	\N	\N	t	2026-12-18 17:21:11.668+00	2026-12-18 17:21:11.667+00	\N
+5	the-lost-coin-rxykix	rxyKIXbqlYM	Rev. Dr. Sako Mayrick	2026-12-13 14:55:39+00	Luke 15:1-7 1John 1:7 ,Luke 15:8-10	\N	en	\N	\N	t	2026-12-18 17:21:11.777+00	2026-12-18 17:21:11.776+00	\N
+6	damu-ya-yesu-inaponya-moyo-uliovunjika-xbsvmz	xBSVMZvemzM	Rev. Dr. Sako Mayrick	2026-12-12 04:50:52+00	Zaburi 147:3,Ufunuo 12:11,Isaya 61:1-3 na Yohana 14:27	\N	sw	\N	\N	f	2026-12-18 17:21:11.933+00	2026-12-18 17:21:11.932+00	\N
+7	damu-ya-yesu-inalinda-familia-ndoa-na-watoto-v5xdt5	V5xDT5ZGsWc	Rev. Dr. Sako Mayrick	2026-12-10 05:05:09+00	KUTOKA 12:13 · YOSHUA 24:15 · ISAYA 54:13 · ZABURI 91:10 - 11	\N	sw	\N	\N	f	2026-12-18 17:21:12.034+00	2026-12-18 17:21:12.033+00	\N
+8	kushinda-dhambi-gluet-	GluET-s1GrY	Rev. Dr. Sako Mayrick	2026-12-07 04:59:14+00	Yakobo 4:7 ,Waebrania 12:4 na 1Yohana 1:7	\N	sw	\N	\N	f	2026-12-18 17:21:12.129+00	2026-12-18 17:21:12.129+00	\N
+9	ufalme-wa-mungu-1-9b4jef	9B4jEfGSoiU	Rev. Dr. Sako Mayrick	2026-12-06 17:34:34+00	Mathayo 6: 33 · Wakolosai 1:13	\N	sw	\N	\N	f	2026-12-18 17:21:12.196+00	2026-12-18 17:21:12.195+00	\N
+10	the-kingdom-of-god-ebfsxn	EbfsXNV--Xo	Rev. Dr. Sako Mayrick	2026-12-06 13:43:54+00	Matthew 6:33,Colosains 1:13 ,Romans 14:17 And John 3:3	\N	en	\N	\N	f	2026-12-18 17:21:12.248+00	2026-12-18 17:21:12.248+00	\N
+11	naomba-roho-ya-hekima-na-maarifa-na-ubora-nitawale-et-nkb	ET-nKbYQV-U	Rev. Dr. Sako Mayrick	2026-12-03 04:29:48+00	Danieli 12:3,1Wakorintho 1:30 na Mithali 9:10	\N	sw	\N	\N	f	2026-12-18 17:21:12.318+00	2026-12-18 17:21:12.317+00	\N
+12	sitainama-kwa-adui-pc9uqs	pC9uqsnr1EE	Rev. Dr. Sako Mayrick	2026-12-02 04:32:54+00	Danieli 3:17-18,Ayubu 1:21	\N	sw	\N	\N	f	2026-12-18 17:21:12.375+00	2026-12-18 17:21:12.374+00	\N
+13	vita-ni-vya-bwana-ppxgaa	pPxgAacVMps	Rev. Dr. Sako Mayrick	2026-12-01 05:56:54+00	1Samweli 17:47,Kutoka 14:13-14 na Zaburi 35:1	\N	sw	\N	\N	f	2026-12-18 17:21:12.433+00	2026-12-18 17:21:12.433+00	\N
+14	siri-za-ustawi-nfwtio	NFwtiox1DCg	Rev. Dr. Sako Mayrick	2026-11-30 02:40:55+00	3Yohana 1:2,Kumb.Torati 8:18,Kutoka 23:25-26	\N	sw	\N	\N	f	2026-12-18 17:21:12.502+00	2026-12-18 17:21:12.501+00	\N
+15	mysteries-of-prosperity-am6inu	am6INUMEc2M	Rev. Dr. Sako Mayrick	2026-11-29 11:43:15+00	3John 1:2, Deutronomy 8:18, Exodus 23:25 -26	\N	en	\N	\N	f	2026-12-18 17:21:12.571+00	2026-12-18 17:21:12.567+00	\N
+16	ustawi-katika-nyakati-ngumu-aaddmb	aaDDmb299zI	Rev. Dr. Sako Mayrick	2026-11-22 20:18:04+00	Yoshua 1:8-9,3Yohana 1:2, M.Nyakati  4:9-10 na marko 11:23	\N	sw	\N	\N	f	2026-12-18 17:21:12.641+00	2026-12-18 17:21:12.64+00	\N
+17	prosperity-in-hard-times-rgyad9	rgyAd9bRBVM	Rev. Dr. Sako Mayrick	2026-11-22 14:14:21+00	3John 1:2 ,Deuteronomy 8:18 , Joshua 1:8-9 ,Mark 11:23 And 1Chronicles 4:9-10	\N	en	\N	\N	f	2026-12-18 17:21:12.75+00	2026-12-18 17:21:12.747+00	\N
 \.
 
 
@@ -6714,10 +7908,21 @@ COPY public.sermons (id, slug, youtube_video_id, speaker, preached_date, scriptu
 --
 
 COPY public.sermons_locales (title, summary, id, _locale, _parent_id) FROM stdin;
-All Things Are Possible by Faith	A foundational teaching by Rev. Dr. Sako Mayrick on stepping out in bold faith for spiritual, financial, and physical breakthrough.	2	en	1
-Yote Yanawezekana kwa Imani	Fundisho la msingi la Rev. Dr. Sako Mayrick kuhusu kutembea katika imani thabiti kwa mafanikio ya kiroho, kifedha na kiafya.	3	sw	1
-Building a Christ-Centered Family	Practical biblical principles for strong marriages, parenting, and peace at home.	5	en	2
-Kujenga Familia Inayomcha Kristo	Misingi ya Kibiblia kwa ndoa imara, malezi bora na amani nyumbani.	6	sw	2
+SHILINGI ILIYOPOTEA	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: Mwanzo 8:22,Yohana 1:12,Luka 15:1-23 na 1John 1:7.	7	en	3
+NINAFUNGA 2026 VIZURI NAINGIA 2027 KWA NGUVU	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: ISAYA 43:18-19 · YEREMIA 29:11 · ZABURI 90:12 · WAFILIPI 3:13-14.	8	en	4
+THE LOST COIN	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: Luke 15:1-7 1John 1:7 ,Luke 15:8-10.	9	en	5
+Damu ya Yesu inaponya Moyo uliovunjika	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: Zaburi 147:3,Ufunuo 12:11,Isaya 61:1-3 na Yohana 14:27.	10	en	6
+DAMU YA YESU INALINDA FAMILIA, NDOA NA WATOTO.	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: KUTOKA 12:13 · YOSHUA 24:15 · ISAYA 54:13 · ZABURI 91:10 - 11.	11	en	7
+Kushinda Dhambi	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: Yakobo 4:7 ,Waebrania 12:4 na 1Yohana 1:7.	12	en	8
+UFALME WA MUNGU -1	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: Mathayo 6: 33 · Wakolosai 1:13.	13	en	9
+The Kingdom of God	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: Matthew 6:33,Colosains 1:13 ,Romans 14:17 And John 3:3.	14	en	10
+Naomba Roho ya Hekima na Maarifa na Ubora Nitawale	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: Danieli 12:3,1Wakorintho 1:30 na Mithali 9:10.	15	en	11
+Sitainama kwa Adui	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: Danieli 3:17-18,Ayubu 1:21.	16	en	12
+Vita ni vya Bwana	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: 1Samweli 17:47,Kutoka 14:13-14 na Zaburi 35:1.	17	en	13
+Siri  za Ustawi	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: 3Yohana 1:2,Kumb.Torati 8:18,Kutoka 23:25-26.	18	en	14
+Mysteries Of Prosperity	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: 3John 1:2, Deutronomy 8:18, Exodus 23:25 -26.	19	en	15
+Ustawi Katika Nyakati Ngumu	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: Yoshua 1:8-9,3Yohana 1:2, M.Nyakati  4:9-10 na marko 11:23.	20	en	16
+Prosperity in hard Times	Message by Rev. Dr. Sako Mayrick — Success of Christ Church (Success Chapel). Key Scriptures: 3John 1:2 ,Deuteronomy 8:18 , Joshua 1:8-9 ,Mark 11:23 And 1Chronicles 4:9-10.	21	en	17
 \.
 
 
@@ -6726,10 +7931,21 @@ Kujenga Familia Inayomcha Kristo	Misingi ya Kibiblia kwa ndoa imara, malezi bora
 --
 
 COPY public.sermons_topics ("order", parent_id, value, id) FROM stdin;
-1	1	faith	3
-2	1	prayer	4
-1	2	family	7
-2	2	leadership	8
+1	3	faith	9
+1	4	faith	10
+1	5	faith	11
+1	6	faith	12
+1	7	faith	13
+1	8	faith	14
+1	9	faith	15
+1	10	faith	16
+1	11	faith	17
+1	12	faith	18
+1	13	faith	19
+1	14	faith	20
+1	15	faith	21
+1	16	faith	22
+1	17	faith	23
 \.
 
 
@@ -6755,10 +7971,10 @@ COPY public.testimonies_locales (title, story, id, _locale, _parent_id) FROM std
 
 COPY public.users (id, name, role, phone, updated_at, created_at, email, reset_password_token, reset_password_expiration, salt, hash, reset_password_requested_at, login_attempts, lock_until) FROM stdin;
 2	Demo Author	author	\N	2026-12-13 04:09:59.669+00	2026-12-13 04:09:59.669+00	demo-author@example.com	\N	\N	c8a46db82df1d4215efbfe5306d30c3c09a14a645c21b1ca641e256908ef1179	pbkdf2-sha256-v1:45112982e2825bafc63d836adb31c34915e74ab55c4bfb94ae275536fff3abbe	\N	0	\N
-3	Rev. Dr. Sako Mayrick (Admin)	admin	+255 754 000 100	2026-12-13 06:11:48.74+00	2026-12-13 06:11:48.737+00	admin@successchapel.or.tz	\N	\N	64274a00104a35e908156711ca52b48c6e50fbd73046512b9b09f5068c8c17c9	pbkdf2-sha256-v1:7f5366ff47141c1e9c1cd79cb04cb66bfc32ebd4beaa06a16b8a3b9c43842fad	\N	0	\N
 1	Renatus Bernardo	admin	0747003357	2026-12-13 04:05:18.58+00	2026-12-13 04:05:18.577+00	info@wolinet.com	\N	\N	b2ee2ad2cea5e510db0fab8da0107b3fcd590e15fdfe87fc47d90b8ec27a5cc3	pbkdf2-sha256-v1:0b1ee82b7922ec438038e9daf3397e4653ece53b5148f9a4e9a4e402f03d7402	\N	0	\N
-5	Ministry Content Author	author	+255 754 000 102	2026-12-14 06:24:02.415+00	2026-12-14 06:24:02.413+00	author@successchapel.or.tz	\N	\N	41374ac90c6a2bcded185f3c2870f05454573de7102f079c39d9e09c3eac56b8	pbkdf2-sha256-v1:be9fd6a1dc28f4cfab4bbdd28ca31230c33015913e708268d59011383e0498ed	\N	0	\N
-4	Church Media Editor	editor	+255 754 000 101	2026-12-13 06:11:49.221+00	2026-12-13 06:11:49.22+00	media@successchapel.or.tz	\N	\N	583aac670f72462356b4d880f4affd8f38b9d9508d1237505e25ce9c79759356	pbkdf2-sha256-v1:2fbe0b0d241a5251110289e29eafd7e345603b942676b7ebd3a7cd5b34515d0b	\N	0	\N
+5	Ministry Content Author	author		2026-12-18 17:20:04.506+00	2026-12-14 06:24:02.413+00	author@successchapel.or.tz	\N	\N	41374ac90c6a2bcded185f3c2870f05454573de7102f079c39d9e09c3eac56b8	pbkdf2-sha256-v1:be9fd6a1dc28f4cfab4bbdd28ca31230c33015913e708268d59011383e0498ed	\N	0	\N
+4	Church Media Editor	editor		2026-12-18 17:20:04.815+00	2026-12-13 06:11:49.22+00	media@successchapel.or.tz	\N	\N	583aac670f72462356b4d880f4affd8f38b9d9508d1237505e25ce9c79759356	pbkdf2-sha256-v1:2fbe0b0d241a5251110289e29eafd7e345603b942676b7ebd3a7cd5b34515d0b	\N	0	\N
+3	Rev. Dr. Sako Mayrick (Admin)	admin	+255 758 531 973	2026-12-18 17:20:05.315+00	2026-12-13 06:11:48.737+00	admin@successchapel.or.tz	\N	\N	64274a00104a35e908156711ca52b48c6e50fbd73046512b9b09f5068c8c17c9	pbkdf2-sha256-v1:7f5366ff47141c1e9c1cd79cb04cb66bfc32ebd4beaa06a16b8a3b9c43842fad	\N	0	\N
 \.
 
 
@@ -6882,6 +8098,62 @@ SELECT pg_catalog.setval('public.announcements_locales_id_seq', 1, false);
 
 
 --
+-- Name: bible_institute_application_steps_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.bible_institute_application_steps_locales_id_seq', 15, true);
+
+
+--
+-- Name: bible_institute_documents_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.bible_institute_documents_locales_id_seq', 9, true);
+
+
+--
+-- Name: bible_institute_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.bible_institute_id_seq', 1, true);
+
+
+--
+-- Name: bible_institute_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.bible_institute_locales_id_seq', 3, true);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses_loc_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.bible_institute_programmes_curriculum_groups_courses_loc_id_seq', 42, true);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.bible_institute_programmes_curriculum_groups_locales_id_seq', 9, true);
+
+
+--
+-- Name: bible_institute_programmes_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.bible_institute_programmes_locales_id_seq', 6, true);
+
+
+--
+-- Name: bible_institute_study_modes_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.bible_institute_study_modes_locales_id_seq', 6, true);
+
+
+--
 -- Name: categories_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
@@ -6892,28 +8164,49 @@ SELECT pg_catalog.setval('public.categories_id_seq', 6, true);
 -- Name: church_branches_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_branches_id_seq', 3, true);
+SELECT pg_catalog.setval('public.church_branches_id_seq', 6, true);
 
 
 --
 -- Name: church_branches_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_branches_locales_id_seq', 17, true);
+SELECT pg_catalog.setval('public.church_branches_locales_id_seq', 34, true);
 
 
 --
 -- Name: church_branches_service_times_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_branches_service_times_locales_id_seq', 18, true);
+SELECT pg_catalog.setval('public.church_branches_service_times_locales_id_seq', 30, true);
+
+
+--
+-- Name: church_settings_core_values_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.church_settings_core_values_locales_id_seq', 12, true);
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.church_settings_giving_config_ways_to_give_locales_id_seq', 6, true);
 
 
 --
 -- Name: church_settings_giving_projects_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_settings_giving_projects_locales_id_seq', 30, true);
+SELECT pg_catalog.setval('public.church_settings_giving_projects_locales_id_seq', 51, true);
+
+
+--
+-- Name: church_settings_hero_slides_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.church_settings_hero_slides_locales_id_seq', 6, true);
 
 
 --
@@ -6927,28 +8220,35 @@ SELECT pg_catalog.setval('public.church_settings_id_seq', 1, true);
 -- Name: church_settings_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_settings_locales_id_seq', 19, true);
+SELECT pg_catalog.setval('public.church_settings_locales_id_seq', 27, true);
 
 
 --
 -- Name: church_settings_ministry_objectives_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_settings_ministry_objectives_locales_id_seq', 70, true);
+SELECT pg_catalog.setval('public.church_settings_ministry_objectives_locales_id_seq', 116, true);
+
+
+--
+-- Name: church_settings_next_steps_tiles_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.church_settings_next_steps_tiles_locales_id_seq', 6, true);
 
 
 --
 -- Name: church_settings_pillars_of_faith_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_settings_pillars_of_faith_locales_id_seq', 120, true);
+SELECT pg_catalog.setval('public.church_settings_pillars_of_faith_locales_id_seq', 204, true);
 
 
 --
 -- Name: church_settings_statement_of_faith_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.church_settings_statement_of_faith_locales_id_seq', 40, true);
+SELECT pg_catalog.setval('public.church_settings_statement_of_faith_locales_id_seq', 77, true);
 
 
 --
@@ -7102,21 +8402,21 @@ SELECT pg_catalog.setval('public.header_rels_id_seq', 1, true);
 -- Name: media_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.media_id_seq', 11, true);
+SELECT pg_catalog.setval('public.media_id_seq', 13, true);
 
 
 --
 -- Name: ministries_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.ministries_id_seq', 5, true);
+SELECT pg_catalog.setval('public.ministries_id_seq', 17, true);
 
 
 --
 -- Name: ministries_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.ministries_locales_id_seq', 15, true);
+SELECT pg_catalog.setval('public.ministries_locales_id_seq', 51, true);
 
 
 --
@@ -7242,14 +8542,14 @@ SELECT pg_catalog.setval('public.radio_settings_id_seq', 1, true);
 -- Name: radio_settings_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.radio_settings_locales_id_seq', 3, true);
+SELECT pg_catalog.setval('public.radio_settings_locales_id_seq', 6, true);
 
 
 --
 -- Name: radio_settings_program_schedule_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.radio_settings_program_schedule_locales_id_seq', 9, true);
+SELECT pg_catalog.setval('public.radio_settings_program_schedule_locales_id_seq', 18, true);
 
 
 --
@@ -7291,21 +8591,21 @@ SELECT pg_catalog.setval('public.search_rels_id_seq', 6, true);
 -- Name: sermons_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.sermons_id_seq', 2, true);
+SELECT pg_catalog.setval('public.sermons_id_seq', 17, true);
 
 
 --
 -- Name: sermons_locales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.sermons_locales_id_seq', 6, true);
+SELECT pg_catalog.setval('public.sermons_locales_id_seq', 21, true);
 
 
 --
 -- Name: sermons_topics_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.sermons_topics_id_seq', 8, true);
+SELECT pg_catalog.setval('public.sermons_topics_id_seq', 23, true);
 
 
 --
@@ -7466,6 +8766,118 @@ ALTER TABLE ONLY public.announcements
 
 
 --
+-- Name: bible_institute_application_steps_locales bible_institute_application_steps_locales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_application_steps_locales
+    ADD CONSTRAINT bible_institute_application_steps_locales_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_application_steps bible_institute_application_steps_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_application_steps
+    ADD CONSTRAINT bible_institute_application_steps_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_documents_locales bible_institute_documents_locales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_documents_locales
+    ADD CONSTRAINT bible_institute_documents_locales_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_documents bible_institute_documents_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_documents
+    ADD CONSTRAINT bible_institute_documents_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_locales bible_institute_locales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_locales
+    ADD CONSTRAINT bible_institute_locales_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute bible_institute_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute
+    ADD CONSTRAINT bible_institute_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses_locales bible_institute_programmes_curriculum_groups_courses_local_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_curriculum_groups_courses_locales
+    ADD CONSTRAINT bible_institute_programmes_curriculum_groups_courses_local_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses bible_institute_programmes_curriculum_groups_courses_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_curriculum_groups_courses
+    ADD CONSTRAINT bible_institute_programmes_curriculum_groups_courses_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_locales bible_institute_programmes_curriculum_groups_locales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_curriculum_groups_locales
+    ADD CONSTRAINT bible_institute_programmes_curriculum_groups_locales_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups bible_institute_programmes_curriculum_groups_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_curriculum_groups
+    ADD CONSTRAINT bible_institute_programmes_curriculum_groups_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_programmes_locales bible_institute_programmes_locales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_locales
+    ADD CONSTRAINT bible_institute_programmes_locales_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_programmes bible_institute_programmes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes
+    ADD CONSTRAINT bible_institute_programmes_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_study_modes_locales bible_institute_study_modes_locales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_study_modes_locales
+    ADD CONSTRAINT bible_institute_study_modes_locales_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: bible_institute_study_modes bible_institute_study_modes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_study_modes
+    ADD CONSTRAINT bible_institute_study_modes_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: categories_breadcrumbs categories_breadcrumbs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -7514,6 +8926,38 @@ ALTER TABLE ONLY public.church_branches_service_times
 
 
 --
+-- Name: church_settings_core_values_locales church_settings_core_values_locales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_core_values_locales
+    ADD CONSTRAINT church_settings_core_values_locales_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: church_settings_core_values church_settings_core_values_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_core_values
+    ADD CONSTRAINT church_settings_core_values_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give_locales church_settings_giving_config_ways_to_give_locales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_giving_config_ways_to_give_locales
+    ADD CONSTRAINT church_settings_giving_config_ways_to_give_locales_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give church_settings_giving_config_ways_to_give_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_giving_config_ways_to_give
+    ADD CONSTRAINT church_settings_giving_config_ways_to_give_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: church_settings_giving_projects_locales church_settings_giving_projects_locales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -7527,6 +8971,22 @@ ALTER TABLE ONLY public.church_settings_giving_projects_locales
 
 ALTER TABLE ONLY public.church_settings_giving_projects
     ADD CONSTRAINT church_settings_giving_projects_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: church_settings_hero_slides_locales church_settings_hero_slides_locales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_hero_slides_locales
+    ADD CONSTRAINT church_settings_hero_slides_locales_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: church_settings_hero_slides church_settings_hero_slides_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_hero_slides
+    ADD CONSTRAINT church_settings_hero_slides_pkey PRIMARY KEY (id);
 
 
 --
@@ -7551,6 +9011,22 @@ ALTER TABLE ONLY public.church_settings_ministry_objectives_locales
 
 ALTER TABLE ONLY public.church_settings_ministry_objectives
     ADD CONSTRAINT church_settings_ministry_objectives_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: church_settings_next_steps_tiles_locales church_settings_next_steps_tiles_locales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_next_steps_tiles_locales
+    ADD CONSTRAINT church_settings_next_steps_tiles_locales_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: church_settings_next_steps_tiles church_settings_next_steps_tiles_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_next_steps_tiles
+    ADD CONSTRAINT church_settings_next_steps_tiles_pkey PRIMARY KEY (id);
 
 
 --
@@ -8746,6 +10222,195 @@ CREATE INDEX announcements_updated_at_idx ON public.announcements USING btree (u
 
 
 --
+-- Name: bible_institute_application_steps_locales_locale_parent_id_u; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX bible_institute_application_steps_locales_locale_parent_id_u ON public.bible_institute_application_steps_locales USING btree (_locale, _parent_id);
+
+
+--
+-- Name: bible_institute_application_steps_locales_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_application_steps_locales_parent_id_idx ON public.bible_institute_application_steps_locales USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_application_steps_order_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_application_steps_order_idx ON public.bible_institute_application_steps USING btree (_order);
+
+
+--
+-- Name: bible_institute_application_steps_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_application_steps_parent_id_idx ON public.bible_institute_application_steps USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_documents_file_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_documents_file_idx ON public.bible_institute_documents USING btree (file_id);
+
+
+--
+-- Name: bible_institute_documents_locales_locale_parent_id_unique; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX bible_institute_documents_locales_locale_parent_id_unique ON public.bible_institute_documents_locales USING btree (_locale, _parent_id);
+
+
+--
+-- Name: bible_institute_documents_locales_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_documents_locales_parent_id_idx ON public.bible_institute_documents_locales USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_documents_order_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_documents_order_idx ON public.bible_institute_documents USING btree (_order);
+
+
+--
+-- Name: bible_institute_documents_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_documents_parent_id_idx ON public.bible_institute_documents USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_locales_locale_parent_id_unique; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX bible_institute_locales_locale_parent_id_unique ON public.bible_institute_locales USING btree (_locale, _parent_id);
+
+
+--
+-- Name: bible_institute_locales_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_locales_parent_id_idx ON public.bible_institute_locales USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_cours_974ea4a4_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_programmes_curriculum_groups_cours_974ea4a4_idx ON public.bible_institute_programmes_curriculum_groups_courses USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses_loc_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_programmes_curriculum_groups_courses_loc_idx ON public.bible_institute_programmes_curriculum_groups_courses_locales USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses_local_1; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX bible_institute_programmes_curriculum_groups_courses_local_1 ON public.bible_institute_programmes_curriculum_groups_courses_locales USING btree (_locale, _parent_id);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses_order_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_programmes_curriculum_groups_courses_order_idx ON public.bible_institute_programmes_curriculum_groups_courses USING btree (_order);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_locales_locale_; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX bible_institute_programmes_curriculum_groups_locales_locale_ ON public.bible_institute_programmes_curriculum_groups_locales USING btree (_locale, _parent_id);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_locales_par_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_programmes_curriculum_groups_locales_par_idx ON public.bible_institute_programmes_curriculum_groups_locales USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_order_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_programmes_curriculum_groups_order_idx ON public.bible_institute_programmes_curriculum_groups USING btree (_order);
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_programmes_curriculum_groups_parent_id_idx ON public.bible_institute_programmes_curriculum_groups USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_programmes_locales_locale_parent_id_unique; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX bible_institute_programmes_locales_locale_parent_id_unique ON public.bible_institute_programmes_locales USING btree (_locale, _parent_id);
+
+
+--
+-- Name: bible_institute_programmes_locales_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_programmes_locales_parent_id_idx ON public.bible_institute_programmes_locales USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_programmes_order_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_programmes_order_idx ON public.bible_institute_programmes USING btree (_order);
+
+
+--
+-- Name: bible_institute_programmes_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_programmes_parent_id_idx ON public.bible_institute_programmes USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_study_modes_locales_locale_parent_id_unique; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX bible_institute_study_modes_locales_locale_parent_id_unique ON public.bible_institute_study_modes_locales USING btree (_locale, _parent_id);
+
+
+--
+-- Name: bible_institute_study_modes_locales_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_study_modes_locales_parent_id_idx ON public.bible_institute_study_modes_locales USING btree (_parent_id);
+
+
+--
+-- Name: bible_institute_study_modes_order_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_study_modes_order_idx ON public.bible_institute_study_modes USING btree (_order);
+
+
+--
+-- Name: bible_institute_study_modes_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX bible_institute_study_modes_parent_id_idx ON public.bible_institute_study_modes USING btree (_parent_id);
+
+
+--
 -- Name: categories_breadcrumbs_doc_idx; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -8872,6 +10537,62 @@ CREATE INDEX church_branches_updated_at_idx ON public.church_branches USING btre
 
 
 --
+-- Name: church_settings_core_values_locales_locale_parent_id_unique; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX church_settings_core_values_locales_locale_parent_id_unique ON public.church_settings_core_values_locales USING btree (_locale, _parent_id);
+
+
+--
+-- Name: church_settings_core_values_locales_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_core_values_locales_parent_id_idx ON public.church_settings_core_values_locales USING btree (_parent_id);
+
+
+--
+-- Name: church_settings_core_values_order_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_core_values_order_idx ON public.church_settings_core_values USING btree (_order);
+
+
+--
+-- Name: church_settings_core_values_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_core_values_parent_id_idx ON public.church_settings_core_values USING btree (_parent_id);
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give_locales_locale_pa; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX church_settings_giving_config_ways_to_give_locales_locale_pa ON public.church_settings_giving_config_ways_to_give_locales USING btree (_locale, _parent_id);
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give_locales_paren_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_giving_config_ways_to_give_locales_paren_idx ON public.church_settings_giving_config_ways_to_give_locales USING btree (_parent_id);
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give_order_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_giving_config_ways_to_give_order_idx ON public.church_settings_giving_config_ways_to_give USING btree (_order);
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_giving_config_ways_to_give_parent_id_idx ON public.church_settings_giving_config_ways_to_give USING btree (_parent_id);
+
+
+--
 -- Name: church_settings_giving_projects_locales_locale_parent_id_uni; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -8897,6 +10618,41 @@ CREATE INDEX church_settings_giving_projects_order_idx ON public.church_settings
 --
 
 CREATE INDEX church_settings_giving_projects_parent_id_idx ON public.church_settings_giving_projects USING btree (_parent_id);
+
+
+--
+-- Name: church_settings_hero_slides_image_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_hero_slides_image_idx ON public.church_settings_hero_slides USING btree (image_id);
+
+
+--
+-- Name: church_settings_hero_slides_locales_locale_parent_id_unique; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX church_settings_hero_slides_locales_locale_parent_id_unique ON public.church_settings_hero_slides_locales USING btree (_locale, _parent_id);
+
+
+--
+-- Name: church_settings_hero_slides_locales_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_hero_slides_locales_parent_id_idx ON public.church_settings_hero_slides_locales USING btree (_parent_id);
+
+
+--
+-- Name: church_settings_hero_slides_order_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_hero_slides_order_idx ON public.church_settings_hero_slides USING btree (_order);
+
+
+--
+-- Name: church_settings_hero_slides_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_hero_slides_parent_id_idx ON public.church_settings_hero_slides USING btree (_parent_id);
 
 
 --
@@ -8939,6 +10695,34 @@ CREATE INDEX church_settings_ministry_objectives_order_idx ON public.church_sett
 --
 
 CREATE INDEX church_settings_ministry_objectives_parent_id_idx ON public.church_settings_ministry_objectives USING btree (_parent_id);
+
+
+--
+-- Name: church_settings_next_steps_tiles_locales_locale_parent_id_un; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX church_settings_next_steps_tiles_locales_locale_parent_id_un ON public.church_settings_next_steps_tiles_locales USING btree (_locale, _parent_id);
+
+
+--
+-- Name: church_settings_next_steps_tiles_locales_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_next_steps_tiles_locales_parent_id_idx ON public.church_settings_next_steps_tiles_locales USING btree (_parent_id);
+
+
+--
+-- Name: church_settings_next_steps_tiles_order_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_next_steps_tiles_order_idx ON public.church_settings_next_steps_tiles USING btree (_order);
+
+
+--
+-- Name: church_settings_next_steps_tiles_parent_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX church_settings_next_steps_tiles_parent_id_idx ON public.church_settings_next_steps_tiles USING btree (_parent_id);
 
 
 --
@@ -10734,6 +12518,13 @@ CREATE UNIQUE INDEX sermons_slug_idx ON public.sermons USING btree (slug);
 
 
 --
+-- Name: sermons_thumbnail_banner_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX sermons_thumbnail_banner_idx ON public.sermons USING btree (thumbnail_banner_id);
+
+
+--
 -- Name: sermons_topics_order_idx; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -11057,6 +12848,118 @@ ALTER TABLE ONLY public.announcements_locales
 
 
 --
+-- Name: bible_institute_application_steps_locales bible_institute_application_steps_locales_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_application_steps_locales
+    ADD CONSTRAINT bible_institute_application_steps_locales_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute_application_steps(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_application_steps bible_institute_application_steps_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_application_steps
+    ADD CONSTRAINT bible_institute_application_steps_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_documents bible_institute_documents_file_id_media_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_documents
+    ADD CONSTRAINT bible_institute_documents_file_id_media_id_fk FOREIGN KEY (file_id) REFERENCES public.media(id) ON DELETE SET NULL;
+
+
+--
+-- Name: bible_institute_documents_locales bible_institute_documents_locales_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_documents_locales
+    ADD CONSTRAINT bible_institute_documents_locales_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute_documents(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_documents bible_institute_documents_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_documents
+    ADD CONSTRAINT bible_institute_documents_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_locales bible_institute_locales_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_locales
+    ADD CONSTRAINT bible_institute_locales_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses bible_institute_programmes_curriculum_groups_course_a746ccaa_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_curriculum_groups_courses
+    ADD CONSTRAINT bible_institute_programmes_curriculum_groups_course_a746ccaa_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute_programmes_curriculum_groups(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_courses_locales bible_institute_programmes_curriculum_groups_courses_loca_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_curriculum_groups_courses_locales
+    ADD CONSTRAINT bible_institute_programmes_curriculum_groups_courses_loca_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute_programmes_curriculum_groups_courses(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups_locales bible_institute_programmes_curriculum_groups_locales_pare_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_curriculum_groups_locales
+    ADD CONSTRAINT bible_institute_programmes_curriculum_groups_locales_pare_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute_programmes_curriculum_groups(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_programmes_curriculum_groups bible_institute_programmes_curriculum_groups_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_curriculum_groups
+    ADD CONSTRAINT bible_institute_programmes_curriculum_groups_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute_programmes(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_programmes_locales bible_institute_programmes_locales_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes_locales
+    ADD CONSTRAINT bible_institute_programmes_locales_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute_programmes(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_programmes bible_institute_programmes_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_programmes
+    ADD CONSTRAINT bible_institute_programmes_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_study_modes_locales bible_institute_study_modes_locales_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_study_modes_locales
+    ADD CONSTRAINT bible_institute_study_modes_locales_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute_study_modes(id) ON DELETE CASCADE;
+
+
+--
+-- Name: bible_institute_study_modes bible_institute_study_modes_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.bible_institute_study_modes
+    ADD CONSTRAINT bible_institute_study_modes_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.bible_institute(id) ON DELETE CASCADE;
+
+
+--
 -- Name: categories_breadcrumbs categories_breadcrumbs_doc_id_categories_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -11113,6 +13016,38 @@ ALTER TABLE ONLY public.church_branches_service_times
 
 
 --
+-- Name: church_settings_core_values_locales church_settings_core_values_locales_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_core_values_locales
+    ADD CONSTRAINT church_settings_core_values_locales_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.church_settings_core_values(id) ON DELETE CASCADE;
+
+
+--
+-- Name: church_settings_core_values church_settings_core_values_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_core_values
+    ADD CONSTRAINT church_settings_core_values_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.church_settings(id) ON DELETE CASCADE;
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give_locales church_settings_giving_config_ways_to_give_locales_parent_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_giving_config_ways_to_give_locales
+    ADD CONSTRAINT church_settings_giving_config_ways_to_give_locales_parent_fk FOREIGN KEY (_parent_id) REFERENCES public.church_settings_giving_config_ways_to_give(id) ON DELETE CASCADE;
+
+
+--
+-- Name: church_settings_giving_config_ways_to_give church_settings_giving_config_ways_to_give_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_giving_config_ways_to_give
+    ADD CONSTRAINT church_settings_giving_config_ways_to_give_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.church_settings(id) ON DELETE CASCADE;
+
+
+--
 -- Name: church_settings_giving_projects_locales church_settings_giving_projects_locales_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -11126,6 +13061,30 @@ ALTER TABLE ONLY public.church_settings_giving_projects_locales
 
 ALTER TABLE ONLY public.church_settings_giving_projects
     ADD CONSTRAINT church_settings_giving_projects_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.church_settings(id) ON DELETE CASCADE;
+
+
+--
+-- Name: church_settings_hero_slides church_settings_hero_slides_image_id_media_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_hero_slides
+    ADD CONSTRAINT church_settings_hero_slides_image_id_media_id_fk FOREIGN KEY (image_id) REFERENCES public.media(id) ON DELETE SET NULL;
+
+
+--
+-- Name: church_settings_hero_slides_locales church_settings_hero_slides_locales_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_hero_slides_locales
+    ADD CONSTRAINT church_settings_hero_slides_locales_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.church_settings_hero_slides(id) ON DELETE CASCADE;
+
+
+--
+-- Name: church_settings_hero_slides church_settings_hero_slides_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_hero_slides
+    ADD CONSTRAINT church_settings_hero_slides_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.church_settings(id) ON DELETE CASCADE;
 
 
 --
@@ -11150,6 +13109,22 @@ ALTER TABLE ONLY public.church_settings_ministry_objectives_locales
 
 ALTER TABLE ONLY public.church_settings_ministry_objectives
     ADD CONSTRAINT church_settings_ministry_objectives_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.church_settings(id) ON DELETE CASCADE;
+
+
+--
+-- Name: church_settings_next_steps_tiles_locales church_settings_next_steps_tiles_locales_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_next_steps_tiles_locales
+    ADD CONSTRAINT church_settings_next_steps_tiles_locales_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.church_settings_next_steps_tiles(id) ON DELETE CASCADE;
+
+
+--
+-- Name: church_settings_next_steps_tiles church_settings_next_steps_tiles_parent_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.church_settings_next_steps_tiles
+    ADD CONSTRAINT church_settings_next_steps_tiles_parent_id_fk FOREIGN KEY (_parent_id) REFERENCES public.church_settings(id) ON DELETE CASCADE;
 
 
 --
@@ -12009,6 +13984,14 @@ ALTER TABLE ONLY public.sermons
 
 
 --
+-- Name: sermons sermons_thumbnail_banner_id_media_id_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.sermons
+    ADD CONSTRAINT sermons_thumbnail_banner_id_media_id_fk FOREIGN KEY (thumbnail_banner_id) REFERENCES public.media(id) ON DELETE SET NULL;
+
+
+--
 -- Name: sermons_topics sermons_topics_parent_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -12036,5 +14019,5 @@ ALTER TABLE ONLY public.users_sessions
 -- PostgreSQL database dump complete
 --
 
-\unrestrict SFucebIjLH9UwEFvqHuBnpx7RP0iPi3ByJedBEh8OXcSymRNYWGjbg4ryZeqZ4b
+\unrestrict xP4kHYjAcefrvbSn0w1hAv4IhjUIsn1LefAPqXNG1zPdl2UhGOm8wR8DrLzR3Mu
 

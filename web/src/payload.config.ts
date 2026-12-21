@@ -18,6 +18,7 @@ import { Sermons } from './collections/Sermons'
 import { Testimonies } from './collections/Testimonies'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
+import { BibleInstitute } from './globals/BibleInstitute'
 import { ChurchSettings } from './globals/ChurchSettings'
 import { RadioSettings } from './globals/RadioSettings'
 import { Header } from './Header/config'
@@ -110,7 +111,7 @@ export default buildConfig({
     GivingRecords,
   ],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer, ChurchSettings, RadioSettings],
+  globals: [Header, Footer, ChurchSettings, RadioSettings, BibleInstitute],
   localization: {
     locales: [
       { label: 'English', code: 'en' },

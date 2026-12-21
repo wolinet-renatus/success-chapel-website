@@ -67,7 +67,7 @@ async function seed() {
         email: adminEmail,
         password: process.env.SEED_ADMIN_PASSWORD || 'SuccessChapel@2026',
         role: 'admin',
-        phone: '+255 754 000 100',
+        phone: '+255 758 531 973',
       },
     })
     console.log(`[seed] Created Admin user: ${adminEmail}`)
@@ -90,7 +90,7 @@ async function seed() {
         email: editorEmail,
         password: process.env.SEED_EDITOR_PASSWORD || 'EditorChapel@2026',
         role: 'editor',
-        phone: '+255 754 000 101',
+        phone: '',
       },
     })
     console.log(`[seed] Created Editor user: ${editorEmail}`)
@@ -111,7 +111,7 @@ async function seed() {
         email: authorEmail,
         password: process.env.SEED_AUTHOR_PASSWORD || 'AuthorChapel@2026',
         role: 'author',
-        phone: '+255 754 000 102',
+        phone: '+255 785 403 076',
       },
     })
     console.log(`[seed] Created Author user: ${authorEmail}`)
@@ -185,12 +185,12 @@ async function seed() {
         facebook: 'https://facebook.com/pastorsako',
         instagram: 'https://instagram.com/pastorsako',
         youtube: 'https://www.youtube.com/@rev.dr.sakomayrick4464',
-        whatsapp: 'https://wa.me/255754000100',
+        whatsapp: 'https://wa.me/255758531973',
         tiktok: 'https://tiktok.com/@successchapel',
       },
       primaryContact: {
-        phone: '+255 754 000 100',
-        whatsappNumber: '+255 754 000 100',
+        phone: '+255 758 531 973',
+        whatsappNumber: '+255 758 531 973',
         email: 'office@successchapel.or.tz',
         address: 'Success Chapel, Nzinje Zuzu, Dodoma, Tanzania',
       },
@@ -260,7 +260,7 @@ async function seed() {
         address: 'Nzinje Zuzu, Dodoma, Tanzania',
       },
       campusPastor: 'Rev. Dr. Sako Mayrick',
-      phone: '+255 754 000 100',
+      phone: '+255 758 531 973',
       serviceTimes: [
         { day: 'sunday' as const, time: '08:30 AM - 12:00 PM', label: 'Sunday Celebration Service' },
         { day: 'wednesday' as const, time: '05:00 PM - 07:00 PM', label: 'Midweek Word & Prayer' },
@@ -281,7 +281,7 @@ async function seed() {
         address: 'Dar es Salaam, Tanzania (Ibada za Kila Wiki)',
       },
       campusPastor: 'Success Chapel Pastoral Team',
-      phone: '+255 754 000 102',
+      phone: '+255 785 403 076',
       serviceTimes: [
         { day: 'sunday' as const, time: '09:00 AM - 12:00 PM', label: 'Sunday Worship Service' },
         { day: 'wednesday' as const, time: '05:30 PM - 07:00 PM', label: 'Midweek Fellowship' },

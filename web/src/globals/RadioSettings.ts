@@ -47,6 +47,12 @@ export const RadioSettings: GlobalConfig = {
       defaultValue: '24/7 Gospel Radio of Success of Christ Ministries',
     },
     {
+      name: 'description',
+      type: 'textarea',
+      localized: true,
+      label: 'Radio Page Introduction',
+    },
+    {
       name: 'programSchedule',
       type: 'array',
       fields: [

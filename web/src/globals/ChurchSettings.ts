@@ -8,7 +8,7 @@ export const ChurchSettings: GlobalConfig = {
   admin: {
     group: 'Church Settings',
     description:
-      'Central sitewide configuration for Success Chapel: identity, About/Vision/Mission, Pillars & Statement of Faith, Pastor Welcome, Giving Projects, and Contacts.',
+      'Central sitewide configuration for Success Chapel: identity, Homepage copy, Pastor Welcome, About/Values/Faith, Visit & Sermons intros, Message-Based Giving, and Contacts.',
   },
   access: {
     read: anyone,
@@ -20,7 +20,8 @@ export const ChurchSettings: GlobalConfig = {
       tabs: [
         {
           label: 'Identity & About',
-          description: 'Church name, scripture tagline, About Us story, Vision, and Mission.',
+          description:
+            'Church name, ministry arm, founding story, Vision, Mission, Core Values, and Governance.',
           fields: [
             {
               type: 'row',
@@ -33,11 +34,29 @@ export const ChurchSettings: GlobalConfig = {
                   admin: { width: '50%' },
                 },
                 {
+                  name: 'ministryArmName',
+                  type: 'text',
+                  defaultValue: 'Success of Christ Ministries',
+                  admin: { width: '50%' },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
                   name: 'registrationInfo',
                   type: 'text',
                   localized: true,
-                  defaultValue: 'Registered under CAP. 337 (Reg. No. 22292) · Member of CPCT',
-                  admin: { width: '50%' },
+                  defaultValue:
+                    'Registered under CAP. 337 of the Laws of Tanzania (Reg. No. 22292) · Member of CPCT',
+                  admin: { width: '60%' },
+                },
+                {
+                  name: 'postalAddress',
+                  type: 'text',
+                  defaultValue: 'P.O. Box 2743, Dodoma, Tanzania',
+                  admin: { width: '40%' },
                 },
               ],
             },
@@ -51,7 +70,25 @@ export const ChurchSettings: GlobalConfig = {
               name: 'aboutStory',
               type: 'textarea',
               localized: true,
-              label: 'About Us & Governance',
+              label: 'Our Story (About Page)',
+            },
+            {
+              name: 'foundersStoryHeading',
+              type: 'text',
+              localized: true,
+              label: "Founder's Story Heading",
+            },
+            {
+              name: 'foundersStoryBody',
+              type: 'textarea',
+              localized: true,
+              label: "Founder's Story Statement",
+            },
+            {
+              name: 'foundersStoryAttribution',
+              type: 'text',
+              localized: true,
+              label: "Founder's Story Attribution",
             },
             {
               type: 'row',
@@ -73,6 +110,37 @@ export const ChurchSettings: GlobalConfig = {
               ],
             },
             {
+              name: 'coreValues',
+              type: 'array',
+              label: 'Core Values',
+              fields: [
+                {
+                  name: 'title',
+                  type: 'text',
+                  required: true,
+                  localized: true,
+                },
+                {
+                  name: 'description',
+                  type: 'textarea',
+                  required: true,
+                  localized: true,
+                },
+              ],
+            },
+            {
+              name: 'governanceHeading',
+              type: 'text',
+              localized: true,
+              label: 'Leadership & Governance Heading',
+            },
+            {
+              name: 'governanceBody',
+              type: 'textarea',
+              localized: true,
+              label: 'Leadership & Governance Summary',
+            },
+            {
               name: 'communityOverview',
               type: 'textarea',
               localized: true,
@@ -82,7 +150,7 @@ export const ChurchSettings: GlobalConfig = {
         },
         {
           label: 'Faith & Legal Status',
-          description: '12 Pillars of Faith, Statement of Faith, and Legal Aims & Objectives.',
+          description: 'Statement of Faith, 12 Pillars of Faith, and Legal Aims & Objectives.',
           fields: [
             {
               name: 'pillarsOfFaith',
@@ -151,12 +219,13 @@ export const ChurchSettings: GlobalConfig = {
         },
         {
           label: "Pastor's Welcome",
-          description: 'Homepage welcome greeting and prepared video from Rev. Dr. Sako Mayrick.',
+          description:
+            'Official verbatim welcome statement, homepage excerpt, portrait, bio, and welcome video.',
           fields: [
             {
               name: 'pastorWelcome',
               type: 'group',
-              label: "Senior Pastor's Welcome (Homepage)",
+              label: "Senior Pastor's Welcome",
               fields: [
                 {
                   type: 'row',
@@ -165,28 +234,53 @@ export const ChurchSettings: GlobalConfig = {
                       name: 'pastorName',
                       type: 'text',
                       defaultValue: 'Rev. Dr. Sako Mayrick',
-                      admin: { width: '45%' },
+                      admin: { width: '40%' },
                     },
                     {
-                      name: 'greetingHeading',
+                      name: 'pastorTitle',
                       type: 'text',
                       localized: true,
-                      defaultValue: 'Welcome Home to Success Chapel',
-                      admin: { width: '55%' },
+                      defaultValue:
+                        'General Overseer & Senior Pastor, Success of Christ Ministries (Success Chapel)',
+                      admin: { width: '60%' },
                     },
                   ],
+                },
+                {
+                  name: 'greetingHeading',
+                  type: 'text',
+                  localized: true,
+                  defaultValue: 'Welcome Home to Success of Christ Ministries',
                 },
                 {
                   name: 'greetingSummary',
                   type: 'textarea',
                   localized: true,
-                  label: 'Short Written Greeting (Homepage)',
+                  label: 'Homepage Welcome Excerpt (Zone 3)',
+                },
+                {
+                  name: 'fullWelcomeStatement',
+                  type: 'textarea',
+                  localized: true,
+                  label: 'Full Approved Welcome Statement (Publish Verbatim)',
+                },
+                {
+                  name: 'signOffLine',
+                  type: 'text',
+                  localized: true,
+                  defaultValue: 'With love and blessings in His service,',
+                },
+                {
+                  name: 'pastorBio',
+                  type: 'textarea',
+                  localized: true,
+                  label: 'Senior Pastor Short Bio (About Page)',
                 },
                 {
                   name: 'greetingText',
                   type: 'richText',
                   localized: true,
-                  label: 'Extended Welcome Message (Optional)',
+                  label: 'Extended Welcome Message (Optional Rich Text)',
                 },
                 {
                   type: 'row',
@@ -205,6 +299,226 @@ export const ChurchSettings: GlobalConfig = {
                     },
                   ],
                 },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Homepage & Page Copy',
+          description:
+            'Dynamic CMS copy for Hero Slides, Media Band, Next-Steps Tiles, Visit, Sermons, Ministries, and Connect sections.',
+          fields: [
+            {
+              name: 'heroSlides',
+              type: 'array',
+              label: 'Homepage Hero Slides',
+              fields: [
+                {
+                  name: 'badge',
+                  type: 'text',
+                  required: true,
+                  localized: true,
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'title',
+                      type: 'text',
+                      required: true,
+                      localized: true,
+                      admin: { width: '50%' },
+                    },
+                    {
+                      name: 'highlight',
+                      type: 'text',
+                      required: true,
+                      localized: true,
+                      admin: { width: '50%' },
+                    },
+                  ],
+                },
+                {
+                  name: 'subtitle',
+                  type: 'textarea',
+                  required: true,
+                  localized: true,
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'image',
+                      type: 'upload',
+                      relationTo: 'media',
+                      admin: { width: '50%' },
+                    },
+                    {
+                      name: 'fallbackImagePath',
+                      type: 'text',
+                      admin: {
+                        width: '50%',
+                        placeholder: '/images/church/hero-worship.jpg',
+                      },
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'mediaBand',
+              type: 'group',
+              label: 'Homepage Media Band (Zone 4)',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'eyebrow', type: 'text', localized: true, admin: { width: '40%' } },
+                    { name: 'heading', type: 'text', localized: true, admin: { width: '60%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'sermonCardIntro',
+                      type: 'textarea',
+                      localized: true,
+                      admin: { width: '50%' },
+                    },
+                    {
+                      name: 'radioCardIntro',
+                      type: 'textarea',
+                      localized: true,
+                      admin: { width: '50%' },
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'nextSteps',
+              type: 'group',
+              label: 'Homepage Next-Steps Tiles (Zone 6)',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'eyebrow', type: 'text', localized: true, admin: { width: '40%' } },
+                    { name: 'heading', type: 'text', localized: true, admin: { width: '60%' } },
+                  ],
+                },
+                {
+                  name: 'tiles',
+                  type: 'array',
+                  label: 'Next-Steps Cards',
+                  fields: [
+                    {
+                      type: 'row',
+                      fields: [
+                        {
+                          name: 'title',
+                          type: 'text',
+                          required: true,
+                          localized: true,
+                          admin: { width: '40%' },
+                        },
+                        {
+                          name: 'ctaLabel',
+                          type: 'text',
+                          required: true,
+                          localized: true,
+                          admin: { width: '30%' },
+                        },
+                        {
+                          name: 'href',
+                          type: 'text',
+                          required: true,
+                          admin: { width: '30%' },
+                        },
+                      ],
+                    },
+                    {
+                      name: 'description',
+                      type: 'textarea',
+                      required: true,
+                      localized: true,
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'visitPage',
+              type: 'group',
+              label: 'Plan Your Visit Page Copy',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'heroHeading', type: 'text', localized: true, admin: { width: '45%' } },
+                    {
+                      name: 'whatToExpectHeading',
+                      type: 'text',
+                      localized: true,
+                      admin: { width: '55%' },
+                    },
+                  ],
+                },
+                {
+                  name: 'heroSubtitle',
+                  type: 'textarea',
+                  localized: true,
+                },
+                {
+                  name: 'whatToExpectBody',
+                  type: 'textarea',
+                  localized: true,
+                  label: 'What to Expect (First-Visit Copy)',
+                },
+                {
+                  name: 'expansionHeading',
+                  type: 'text',
+                  localized: true,
+                },
+                {
+                  name: 'expansionBody',
+                  type: 'textarea',
+                  localized: true,
+                },
+              ],
+            },
+            {
+              name: 'sermonsPage',
+              type: 'group',
+              label: 'Sermons / Watch Page Intro',
+              fields: [
+                { name: 'heroHeading', type: 'text', localized: true },
+                { name: 'heroDescription', type: 'textarea', localized: true },
+              ],
+            },
+            {
+              name: 'ministriesPage',
+              type: 'group',
+              label: 'Ministries Page Intro',
+              fields: [
+                { name: 'heroHeading', type: 'text', localized: true },
+                { name: 'heroDescription', type: 'textarea', localized: true },
+              ],
+            },
+            {
+              name: 'connectSection',
+              type: 'group',
+              label: 'Homepage Connection Card & Prayer Section',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'eyebrow', type: 'text', localized: true, admin: { width: '40%' } },
+                    { name: 'heading', type: 'text', localized: true, admin: { width: '60%' } },
+                  ],
+                },
+                { name: 'description', type: 'textarea', localized: true },
               ],
             },
           ],
@@ -230,6 +544,7 @@ export const ChurchSettings: GlobalConfig = {
                     {
                       name: 'youtubeChannelId',
                       type: 'text',
+                      defaultValue: 'UCBPJ7RSGNF3pYoPXw09CcRw',
                       admin: {
                         width: '45%',
                         description: 'Used for zero-quota RSS sermon sync.',
@@ -253,8 +568,105 @@ export const ChurchSettings: GlobalConfig = {
         },
         {
           label: 'Giving & Contacts',
-          description: 'Special giving projects, bank transfer details, social links, and office contacts.',
+          description:
+            'Message-based giving configuration, bank account details, projects, social links, and authorized contacts.',
           fields: [
+            {
+              name: 'givingConfig',
+              type: 'group',
+              label: 'Giving Flow & Page Copy',
+              fields: [
+                {
+                  name: 'givingMode',
+                  type: 'select',
+                  required: true,
+                  defaultValue: 'message_based',
+                  label: 'Active Giving Mode',
+                  options: [
+                    { label: 'Message-Based & Bank Transfer (Launch)', value: 'message_based' },
+                    { label: 'Online Payment Gateway (Phase 2)', value: 'gateway_enabled' },
+                  ],
+                  admin: {
+                    description:
+                      'Controls whether /give shows message-based guidance + bank transfer (launch) or Phase-2 mobile money/card gateway.',
+                  },
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'heroHeading', type: 'text', localized: true, admin: { width: '50%' } },
+                    {
+                      name: 'whyWeGiveHeading',
+                      type: 'text',
+                      localized: true,
+                      admin: { width: '50%' },
+                    },
+                  ],
+                },
+                { name: 'heroSubtitle', type: 'textarea', localized: true },
+                { name: 'whyWeGiveBody', type: 'textarea', localized: true },
+                {
+                  name: 'waysToGive',
+                  type: 'array',
+                  label: 'Ways to Give',
+                  fields: [
+                    {
+                      type: 'row',
+                      fields: [
+                        {
+                          name: 'methodKey',
+                          type: 'select',
+                          required: true,
+                          options: [
+                            { label: 'Bank Transfer / Deposit', value: 'bank' },
+                            { label: 'Send a Message / WhatsApp', value: 'message' },
+                            { label: 'In Person at Service', value: 'in_person' },
+                          ],
+                          admin: { width: '35%' },
+                        },
+                        {
+                          name: 'title',
+                          type: 'text',
+                          required: true,
+                          localized: true,
+                          admin: { width: '65%' },
+                        },
+                      ],
+                    },
+                    {
+                      name: 'description',
+                      type: 'textarea',
+                      required: true,
+                      localized: true,
+                    },
+                  ],
+                },
+                {
+                  name: 'pastorTrainingHeading',
+                  type: 'text',
+                  localized: true,
+                  label: 'Support the Training of a Pastor Heading',
+                },
+                {
+                  name: 'pastorTrainingBody',
+                  type: 'textarea',
+                  localized: true,
+                  label: 'Support the Training of a Pastor Narrative',
+                },
+                {
+                  name: 'ownershipNote',
+                  type: 'textarea',
+                  localized: true,
+                  label: 'Data Ownership & Security Disclosure',
+                },
+                {
+                  name: 'phaseTwoNote',
+                  type: 'textarea',
+                  localized: true,
+                  label: 'Phase-2 Gateway Notice (Optional)',
+                },
+              ],
+            },
             {
               name: 'givingProjects',
               type: 'array',
@@ -277,16 +689,21 @@ export const ChurchSettings: GlobalConfig = {
             {
               name: 'bankTransferDetails',
               type: 'group',
-              label: 'Bank Transfer Fallback (Giving Page)',
+              label: 'Official Bank Account (Giving Page)',
               fields: [
                 {
                   type: 'row',
                   fields: [
-                    { name: 'bankName', type: 'text', admin: { width: '50%' } },
+                    {
+                      name: 'bankName',
+                      type: 'text',
+                      defaultValue: 'CRDB Bank Limited',
+                      admin: { width: '50%' },
+                    },
                     {
                       name: 'accountName',
                       type: 'text',
-                      defaultValue: 'Success of Christ Church',
+                      defaultValue: 'Success of Christ Ministries',
                       admin: { width: '50%' },
                     },
                   ],
@@ -294,8 +711,18 @@ export const ChurchSettings: GlobalConfig = {
                 {
                   type: 'row',
                   fields: [
-                    { name: 'accountNumber', type: 'text', admin: { width: '40%' } },
-                    { name: 'swiftCode', type: 'text', admin: { width: '30%' } },
+                    {
+                      name: 'accountNumber',
+                      type: 'text',
+                      defaultValue: '015C784075900',
+                      admin: { width: '40%' },
+                    },
+                    {
+                      name: 'swiftCode',
+                      type: 'text',
+                      defaultValue: 'CORUTZTZ',
+                      admin: { width: '30%' },
+                    },
                     { name: 'branchName', type: 'text', admin: { width: '30%' } },
                   ],
                 },
@@ -304,20 +731,53 @@ export const ChurchSettings: GlobalConfig = {
             {
               name: 'primaryContact',
               type: 'group',
-              label: 'Church Office Contacts',
+              label: 'Authorized Church Contacts (Only HQ & Dar es Salaam Numbers)',
               fields: [
                 {
                   type: 'row',
                   fields: [
-                    { name: 'phone', type: 'text', admin: { width: '33%' } },
-                    { name: 'whatsappNumber', type: 'text', admin: { width: '33%' } },
-                    { name: 'email', type: 'email', admin: { width: '34%' } },
+                    {
+                      name: 'phone',
+                      type: 'text',
+                      label: 'Dodoma HQ Phone',
+                      admin: { width: '33%' },
+                    },
+                    {
+                      name: 'whatsappNumber',
+                      type: 'text',
+                      label: 'Dodoma HQ WhatsApp',
+                      admin: { width: '33%' },
+                    },
+                    {
+                      name: 'email',
+                      type: 'email',
+                      label: 'HQ Email',
+                      admin: { width: '34%' },
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'darPhone',
+                      type: 'text',
+                      label: 'Dar es Salaam Branch Phone (Pastor Ayubu Machimo)',
+                      admin: { width: '50%' },
+                    },
+                    {
+                      name: 'darEmail',
+                      type: 'email',
+                      label: 'Dar es Salaam Branch Email',
+                      admin: { width: '50%' },
+                    },
                   ],
                 },
                 {
                   name: 'address',
                   type: 'textarea',
-                  defaultValue: 'Nzinje Zuzu, Dodoma, Tanzania',
+                  defaultValue:
+                    '41208 Zuzu (Zinje kwa Pinda, Kawawa Road), P.O. Box 2743, Dodoma, Tanzania',
                 },
               ],
             },

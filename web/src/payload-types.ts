@@ -130,12 +130,14 @@ export interface Config {
     footer: Footer;
     'church-settings': ChurchSetting;
     'radio-settings': RadioSetting;
+    'bible-institute': BibleInstitute;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'church-settings': ChurchSettingsSelect<false> | ChurchSettingsSelect<true>;
     'radio-settings': RadioSettingsSelect<false> | RadioSettingsSelect<true>;
+    'bible-institute': BibleInstituteSelect<false> | BibleInstituteSelect<true>;
   };
   locale: 'en' | 'sw';
   widgets: {
@@ -917,7 +919,16 @@ export interface Event {
 export interface Ministry {
   id: number;
   name: string;
+  /**
+   * Auto-generated from Ministry Name if left blank.
+   */
   slug: string;
+  isOperational?: boolean | null;
+  sortOrder?: number | null;
+  /**
+   * e.g. /bible-school to route directly to a dedicated ministry page.
+   */
+  customHref?: string | null;
   shortSummary?: string | null;
   description?: {
     root: {
@@ -935,9 +946,9 @@ export interface Ministry {
     [k: string]: unknown;
   } | null;
   leaderName?: string | null;
+  leaderRole?: string | null;
   meetingSchedule?: string | null;
   coverImage?: (number | null) | Media;
-  sortOrder?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1023,15 +1034,16 @@ export interface GivingRecord {
    * Unique gateway or bank transfer reference.
    */
   reference: string;
-  amount: number;
+  amount?: number | null;
   currency: 'TZS' | 'USD';
-  provider: 'selcom' | 'pesapal' | 'clickpesa' | 'azampay' | 'bank_transfer';
-  channel: 'mpesa' | 'mixx_by_yas' | 'airtel_money' | 'card' | 'bank';
-  fund?: ('tithe' | 'offering' | 'missions' | 'building' | 'thanksgiving') | null;
+  provider: 'message_inquiry' | 'bank_transfer' | 'selcom' | 'pesapal' | 'clickpesa' | 'azampay';
+  channel: 'message' | 'whatsapp' | 'bank' | 'mpesa' | 'mixx_by_yas' | 'airtel_money' | 'card';
+  fund?: ('tithe' | 'offering' | 'missions' | 'building' | 'bible_school' | 'thanksgiving') | null;
   frequency?: ('one_time' | 'monthly') | null;
   donorName?: string | null;
   donorPhone?: string | null;
   donorEmail?: string | null;
+  donorMessage?: string | null;
   /**
    * Automatically populated when a live payment gateway webhook confirms this record.
    */
@@ -1732,12 +1744,15 @@ export interface EventsSelect<T extends boolean = true> {
 export interface MinistriesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
+  isOperational?: T;
+  sortOrder?: T;
+  customHref?: T;
   shortSummary?: T;
   description?: T;
   leaderName?: T;
+  leaderRole?: T;
   meetingSchedule?: T;
   coverImage?: T;
-  sortOrder?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1798,6 +1813,7 @@ export interface GivingRecordsSelect<T extends boolean = true> {
   donorName?: T;
   donorPhone?: T;
   donorEmail?: T;
+  donorMessage?: T;
   rawWebhookPayload?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2136,7 +2152,7 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
- * Central sitewide configuration for Success Chapel: identity, About/Vision/Mission, Pillars & Statement of Faith, Pastor Welcome, Giving Projects, and Contacts.
+ * Central sitewide configuration for Success Chapel: identity, Homepage copy, Pastor Welcome, About/Values/Faith, Visit & Sermons intros, Message-Based Giving, and Contacts.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "church-settings".
@@ -2144,11 +2160,25 @@ export interface Footer {
 export interface ChurchSetting {
   id: number;
   churchName: string;
+  ministryArmName?: string | null;
   registrationInfo?: string | null;
+  postalAddress?: string | null;
   tagline?: string | null;
   aboutStory?: string | null;
+  foundersStoryHeading?: string | null;
+  foundersStoryBody?: string | null;
+  foundersStoryAttribution?: string | null;
   visionText?: string | null;
   missionText?: string | null;
+  coreValues?:
+    | {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  governanceHeading?: string | null;
+  governanceBody?: string | null;
   communityOverview?: string | null;
   pillarsOfFaith?:
     | {
@@ -2173,8 +2203,12 @@ export interface ChurchSetting {
     | null;
   pastorWelcome?: {
     pastorName?: string | null;
+    pastorTitle?: string | null;
     greetingHeading?: string | null;
     greetingSummary?: string | null;
+    fullWelcomeStatement?: string | null;
+    signOffLine?: string | null;
+    pastorBio?: string | null;
     greetingText?: {
       root: {
         type: string;
@@ -2193,6 +2227,57 @@ export interface ChurchSetting {
     welcomeVideoUrl?: string | null;
     pastorPhoto?: (number | null) | Media;
   };
+  heroSlides?:
+    | {
+        badge: string;
+        title: string;
+        highlight: string;
+        subtitle: string;
+        image?: (number | null) | Media;
+        fallbackImagePath?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  mediaBand?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    sermonCardIntro?: string | null;
+    radioCardIntro?: string | null;
+  };
+  nextSteps?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    tiles?:
+      | {
+          title: string;
+          ctaLabel: string;
+          href: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  visitPage?: {
+    heroHeading?: string | null;
+    whatToExpectHeading?: string | null;
+    heroSubtitle?: string | null;
+    whatToExpectBody?: string | null;
+    expansionHeading?: string | null;
+    expansionBody?: string | null;
+  };
+  sermonsPage?: {
+    heroHeading?: string | null;
+    heroDescription?: string | null;
+  };
+  ministriesPage?: {
+    heroHeading?: string | null;
+    heroDescription?: string | null;
+  };
+  connectSection?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    description?: string | null;
+  };
   livestream?: {
     youtubeChannelUrl?: string | null;
     /**
@@ -2201,6 +2286,28 @@ export interface ChurchSetting {
     youtubeChannelId?: string | null;
     isLiveNow?: boolean | null;
     liveStreamUrl?: string | null;
+  };
+  givingConfig: {
+    /**
+     * Controls whether /give shows message-based guidance + bank transfer (launch) or Phase-2 mobile money/card gateway.
+     */
+    givingMode: 'message_based' | 'gateway_enabled';
+    heroHeading?: string | null;
+    whyWeGiveHeading?: string | null;
+    heroSubtitle?: string | null;
+    whyWeGiveBody?: string | null;
+    waysToGive?:
+      | {
+          methodKey: 'bank' | 'message' | 'in_person';
+          title: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    pastorTrainingHeading?: string | null;
+    pastorTrainingBody?: string | null;
+    ownershipNote?: string | null;
+    phaseTwoNote?: string | null;
   };
   givingProjects?:
     | {
@@ -2220,6 +2327,8 @@ export interface ChurchSetting {
     phone?: string | null;
     whatsappNumber?: string | null;
     email?: string | null;
+    darPhone?: string | null;
+    darEmail?: string | null;
     address?: string | null;
   };
   socialLinks?: {
@@ -2246,6 +2355,7 @@ export interface RadioSetting {
   onlineRadioBoxUrl?: string | null;
   isLive?: boolean | null;
   tagline?: string | null;
+  description?: string | null;
   programSchedule?:
     | {
         day: string;
@@ -2257,6 +2367,86 @@ export interface RadioSetting {
     | null;
   androidAppUrl?: string | null;
   iosAppUrl?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Manage Success Bible Institute (SBI): programmes, courses, physical & online study modes, tuition-free policy, admissions steps, and downloadable forms.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bible-institute".
+ */
+export interface BibleInstitute {
+  id: number;
+  instituteName: string;
+  shortCode?: string | null;
+  heroEyebrow?: string | null;
+  heroHeading?: string | null;
+  introText?: string | null;
+  tuitionHeading?: string | null;
+  doctrinalHeading?: string | null;
+  tuitionBody?: string | null;
+  doctrinalBody?: string | null;
+  programmes?:
+    | {
+        programmeCode: string;
+        title: string;
+        duration: string;
+        targetAudience?: string | null;
+        curriculumGroups?:
+          | {
+              groupTitle: string;
+              courses?:
+                | {
+                    code: string;
+                    title: string;
+                    summary?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  assessmentHeading?: string | null;
+  assessmentBody?: string | null;
+  modesHeading?: string | null;
+  modesIntro?: string | null;
+  studyModes?:
+    | {
+        modeKey: string;
+        title: string;
+        tag?: string | null;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  cohortNote?: string | null;
+  applyHeading?: string | null;
+  applicationSteps?:
+    | {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  documentsHeading?: string | null;
+  documentsNote?: string | null;
+  documents?:
+    | {
+        title: string;
+        language?: string | null;
+        description?: string | null;
+        file?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  registrarPhone?: string | null;
+  registrarWhatsappUrl?: string | null;
+  registrarEmail?: string | null;
+  studyCentreLocation?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2312,11 +2502,25 @@ export interface FooterSelect<T extends boolean = true> {
  */
 export interface ChurchSettingsSelect<T extends boolean = true> {
   churchName?: T;
+  ministryArmName?: T;
   registrationInfo?: T;
+  postalAddress?: T;
   tagline?: T;
   aboutStory?: T;
+  foundersStoryHeading?: T;
+  foundersStoryBody?: T;
+  foundersStoryAttribution?: T;
   visionText?: T;
   missionText?: T;
+  coreValues?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  governanceHeading?: T;
+  governanceBody?: T;
   communityOverview?: T;
   pillarsOfFaith?:
     | T
@@ -2343,11 +2547,78 @@ export interface ChurchSettingsSelect<T extends boolean = true> {
     | T
     | {
         pastorName?: T;
+        pastorTitle?: T;
         greetingHeading?: T;
         greetingSummary?: T;
+        fullWelcomeStatement?: T;
+        signOffLine?: T;
+        pastorBio?: T;
         greetingText?: T;
         welcomeVideoUrl?: T;
         pastorPhoto?: T;
+      };
+  heroSlides?:
+    | T
+    | {
+        badge?: T;
+        title?: T;
+        highlight?: T;
+        subtitle?: T;
+        image?: T;
+        fallbackImagePath?: T;
+        id?: T;
+      };
+  mediaBand?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        sermonCardIntro?: T;
+        radioCardIntro?: T;
+      };
+  nextSteps?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        tiles?:
+          | T
+          | {
+              title?: T;
+              ctaLabel?: T;
+              href?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  visitPage?:
+    | T
+    | {
+        heroHeading?: T;
+        whatToExpectHeading?: T;
+        heroSubtitle?: T;
+        whatToExpectBody?: T;
+        expansionHeading?: T;
+        expansionBody?: T;
+      };
+  sermonsPage?:
+    | T
+    | {
+        heroHeading?: T;
+        heroDescription?: T;
+      };
+  ministriesPage?:
+    | T
+    | {
+        heroHeading?: T;
+        heroDescription?: T;
+      };
+  connectSection?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        description?: T;
       };
   livestream?:
     | T
@@ -2356,6 +2627,27 @@ export interface ChurchSettingsSelect<T extends boolean = true> {
         youtubeChannelId?: T;
         isLiveNow?: T;
         liveStreamUrl?: T;
+      };
+  givingConfig?:
+    | T
+    | {
+        givingMode?: T;
+        heroHeading?: T;
+        whyWeGiveHeading?: T;
+        heroSubtitle?: T;
+        whyWeGiveBody?: T;
+        waysToGive?:
+          | T
+          | {
+              methodKey?: T;
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+        pastorTrainingHeading?: T;
+        pastorTrainingBody?: T;
+        ownershipNote?: T;
+        phaseTwoNote?: T;
       };
   givingProjects?:
     | T
@@ -2379,6 +2671,8 @@ export interface ChurchSettingsSelect<T extends boolean = true> {
         phone?: T;
         whatsappNumber?: T;
         email?: T;
+        darPhone?: T;
+        darEmail?: T;
         address?: T;
       };
   socialLinks?:
@@ -2404,6 +2698,7 @@ export interface RadioSettingsSelect<T extends boolean = true> {
   onlineRadioBoxUrl?: T;
   isLive?: T;
   tagline?: T;
+  description?: T;
   programSchedule?:
     | T
     | {
@@ -2415,6 +2710,84 @@ export interface RadioSettingsSelect<T extends boolean = true> {
       };
   androidAppUrl?: T;
   iosAppUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bible-institute_select".
+ */
+export interface BibleInstituteSelect<T extends boolean = true> {
+  instituteName?: T;
+  shortCode?: T;
+  heroEyebrow?: T;
+  heroHeading?: T;
+  introText?: T;
+  tuitionHeading?: T;
+  doctrinalHeading?: T;
+  tuitionBody?: T;
+  doctrinalBody?: T;
+  programmes?:
+    | T
+    | {
+        programmeCode?: T;
+        title?: T;
+        duration?: T;
+        targetAudience?: T;
+        curriculumGroups?:
+          | T
+          | {
+              groupTitle?: T;
+              courses?:
+                | T
+                | {
+                    code?: T;
+                    title?: T;
+                    summary?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  assessmentHeading?: T;
+  assessmentBody?: T;
+  modesHeading?: T;
+  modesIntro?: T;
+  studyModes?:
+    | T
+    | {
+        modeKey?: T;
+        title?: T;
+        tag?: T;
+        description?: T;
+        id?: T;
+      };
+  cohortNote?: T;
+  applyHeading?: T;
+  applicationSteps?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  documentsHeading?: T;
+  documentsNote?: T;
+  documents?:
+    | T
+    | {
+        title?: T;
+        language?: T;
+        description?: T;
+        file?: T;
+        id?: T;
+      };
+  registrarPhone?: T;
+  registrarWhatsappUrl?: T;
+  registrarEmail?: T;
+  studyCentreLocation?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

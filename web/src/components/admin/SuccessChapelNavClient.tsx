@@ -12,6 +12,7 @@ import {
   ExternalLink,
   FileText,
   Folder,
+  GraduationCap,
   HeartHandshake,
   Image,
   Inbox,
@@ -55,6 +56,7 @@ const NAV_ICON_MAP: Record<DashboardIconName, React.ComponentType<{ size?: numbe
   'users-round': UsersRound,
   settings: Settings,
   radio: Radio,
+  'graduation-cap': GraduationCap,
 }
 
 export interface SerializedNavGroup {

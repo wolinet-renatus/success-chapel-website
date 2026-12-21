@@ -24,11 +24,11 @@ jobs:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           REPO: ${{ github.repository }}
           HAS_AUTOMERGE_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'automerge') }}
-          IS_APPROVED: ${{ github.event.review.state == 'approved' }}
+          IS_OWNER_APPROVED: ${{ github.event.review.state == 'approved' && github.event.review.user.login == 'wolinet-renatus' }}
         run: |
-          if [ "$HAS_AUTOMERGE_LABEL" = "true" ] || [ "$IS_APPROVED" = "true" ] || [ "$PR_AUTHOR" = "dependabot[bot]" ] || [ "$PR_AUTHOR" = "renovate[bot]" ]; then
-            echo "Enabling squash auto-merge for PR #$PR_NUMBER (author: $PR_AUTHOR)"
+          if [ "$IS_OWNER_APPROVED" = "true" ] || [ "$HAS_AUTOMERGE_LABEL" = "true" ]; then
+            echo "Enabling squash auto-merge for PR #$PR_NUMBER (approved by wolinet-renatus)"
             gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash --delete-branch
           else
-            echo "PR #$PR_NUMBER not yet labeled 'automerge' or approved — skipping auto-merge."
+            echo "PR #$PR_NUMBER awaiting approval from wolinet-renatus — skipping auto-merge."
           fi

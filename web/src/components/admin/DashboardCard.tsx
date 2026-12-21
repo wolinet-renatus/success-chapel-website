@@ -8,6 +8,7 @@ import {
   ClipboardList,
   FileText,
   Folder,
+  GraduationCap,
   HeartHandshake,
   Image,
   Inbox,
@@ -50,6 +51,7 @@ const ICON_MAP: Record<DashboardIconName, React.ComponentType<{ size?: number }>
   'users-round': UsersRound,
   settings: Settings,
   radio: Radio,
+  'graduation-cap': GraduationCap,
 }
 
 export interface DashboardCardProps {

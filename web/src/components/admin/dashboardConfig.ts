@@ -22,6 +22,7 @@ export type DashboardIconName =
   | 'users-round'
   | 'settings'
   | 'radio'
+  | 'graduation-cap'
 
 export interface DashboardResourceItem {
   slug: string
@@ -72,6 +73,14 @@ export const DASHBOARD_SECTION_ORDER: Array<{
         description: 'Homepage notices and urgent alerts',
         accent: 'flame',
         icon: 'megaphone',
+      },
+      {
+        slug: 'bible-institute',
+        entityType: 'global',
+        title: 'Bible Institute (SBI)',
+        description: 'Programmes, study modes & admissions',
+        accent: 'gold',
+        icon: 'graduation-cap',
       },
     ],
   },
