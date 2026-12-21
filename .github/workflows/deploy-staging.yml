@@ -33,8 +33,6 @@ jobs:
   build-and-push:
     name: Build Pre-Built Docker Image (linux/amd64)
     runs-on: ubuntu-latest
-    # Restrict builds & deployments exclusively to repository owner (wolinet-renatus)
-    if: ${{ github.actor == 'wolinet-renatus' }}
     outputs:
       image_tag: ${{ steps.meta.outputs.image_tag }}
 
@@ -49,7 +47,7 @@ jobs:
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
+          username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Compute image tags
@@ -78,8 +76,6 @@ jobs:
     name: Deploy Pre-Built Image to CyberPanel VPS (scw.wolinet.com)
     needs: build-and-push
     runs-on: ubuntu-latest
-    # Double-guard: only wolinet-renatus can deploy to the VPS
-    if: ${{ github.actor == 'wolinet-renatus' }}
 
     steps:
       - name: Pull image, auto-seed on first boot & restart container on VPS
@@ -202,7 +198,7 @@ jobs:
             fi
         env:
           IMAGE_TAG: ${{ needs.build-and-push.outputs.image_tag }}
-          GHCR_USER: ${{ github.actor }}
+          GHCR_USER: ${{ github.repository_owner }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VPS_DB_PASS: ${{ secrets.VPS_DB_PASS }}
           FORCE_SEED: ${{ github.event.inputs.force_seed || 'false' }}
