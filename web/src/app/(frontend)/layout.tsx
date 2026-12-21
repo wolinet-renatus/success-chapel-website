@@ -13,7 +13,7 @@ import {
   type FooterBranchItem,
   type FooterChurchData,
 } from '@/components/church/ChurchFooter'
-import { BackToTop } from '@/components/church/BackToTop'
+import { SiteTools } from '@/components/church/SiteTools'
 import { ChurchHeader, type CmsNavItem } from '@/components/church/ChurchHeader'
 import { RadioProvider, type RadioConfig } from '@/components/church/RadioProvider'
 import { Providers } from '@/providers'
@@ -124,6 +124,7 @@ async function getLayoutCmsData() {
       radioStationName: radioConfig.stationName,
       contactEmail: s.primaryContact?.email || undefined,
       contactPhone: s.primaryContact?.phone || undefined,
+      whatsapp: s.primaryContact?.whatsappNumber || undefined,
     })
 
     const mapBranches = (docs: typeof branchesEnRes.docs): FooterBranchItem[] =>
@@ -161,12 +162,15 @@ async function getLayoutCmsData() {
   }
 }
 
+const defaultTextSize = 110
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
   const cms = await getLayoutCmsData()
 
   return (
     <html
+      style={{ fontSize: defaultTextSize + '%' }}
       className={cn(GeistSans.variable, GeistMono.variable, 'scroll-smooth')}
       data-theme="light"
       lang="en"
@@ -207,7 +211,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               />
             </Suspense>
             <Suspense fallback={null}>
-              <BackToTop />
+              <SiteTools defaultSize={defaultTextSize} en={cms.churchEn} sw={cms.churchSw} />
             </Suspense>
           </RadioProvider>
         </Providers>

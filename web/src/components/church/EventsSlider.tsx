@@ -77,7 +77,7 @@ export function EventsSlider({
             return (
               <article
                 key={ev.id}
-                className="w-[85vw] sm:w-[360px] lg:w-[370px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#B8BCC1]/50 bg-[#FFFFFF] shadow-sm hover:shadow-lg transition"
+                className="w-[85vw] sm:w-[22.5rem] lg:w-[23rem] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#B8BCC1]/50 bg-[#FFFFFF] shadow-sm hover:shadow-lg transition"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B5190]">
                   <img
@@ -87,7 +87,7 @@ export function EventsSlider({
                     className="h-full w-full object-cover transition duration-500 hover:scale-105"
                   />
                   <div className="absolute left-4 top-4 flex h-14 w-14 flex-col items-center justify-center rounded-xl bg-[#0B5190]/95 text-[#FFFFFF] shadow-md">
-                    <span className="text-[10px] font-bold tracking-wider text-[#F7E31D]">
+                    <span className="text-[0.625rem] font-bold tracking-wider text-[#F7E31D]">
                       {month}
                     </span>
                     <span className="text-xl font-extrabold leading-none">{day}</span>
@@ -122,7 +122,7 @@ export function EventsSlider({
                     {ev.locationText && (
                       <div className="flex items-center gap-1.5">
                         <MapPin className="h-3.5 w-3.5 text-[#ED2027] shrink-0" />
-                        <span className="truncate">{ev.locationText}</span>
+                        <span className="min-w-0">{ev.locationText}</span>
                       </div>
                     )}
                   </div>

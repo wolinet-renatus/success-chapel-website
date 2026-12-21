@@ -5,15 +5,15 @@ import React, { useState, useEffect } from 'react'
 import { useDebounce } from '@/utilities/useDebounce'
 import { useRouter } from 'next/navigation'
 
-export const Search: React.FC = () => {
-  const [value, setValue] = useState('')
+export const Search: React.FC<{ query: string }> = ({ query }) => {
+  const [value, setValue] = useState(query)
   const router = useRouter()
 
   const debouncedValue = useDebounce(value)
 
   useEffect(() => {
-    router.push(`/search${debouncedValue ? `?q=${debouncedValue}` : ''}`)
-  }, [debouncedValue, router])
+    if (debouncedValue !== query) router.replace(`/search?q=${encodeURIComponent(debouncedValue)}`)
+  }, [debouncedValue, query, router])
 
   return (
     <div>
@@ -27,6 +27,7 @@ export const Search: React.FC = () => {
         </Label>
         <Input
           id="search"
+          value={value}
           onChange={(event) => {
             setValue(event.target.value)
           }}

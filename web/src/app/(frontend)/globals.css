@@ -4,13 +4,31 @@
 @config '../../../tailwind.config.mjs';
 
 @custom-variant dark (&:is([data-theme='dark'] *));
-@custom-variant sm (@media (width >= theme(--breakpoint-sm)));
-@custom-variant md (@media (width >= theme(--breakpoint-md)));
-@custom-variant lg (@media (width >= theme(--breakpoint-lg)));
-@custom-variant xl (@media (width >= theme(--breakpoint-xl)));
-@custom-variant 2xl (@media (width >= theme(--breakpoint-2xl)));
+/* Container queries resolve rem against the visitor's selected font size. */
+@custom-variant compact (@container site (width < 22rem));
+@custom-variant max-sm (@container site (width < 40rem));
+@custom-variant wide-nav (@container site (width >= 76rem));
+@custom-variant sm (@container site (width >= theme(--breakpoint-sm)));
+@custom-variant md (@container site (width >= theme(--breakpoint-md)));
+@custom-variant lg (@container site (width >= theme(--breakpoint-lg)));
+@custom-variant xl (@container site (width >= theme(--breakpoint-xl)));
+@custom-variant 2xl (@container site (width >= theme(--breakpoint-2xl)));
 
 @layer base {
+  body {
+    container: site / inline-size;
+    overflow-wrap: anywhere;
+  }
+
+  :where(main, footer) :where(input, select, textarea, iframe, video) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :where(main, footer) :where(.flex, .grid) > * {
+    min-width: 0;
+  }
+
   h1,
   h2,
   h3,

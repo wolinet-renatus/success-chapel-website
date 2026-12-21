@@ -141,7 +141,7 @@ export function HeroSlider({
           </div>
 
           {/* Primary Mobile-First CTAs (Logo Palette Only) */}
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 sm:pt-2 max-sm:[&>*]:px-2 max-sm:[&>*]:py-3 max-sm:[&>*]:text-center">
+          <div className="grid grid-cols-2 compact:grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:gap-3 sm:pt-2 max-sm:[&>*]:px-2 max-sm:[&>*]:py-3 max-sm:[&>*]:text-center">
             <a
               href={youtubeChannelUrl}
               target="_blank"

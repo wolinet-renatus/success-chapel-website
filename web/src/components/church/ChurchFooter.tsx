@@ -16,6 +16,7 @@ export interface FooterChurchData {
   radioStationName: string
   contactEmail?: string
   contactPhone?: string
+  whatsapp?: string
 }
 
 export interface FooterBranchItem {

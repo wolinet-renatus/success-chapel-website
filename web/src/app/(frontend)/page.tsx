@@ -514,7 +514,7 @@ export default async function HomePage({
                       loading="lazy"
                       className="h-full w-full object-cover"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-[#0B5190]/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F7E31D]">
+                    <span className="absolute left-4 top-4 rounded-full bg-[#0B5190]/95 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-[#F7E31D]">
                       {b.status}
                     </span>
                   </div>

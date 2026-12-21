@@ -80,7 +80,7 @@ export function GivingForm({ lang = 'en' }: { lang?: 'en' | 'sw' }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Frequency Toggle */}
-      <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+      <div className="grid grid-cols-2 compact:grid-cols-1 gap-2 rounded-xl bg-slate-100 p-1">
         {(['one_time', 'monthly'] as const).map((freq) => (
           <button
             key={freq}
@@ -111,7 +111,7 @@ export function GivingForm({ lang = 'en' }: { lang?: 'en' | 'sw' }) {
         >
           {lang === 'sw' ? 'Kiasi (TZS)' : 'Amount (TZS)'}
         </label>
-        <div className="mb-3 grid grid-cols-3 sm:grid-cols-5 gap-2">
+        <div className="mb-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,5rem),1fr))] gap-2">
           {PRESET_AMOUNTS.map((preset) => (
             <button
               key={preset}

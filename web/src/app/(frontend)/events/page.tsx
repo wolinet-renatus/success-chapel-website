@@ -117,7 +117,7 @@ export default async function EventsPage({
                       className="h-full w-full object-cover"
                     />
                     <div className="absolute left-4 top-4 flex h-14 w-14 flex-col items-center justify-center rounded-xl bg-[#0B5190]/95 text-white shadow-md">
-                      <span className="text-[10px] font-bold tracking-wider text-[#F7E31D]">
+                      <span className="text-[0.625rem] font-bold tracking-wider text-[#F7E31D]">
                         {month}
                       </span>
                       <span className="text-xl font-extrabold leading-none">{day}</span>
