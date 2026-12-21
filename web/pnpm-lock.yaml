@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@payloadcms/admin-bar':
-        specifier: 3.96.0
-        version: 3.96.0(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+        specifier: 3.97.0
+        version: 3.97.0(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@payloadcms/db-postgres':
         specifier: 3.96.0
         version: 3.96.0(payload@3.96.0(graphql@16.15.0)(supports-color@7.2.0)(typescript@5.7.3))(supports-color@7.2.0)
@@ -1581,8 +1581,8 @@ packages:
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
 
-  '@payloadcms/admin-bar@3.96.0':
-    resolution: {integrity: sha512-Ljpsjl0H7ThGdw+0IeWKMVt/RctnKlyOi2dLi/OX0AKkZ+FZbPWbp4DexJF3caC3MeIaPHugJhg08E2hje4m/w==}
+  '@payloadcms/admin-bar@3.97.0':
+    resolution: {integrity: sha512-vLmASNIJfdELx63b8QrEZ9MOxC3nTXl5C0jDtLZbhHmKyKOuYD+VBPVKM+1q1t42wRaKm/iiqXxnuzpiNfq95w==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ~19.0.9 || ~19.1.10 || ~19.2.9 || ^19.3.1
@@ -6440,7 +6440,7 @@ snapshots:
 
   '@oxc-project/types@0.163.0': {}
 
-  '@payloadcms/admin-bar@3.96.0(react-dom@19.2.9(react@19.2.9))(react@19.2.9)':
+  '@payloadcms/admin-bar@3.97.0(react-dom@19.2.9(react@19.2.9))(react@19.2.9)':
     dependencies:
       react: 19.2.9
       react-dom: 19.2.9(react@19.2.9)
