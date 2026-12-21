@@ -183,13 +183,15 @@ jobs:
 
             # 6. Health check & cleanup old images
             HTTP_CODE="000"
-            for _ in $(seq 1 15); do
+            for _ in $(seq 1 25); do
               HTTP_CODE="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${APP_PORT}/" || echo "000")"
               [ "$HTTP_CODE" = "200" ] && break
               sleep 2
             done
 
             echo "[deploy] Live health check HTTP status: $HTTP_CODE"
+            echo "[deploy] Database schema sync status:"
+            docker logs scw-web 2>&1 | grep '\[db-sync\]' || true
             docker image prune -f >/dev/null || true
 
             if [ "$HTTP_CODE" != "200" ]; then

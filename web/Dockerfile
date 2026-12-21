@@ -28,6 +28,11 @@ ENV NODE_OPTIONS="--max-old-space-size=4096 --no-deprecation"
 
 RUN corepack enable && corepack prepare pnpm@10.12.4 --activate && pnpm run build
 
+# Bundle drizzle-kit runtime API into standalone node_modules for production auto-schema sync
+RUN mkdir -p /app/.next/standalone/node_modules/drizzle-kit && \
+    DK_DIR="$(node -e 'const dbPg = require.resolve("@payloadcms/db-postgres"); const drz = require.resolve("@payloadcms/drizzle", { paths: [dbPg] }); console.log(require("path").dirname(require.resolve("drizzle-kit/api", { paths: [drz] })))')" && \
+    cp "$DK_DIR/package.json" "$DK_DIR/api.js" "$DK_DIR/api.mjs" /app/.next/standalone/node_modules/drizzle-kit/
+
 # 3. Minimal production runner (no source code, no build tools)
 FROM base AS runner
 WORKDIR /app

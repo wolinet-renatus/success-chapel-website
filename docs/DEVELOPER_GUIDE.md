@@ -194,3 +194,33 @@ Always reuse the centralised CSS variables (never invent random colors):
 | `--scc-flame` | `#ED8D37` | Events & Announcements highlights |
 | `--scc-silver` | `#B8BCC1` | Subtle dividers, neutral borders, secondary metadata |
 | `--scc-white` | `#FFFFFF` | Dominant surface for cards, sidebar, and header |
+
+---
+
+## 6. Database Schema Changes & Automatic Live Sync
+
+Success Chapel runs **two complementary database sync layers** so adding new fields works automatically like Spring Boot (`ddl-auto=update`) while still supporting formal migrations when needed:
+
+### 1. Automatic Additive Schema Sync (Zero Extra Commands)
+When you add any of the following in `web/src/collections/*.ts` or `web/src/globals/*.ts` and push/merge to `main`:
+- New fields (`text`, `number`, `checkbox`, `date`, `richText`, `relationship`, `upload`, `select`, `localized`, `array`, `blocks`)
+- New options added to an existing `select` / `radio` field
+- Brand-new Collections or Globals (including `_locales`, `_rels`, and `payload_locked_documents_rels` columns)
+- New indexes or foreign keys
+
+**What happens automatically:**
+- **Locally (`pnpm dev`):** Payload's Postgres adapter pushes schema changes automatically on startup.
+- **On Live Server (`scw.wolinet.com`, `NODE_ENV=production`):** On container startup, `syncDatabaseOnInit` (`web/src/utilities/syncDatabaseOnInit.ts`) acquires a PostgreSQL advisory lock, introspects the live schema, and applies all **non-destructive additive DDL statements** (`CREATE TYPE`, `ALTER TYPE ... ADD VALUE IF NOT EXISTS`, `CREATE TABLE IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN`, `ADD CONSTRAINT`, `CREATE INDEX IF NOT EXISTS`).
+- Existing live data is **never** dropped or truncated. If a newly added `required: true` column has no `defaultValue` on a table that already contains rows, `NOT NULL` is relaxed safely at the DB level so existing rows remain intact.
+- Remember to regenerate TypeScript types after schema edits:
+  ```bash
+  pnpm generate:types
+  ```
+
+### 2. Explicit Payload Migrations (For Column Renames, Backfills & Drops)
+If you ever need to **rename** a column while preserving existing data, change a column's SQL type, backfill values, or intentionally drop an obsolete column/table:
+```bash
+cd web
+pnpm migrate:create describe_your_change
+```
+Commit the generated files under `web/src/migrations/` (including the updated `web/src/migrations/index.ts`). On deployment, `syncDatabaseOnInit` executes unapplied explicit migrations non-interactively inside a database transaction **before** running additive schema sync.
