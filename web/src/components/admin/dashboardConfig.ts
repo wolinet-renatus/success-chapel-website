@@ -61,10 +61,18 @@ export const DASHBOARD_SECTION_ORDER: Array<{
       {
         slug: 'events',
         entityType: 'collection',
-        title: 'Events',
+        title: 'Events Calendar',
         description: 'Upcoming services and calendar cards',
         accent: 'flame',
         icon: 'calendar',
+      },
+      {
+        slug: 'events-gallery',
+        entityType: 'collection',
+        title: 'Events Gallery',
+        description: 'Upload photos or choose from Media',
+        accent: 'blue',
+        icon: 'image',
       },
       {
         slug: 'announcements',

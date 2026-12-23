@@ -25,6 +25,17 @@ export const Media: CollectionConfig = {
   },
   fields: [
     {
+      name: 'showToGallery',
+      label: 'Add to Gallery',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        description:
+          'Show this image in the public Events Gallery. Direct gallery entries are displayed separately from this setting.',
+        condition: (data) => !data?.mimeType || data.mimeType.startsWith('image/'),
+      },
+    },
+    {
       name: 'alt',
       type: 'text',
       //required: true,

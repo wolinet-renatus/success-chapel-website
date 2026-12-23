@@ -75,6 +75,7 @@ export interface Config {
     'church-branches': ChurchBranch;
     sermons: Sermon;
     events: Event;
+    'events-gallery': EventsGallery;
     ministries: Ministry;
     announcements: Announcement;
     'prayer-requests': PrayerRequest;
@@ -105,6 +106,7 @@ export interface Config {
     'church-branches': ChurchBranchesSelect<false> | ChurchBranchesSelect<true>;
     sermons: SermonsSelect<false> | SermonsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
+    'events-gallery': EventsGallerySelect<false> | EventsGallerySelect<true>;
     ministries: MinistriesSelect<false> | MinistriesSelect<true>;
     announcements: AnnouncementsSelect<false> | AnnouncementsSelect<true>;
     'prayer-requests': PrayerRequestsSelect<false> | PrayerRequestsSelect<true>;
@@ -298,6 +300,10 @@ export interface Post {
  */
 export interface Media {
   id: number;
+  /**
+   * Show this image in the public Events Gallery. Direct gallery entries are displayed separately from this setting.
+   */
+  showToGallery?: boolean | null;
   alt?: string | null;
   caption?: {
     root: {
@@ -913,6 +919,18 @@ export interface Event {
   createdAt: string;
 }
 /**
+ * Upload or choose a photo to publish it here. The public gallery also includes images marked Add to Gallery in Media.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events-gallery".
+ */
+export interface EventsGallery {
+  id: number;
+  image: number | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ministries".
  */
@@ -1282,6 +1300,10 @@ export interface PayloadLockedDocument {
         value: number | Event;
       } | null)
     | ({
+        relationTo: 'events-gallery';
+        value: number | EventsGallery;
+      } | null)
+    | ({
         relationTo: 'ministries';
         value: number | Ministry;
       } | null)
@@ -1534,6 +1556,7 @@ export interface PostsSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  showToGallery?: T;
   alt?: T;
   caption?: T;
   folder?: T;
@@ -1734,6 +1757,15 @@ export interface EventsSelect<T extends boolean = true> {
   locationText?: T;
   description?: T;
   registrationUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events-gallery_select".
+ */
+export interface EventsGallerySelect<T extends boolean = true> {
+  image?: T;
   updatedAt?: T;
   createdAt?: T;
 }

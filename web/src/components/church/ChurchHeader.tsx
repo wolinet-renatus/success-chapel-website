@@ -29,6 +29,50 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
   const navItems = lang === 'sw' && navItemsSw.length > 0 ? navItemsSw : navItemsEn
   const langToggleHref = nextLang === 'sw' ? `${pathname}?lang=sw` : pathname
 
+  function eventsMenu(item: CmsNavItem, mobile = false) {
+    const suffix = lang === 'sw' ? '?lang=sw' : ''
+    return (
+      <details
+        key={item.url}
+        className="relative"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') event.currentTarget.open = false
+        }}
+      >
+        <summary
+          className={
+            mobile ? 'cursor-pointer px-3 py-2.5 text-sm font-semibold' : 'cursor-pointer px-1 py-1'
+          }
+        >
+          {item.label}
+        </summary>
+        <div
+          className={mobile ? 'pl-4' : 'absolute right-0 w-52 rounded-lg bg-white p-2 shadow-lg'}
+        >
+          {[
+            ['/events', lang === 'sw' ? 'Kalenda ya Matukio' : 'Events Calendar'],
+            ['/events/gallery', lang === 'sw' ? 'Picha za Matukio' : 'Events Gallery'],
+          ].map(([url, label]) => (
+            <Link
+              key={url}
+              href={url + suffix}
+              className="block rounded-md px-3 py-2 hover:bg-slate-100"
+              onClick={(event) => {
+                event.currentTarget.closest('details')?.removeAttribute('open')
+                setMobileOpen(false)
+              }}
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+      </details>
+    )
+  }
+
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#B8BCC1]/45 bg-[#FFFFFF]/98 text-[#0B5190] backdrop-blur-md shadow-xs">
       <div className="flex min-h-20 w-full items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 2xl:gap-4 2xl:px-8">
@@ -55,7 +99,9 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
           aria-label="Main navigation"
         >
           {navItems.map((item) =>
-            item.newTab ? (
+            item.url.split('?')[0] === '/events' ? (
+              eventsMenu(item)
+            ) : item.newTab ? (
               <a
                 key={`${item.label}-${item.url}`}
                 href={item.url}
@@ -126,18 +172,24 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
 
       {/* Full-Width Mobile Drawer */}
       {mobileOpen && (
-        <div className={`max-h-[calc(100dvh-5rem-1px)] overflow-y-auto w-full border-t border-[#B8BCC1]/45 bg-[#FFFFFF] px-4 sm:px-8 pb-5 pt-3 shadow-lg ${mobileOnly}`}>
+        <div
+          className={`max-h-[calc(100dvh-5rem-1px)] overflow-y-auto w-full border-t border-[#B8BCC1]/45 bg-[#FFFFFF] px-4 sm:px-8 pb-5 pt-3 shadow-lg ${mobileOnly}`}
+        >
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-            {navItems.map((item) => (
-              <Link
-                key={`${item.label}-${item.url}`}
-                href={item.url}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-[#0B5190] hover:bg-[#3086BA]/10"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item) =>
+              item.url.split('?')[0] === '/events' ? (
+                eventsMenu(item, true)
+              ) : (
+                <Link
+                  key={`${item.label}-${item.url}`}
+                  href={item.url}
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-semibold text-[#0B5190] hover:bg-[#3086BA]/10"
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
           <div className="mt-3 flex compact:flex-col gap-2 border-t border-[#B8BCC1]/45 pt-3">
             <button
