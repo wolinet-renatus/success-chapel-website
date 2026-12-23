@@ -1,3 +1,4 @@
+import { ensureGallerySchema } from './hooks/ensureGallerySchema'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import sharp from 'sharp'
 import path from 'path'
@@ -7,6 +8,7 @@ import { fileURLToPath } from 'url'
 import { Announcements } from './collections/Announcements'
 import { Categories } from './collections/Categories'
 import { ChurchBranches } from './collections/ChurchBranches'
+import { EventsGallery } from './collections/EventsGallery'
 import { Events } from './collections/Events'
 import { GivingRecords } from './collections/GivingRecords'
 import { Media } from './collections/Media'
@@ -91,6 +93,7 @@ export default buildConfig({
   },
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,
+  onInit: ensureGallerySchema,
   db: postgresAdapter({
     migrationDir: path.resolve(dirname, 'migrations'),
     pool: {
@@ -109,6 +112,7 @@ export default buildConfig({
     ChurchBranches,
     Sermons,
     Events,
+    EventsGallery,
     Ministries,
     Announcements,
     PrayerRequests,
