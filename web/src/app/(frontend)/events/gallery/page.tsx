@@ -1,3 +1,4 @@
+import GalleryViewer from './GalleryViewer'
 import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@payload-config'
@@ -24,13 +25,33 @@ export default async function GalleryPage({
     collection: 'media',
     depth: 0,
     sort: '-id',
-    limit: 24,
-    page: Number.isSafeInteger(page) && page > 0 ? page : 1,
+    pagination: false,
+    select: {
+      url: true,
+      alt: true,
+      filename: true,
+      mimeType: true,
+      sizes: { medium: { url: true } },
+    },
     where: {
       or: [{ showToGallery: { equals: true } }, ...(ids.length ? [{ id: { in: ids } }] : [])],
       mimeType: { like: 'image/' },
     },
   })
+  const images = photos.docs.flatMap((photo) =>
+    photo.url && photo.mimeType?.startsWith('image/')
+      ? [
+          {
+            src: photo.url,
+            thumbnail: photo.sizes?.medium?.url || photo.url,
+            alt: photo.alt || photo.filename || (sw ? 'Picha' : 'Photo'),
+          },
+        ]
+      : [],
+  )
+  const limit = 24
+  const pages = Math.ceil(images.length / limit)
+  const current = Number.isSafeInteger(page) && page > 0 && page <= pages ? page : 1
   const href = (n: number) => `?page=${n}${sw ? '&lang=sw' : ''}`
   return (
     <main className="min-h-screen bg-slate-50 pb-20">
@@ -48,32 +69,11 @@ export default async function GalleryPage({
         </div>
       </section>
       <div className="container mx-auto mt-10 text-[#0B5190]">
-        {!photos.docs.length && <p>{sw ? 'Hakuna picha kwa sasa.' : 'No photos to show yet.'}</p>}
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {photos.docs.map(
-            (photo) =>
-              photo.url &&
-              photo.mimeType?.startsWith('image/') && (
-                <a
-                  key={photo.id}
-                  href={photo.url}
-                  className="group overflow-hidden rounded-xl bg-white shadow-sm"
-                >
-                  <img
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition-transform group-hover:scale-105"
-                    src={photo.sizes?.medium?.url || photo.url}
-                    alt={photo.alt || photo.filename || (sw ? 'Picha' : 'Photo')}
-                  />
-                </a>
-              ),
-          )}
-        </div>
+        {!images.length && <p>{sw ? 'Hakuna picha kwa sasa.' : 'No photos to show yet.'}</p>}
+        <GalleryViewer images={images} sw={sw} start={(current - 1) * limit} limit={limit} />
         <nav className="mt-8 flex justify-center gap-8 font-semibold">
-          {photos.prevPage && (
-            <Link href={href(photos.prevPage)}>← {sw ? 'Nyuma' : 'Previous'}</Link>
-          )}
-          {photos.nextPage && <Link href={href(photos.nextPage)}>{sw ? 'Mbele' : 'Next'} →</Link>}
+          {current > 1 && <Link href={href(current - 1)}>← {sw ? 'Nyuma' : 'Previous'}</Link>}
+          {current < pages && <Link href={href(current + 1)}>{sw ? 'Mbele' : 'Next'} →</Link>}
         </nav>
       </div>
     </main>

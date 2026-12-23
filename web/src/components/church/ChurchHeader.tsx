@@ -1,9 +1,9 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { Globe, Heart, LogIn, Menu, Play, Radio, X } from 'lucide-react'
+import { ChevronDown, Globe, Heart, LogIn, Menu, Play, Radio, X } from 'lucide-react'
 import { useRadio } from './RadioProvider'
 
 export interface CmsNavItem {
@@ -30,46 +30,14 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
   const langToggleHref = nextLang === 'sw' ? `${pathname}?lang=sw` : pathname
 
   function eventsMenu(item: CmsNavItem, mobile = false) {
-    const suffix = lang === 'sw' ? '?lang=sw' : ''
     return (
-      <details
+      <EventsMenu
         key={item.url}
-        className="relative"
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
-        }}
-        onKeyDown={(event) => {
-          if (event.key === 'Escape') event.currentTarget.open = false
-        }}
-      >
-        <summary
-          className={
-            mobile ? 'cursor-pointer px-3 py-2.5 text-sm font-semibold' : 'cursor-pointer px-1 py-1'
-          }
-        >
-          {item.label}
-        </summary>
-        <div
-          className={mobile ? 'pl-4' : 'absolute right-0 w-52 rounded-lg bg-white p-2 shadow-lg'}
-        >
-          {[
-            ['/events', lang === 'sw' ? 'Kalenda ya Matukio' : 'Events Calendar'],
-            ['/events/gallery', lang === 'sw' ? 'Picha za Matukio' : 'Events Gallery'],
-          ].map(([url, label]) => (
-            <Link
-              key={url}
-              href={url + suffix}
-              className="block rounded-md px-3 py-2 hover:bg-slate-100"
-              onClick={(event) => {
-                event.currentTarget.closest('details')?.removeAttribute('open')
-                setMobileOpen(false)
-              }}
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-      </details>
+        label={item.label}
+        sw={lang === 'sw'}
+        mobile={mobile}
+        onNavigate={() => setMobileOpen(false)}
+      />
     )
   }
 
@@ -216,5 +184,114 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
         </div>
       )}
     </header>
+  )
+}
+
+function EventsMenu({
+  label,
+  sw,
+  mobile,
+  onNavigate,
+}: {
+  label: string
+  sw: boolean
+  mobile: boolean
+  onNavigate: () => void
+}) {
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const id = mobile ? 'events-mobile' : 'events-desktop'
+  const links = [
+    {
+      url: '/events',
+      title: sw ? 'Kalenda ya Matukio' : 'Events Calendar',
+      description: sw
+        ? 'Angalia tarehe, muda na mahali pa ibada na mikutano ijayo.'
+        : 'Find dates, times and locations for upcoming services and conferences.',
+    },
+    {
+      url: '/events/gallery',
+      title: sw ? 'Picha za Matukio' : 'Events Gallery',
+      description: sw
+        ? 'Tazama picha za ibada, sherehe na huduma zetu kwa jamii.'
+        : 'Browse photos from worship services, celebrations and community outreach.',
+    },
+  ]
+
+  useEffect(() => {
+    if (!open) return
+    function dismiss(event: PointerEvent) {
+      if (!root.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', dismiss)
+    return () => document.removeEventListener('pointerdown', dismiss)
+  }, [open])
+
+  return (
+    <div
+      ref={root}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && open) {
+          setOpen(false)
+          trigger.current?.focus()
+        }
+      }}
+    >
+      <button
+        type="button"
+        ref={trigger}
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+        className={`relative flex cursor-pointer items-center gap-1 rounded-t-md font-semibold transition-colors hover:bg-sky-50 motion-reduce:transition-none ${mobile ? 'w-full justify-between px-3 py-2.5 text-sm' : 'px-1 py-1 2xl:px-2'} ${open ? 'bg-sky-50' : ''}`}
+      >
+        {label}
+        <ChevronDown
+          aria-hidden
+          size={15}
+          className={`transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
+        />
+        <span
+          className={`absolute inset-x-0 bottom-0 h-1 bg-[#F7E31D] transition-transform duration-200 motion-reduce:transition-none ${open ? 'scale-x-100' : 'scale-x-0'}`}
+        />
+      </button>
+      <div
+        id={id}
+        inert={!open}
+        className={`grid transition-[grid-template-rows,opacity,transform] duration-200 ease-out motion-reduce:transition-none ${mobile ? '' : 'absolute inset-x-0 top-full mx-auto max-w-4xl px-4'} ${open ? 'grid-rows-[1fr] opacity-100' : 'pointer-events-none grid-rows-[0fr] -translate-y-2 opacity-0'}`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div
+            className={`mt-1 grid rounded-xl bg-linear-to-r from-[#0B5190] to-[#3086BA] text-white ${mobile ? 'gap-2 p-2' : 'grid-cols-[1fr_2fr_2fr] gap-4 p-4'}`}
+          >
+            {!mobile && (
+              <span className="flex items-center border-r border-[#F7E31D] px-3 text-2xl font-bold">
+                {label}
+              </span>
+            )}
+            {links.map(({ url, title, description }) => (
+              <Link
+                key={url}
+                href={url + (sw ? '?lang=sw' : '')}
+                onClick={() => {
+                  setOpen(false)
+                  onNavigate()
+                }}
+                className="rounded-lg bg-white p-4 text-[#0B5190] shadow-sm transition duration-200 hover:bg-sky-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-yellow-300 motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none"
+              >
+                <span className="block text-base font-bold">{title}</span>
+                <span className="mt-1 block text-sm leading-relaxed font-normal text-slate-600">
+                  {description}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
