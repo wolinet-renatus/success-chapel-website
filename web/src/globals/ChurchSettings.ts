@@ -363,6 +363,27 @@ export const ChurchSettings: GlobalConfig = {
                     },
                   ],
                 },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'video',
+                      type: 'upload',
+                      relationTo: 'media',
+                      label: 'Background Video (MP4, optional)',
+                      admin: { width: '50%' },
+                    },
+                    {
+                      name: 'fallbackVideoPath',
+                      type: 'text',
+                      label: 'Fallback Video Path (e.g. /api/media/file/hero-welcome.mp4)',
+                      admin: {
+                        width: '50%',
+                        placeholder: '/api/media/file/hero-welcome.mp4',
+                      },
+                    },
+                  ],
+                },
               ],
             },
             {

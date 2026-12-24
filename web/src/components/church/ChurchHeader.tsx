@@ -43,7 +43,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#B8BCC1]/45 bg-[#FFFFFF]/98 text-[#0B5190] backdrop-blur-md shadow-xs">
-      <div className="flex min-h-20 w-full items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 2xl:gap-4 2xl:px-8">
+      <div className="flex min-h-20 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 2xl:px-10">
         {/* Official SCC Logo Only — Crisp, Prominent, High Visibility */}
         <Link
           href={lang === 'sw' ? '/?lang=sw' : '/'}
@@ -61,9 +61,9 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
           />
         </Link>
 
-        {/* Desktop navigation */}
+        {/* Desktop navigation — cleanly centered with balanced spacing away from logo */}
         <nav
-          className="hidden wide-nav:flex flex-1 flex-wrap items-center justify-end gap-x-2 pr-2 text-[0.8125rem] font-semibold xl:text-sm 2xl:gap-x-3 2xl:text-[0.9375rem]"
+          className="hidden wide-nav:flex flex-1 items-center justify-center gap-x-4 px-4 text-[0.875rem] font-semibold tracking-[0.01em] xl:gap-x-6 2xl:gap-x-7 2xl:text-[0.9375rem]"
           aria-label="Main navigation"
         >
           {navItems.map((item) =>
@@ -75,7 +75,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="whitespace-nowrap px-1 py-1 2xl:px-2 text-[#0B5190] hover:text-[#3086BA] transition"
+                className="whitespace-nowrap rounded-md px-2 py-1.5 text-[#0B5190] hover:bg-[#3086BA]/10 hover:text-[#3086BA] transition"
               >
                 {item.label}
               </a>
@@ -83,7 +83,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
               <Link
                 key={`${item.label}-${item.url}`}
                 href={item.url}
-                className="whitespace-nowrap px-1 py-1 2xl:px-2 text-[#0B5190] hover:text-[#3086BA] transition"
+                className="whitespace-nowrap rounded-md px-2 py-1.5 text-[#0B5190] hover:bg-[#3086BA]/10 hover:text-[#3086BA] transition"
               >
                 {item.label}
               </Link>

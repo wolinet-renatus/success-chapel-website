@@ -1,13 +1,14 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ChevronLeft, ChevronRight, Heart, MapPin, Youtube } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Heart, MapPin, Pause, Play, Youtube } from 'lucide-react'
 import { RadioListenButton } from './RadioListenButton'
 
 export interface CmsHeroSlide {
   id: string
   image: string
+  video?: string | null
   alt: string
   badge: string
   title: string
@@ -26,17 +27,35 @@ export function HeroSlider({
 }) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [videoPaused, setVideoPaused] = useState(false)
+  const videoRef = useRef<HTMLVideoElement | null>(null)
 
   const slideList = slides.length > 0 ? slides : []
   const count = slideList.length
+  const activeSlide = count > 0 ? slideList[active % count] : null
 
   useEffect(() => {
     if (paused || count <= 1) return
-    const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % count)
-    }, 6500)
+    const timer = setInterval(
+      () => {
+        setActive((prev) => (prev + 1) % count)
+      },
+      activeSlide?.video ? 14000 : 6500,
+    )
     return () => clearInterval(timer)
-  }, [paused, count])
+  }, [paused, count, activeSlide?.video])
+
+  const toggleVideo = () => {
+    const el = videoRef.current
+    if (!el) return
+    if (el.paused) {
+      el.play().catch(() => {})
+      setVideoPaused(false)
+    } else {
+      el.pause()
+      setVideoPaused(true)
+    }
+  }
 
   if (count === 0) return null
 
@@ -51,23 +70,52 @@ export function HeroSlider({
       onMouseLeave={() => setPaused(false)}
       aria-label="Success Chapel Featured Highlights"
     >
-      {/* Cross-fading full-bleed photographic slides */}
-      {slideList.map((s, idx) => (
-        <img
-          key={s.id}
-          src={s.image}
-          alt={s.alt}
-          fetchPriority={idx === 0 ? 'high' : 'auto'}
-          loading={idx === 0 ? 'eager' : 'lazy'}
-          className={`absolute inset-0 h-full w-full object-cover ${
-            idx === 0 ? 'object-center' : 'object-[center_22%]'
-          } transition-opacity duration-1000 ${
-            idx === safeActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
-          }`}
-        />
-      ))}
+      {/* Cross-fading full-bleed video / photographic slides */}
+      {slideList.map((s, idx) =>
+        s.video ? (
+          <video
+            key={s.id}
+            ref={idx === safeActive ? videoRef : undefined}
+            src={s.video}
+            poster={s.image}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload={idx === 0 ? 'auto' : 'metadata'}
+            aria-label={s.alt}
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
+              idx === safeActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
+          />
+        ) : (
+          <img
+            key={s.id}
+            src={s.image}
+            alt={s.alt}
+            fetchPriority={idx === 0 ? 'high' : 'auto'}
+            loading={idx === 0 ? 'eager' : 'lazy'}
+            className={`absolute inset-0 h-full w-full object-cover ${
+              idx === 0 ? 'object-center' : 'object-[center_22%]'
+            } transition-opacity duration-1000 ${
+              idx === safeActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
+          />
+        ),
+      )}
 
-      <div className="absolute inset-0 bg-gradient-to-r from-black/72 via-black/38 to-black/10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/68 via-black/32 to-black/10" />
+
+      {activeSlide?.video && (
+        <button
+          type="button"
+          onClick={toggleVideo}
+          aria-label={videoPaused ? 'Play background video' : 'Pause background video'}
+          className="absolute bottom-4 right-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#FFFFFF]/35 bg-black/45 text-[#FFFFFF] backdrop-blur-xs hover:bg-[#0B5190] transition cursor-pointer"
+        >
+          {videoPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+        </button>
+      )}
 
       <div className="container relative mx-auto py-8 sm:py-12">
         <div className="max-w-3xl space-y-4 sm:space-y-6">

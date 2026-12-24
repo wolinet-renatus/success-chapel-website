@@ -112,18 +112,26 @@ export default async function HomePage({
   const activeBranches = allBranches.filter((b) => b.status !== 'planned')
   const plannedBranches = allBranches.filter((b) => b.status === 'planned')
 
-  const heroSlides: CmsHeroSlide[] = (settings.heroSlides || []).map((s, idx) => ({
-    id: s.id || `slide-${idx}`,
-    image: getMediaUrl(
-      s.image,
-      s.fallbackImagePath || FALLBACK_BRANCH_IMAGES[idx % FALLBACK_BRANCH_IMAGES.length],
-    ),
-    alt: `${s.title} ${s.highlight}`.trim(),
-    badge: s.badge || '',
-    title: s.title || '',
-    highlight: s.highlight || '',
-    subtitle: s.subtitle || '',
-  }))
+  const heroSlides: CmsHeroSlide[] = (settings.heroSlides || []).map((s, idx) => {
+    const slideAny = s as typeof s & {
+      video?: unknown
+      fallbackVideoPath?: string | null
+    }
+    const videoUrl = getMediaUrl(slideAny.video, slideAny.fallbackVideoPath || '')
+    return {
+      id: s.id || `slide-${idx}`,
+      image: getMediaUrl(
+        s.image,
+        s.fallbackImagePath || FALLBACK_BRANCH_IMAGES[idx % FALLBACK_BRANCH_IMAGES.length],
+      ),
+      video: videoUrl || null,
+      alt: `${s.title} ${s.highlight}`.trim(),
+      badge: s.badge || '',
+      title: s.title || '',
+      highlight: s.highlight || '',
+      subtitle: s.subtitle || '',
+    }
+  })
 
   const nextStepsTiles = settings.nextSteps?.tiles || []
   const bank = settings.bankTransferDetails
