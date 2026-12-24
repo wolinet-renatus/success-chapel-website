@@ -1,35 +1,145 @@
 name: Auto-Merge Approved & Trusted PRs
 
 on:
-  pull_request_target:
-    types: [opened, reopened, labeled, ready_for_review, synchronize]
+  workflow_run:
+    workflows: ['CI — Typecheck, Lint & Build']
+    types: [completed]
   pull_request_review:
     types: [submitted]
+  pull_request_target:
+    types: [labeled, ready_for_review]
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
 jobs:
   auto-merge:
-    name: Enable Auto-Merge (Squash)
+    name: Gate on CI, Squash-Merge & Trigger Staging Deploy
     runs-on: ubuntu-latest
-    if: ${{ !github.event.pull_request.draft }}
 
     steps:
-      - name: Enable GitHub auto-merge when eligible
+      - name: Verify CI success, merge eligible PR, and dispatch staging deploy
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          AUTHOR_ASSOC: ${{ github.event.pull_request.author_association }}
           REPO: ${{ github.repository }}
-          HAS_AUTOMERGE_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'automerge') }}
-          IS_APPROVED: ${{ github.event.review.state == 'approved' }}
+          EVENT_NAME: ${{ github.event_name }}
+          WF_EVENT: ${{ github.event.workflow_run.event }}
+          WF_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          WF_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          PR_NUMBER_EVENT: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA_EVENT: ${{ github.event.pull_request.head.sha }}
         run: |
-          if [ "$IS_APPROVED" = "true" ] || [ "$HAS_AUTOMERGE_LABEL" = "true" ] || [ "$AUTHOR_ASSOC" = "OWNER" ] || [ "$AUTHOR_ASSOC" = "MEMBER" ] || [ "$AUTHOR_ASSOC" = "COLLABORATOR" ] || [ "$PR_AUTHOR" = "dependabot[bot]" ] || [ "$PR_AUTHOR" = "renovate[bot]" ]; then
-            echo "Enabling squash auto-merge for PR #$PR_NUMBER (author: $PR_AUTHOR, role: $AUTHOR_ASSOC)"
-            gh pr merge "$PR_NUMBER" --repo "$REPO" --auto --squash --delete-branch
-          else
-            echo "PR #$PR_NUMBER awaiting approval or 'automerge' label — skipping auto-merge."
-          fi
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+
+          repo = os.environ["REPO"]
+          event_name = os.environ["EVENT_NAME"]
+          ci_check_name = "Typecheck & Production Build (web)"
+
+          def run_gh(args, check=True):
+              res = subprocess.run(["gh", *args], capture_output=True, text=True)
+              if check and res.returncode != 0:
+                  print(res.stdout)
+                  print(res.stderr, file=sys.stderr)
+                  sys.exit(res.returncode)
+              return res
+
+          def ci_passed_for_sha(sha):
+              res = run_gh(["api", f"repos/{repo}/commits/{sha}/check-runs"])
+              data = json.loads(res.stdout)
+              runs = [r for r in data.get("check_runs", []) if r.get("name") == ci_check_name]
+              if not runs:
+                  return False
+              latest = sorted(runs, key=lambda r: r.get("id", 0))[-1]
+              return latest.get("status") == "completed" and latest.get("conclusion") == "success"
+
+          candidates = []
+          if event_name == "workflow_run":
+              wf_event = os.environ.get("WF_EVENT", "")
+              wf_conclusion = os.environ.get("WF_CONCLUSION", "")
+              head_sha = os.environ.get("WF_HEAD_SHA", "")
+              if wf_event != "pull_request" or wf_conclusion != "success":
+                  print(f"Skipping workflow_run (event={wf_event}, conclusion={wf_conclusion}).")
+                  sys.exit(0)
+              res = run_gh([
+                  "pr", "list", "--repo", repo, "--state", "open", "--base", "main",
+                  "--json", "number,headRefOid,isDraft,author,authorAssociation,labels"
+              ])
+              for pr in json.loads(res.stdout):
+                  if pr.get("headRefOid") == head_sha:
+                      candidates.append(pr)
+          else:
+              pr_num = os.environ.get("PR_NUMBER_EVENT", "")
+              head_sha = os.environ.get("PR_HEAD_SHA_EVENT", "")
+              if not pr_num or not head_sha:
+                  print("No pull_request context found; exiting.")
+                  sys.exit(0)
+              if not ci_passed_for_sha(head_sha):
+                  print(f"Waiting for CI check '{ci_check_name}' to succeed on {head_sha[:8]} before merging PR #{pr_num}.")
+                  sys.exit(0)
+              res = run_gh([
+                  "pr", "view", pr_num, "--repo", repo,
+                  "--json", "number,state,baseRefName,headRefOid,isDraft,author,authorAssociation,labels"
+              ])
+              pr = json.loads(res.stdout)
+              if pr.get("state") == "OPEN" and pr.get("baseRefName") == "main":
+                  candidates.append(pr)
+
+          if not candidates:
+              print("No matching open PR targeting main found.")
+              sys.exit(0)
+
+          trusted_assocs = {"OWNER", "MEMBER", "COLLABORATOR"}
+          trusted_bots = {"dependabot[bot]", "app/dependabot", "renovate[bot]", "app/renovate"}
+
+          for pr in candidates:
+              pr_num = str(pr["number"])
+              head_sha = pr["headRefOid"]
+              if pr.get("isDraft"):
+                  print(f"PR #{pr_num} is a draft — skipping auto-merge.")
+                  continue
+
+              author_login = (pr.get("author") or {}).get("login", "")
+              assoc = pr.get("authorAssociation", "")
+              labels = {lbl.get("name", "") for lbl in pr.get("labels", [])}
+              has_label = "automerge" in labels
+
+              reviews_res = run_gh(["api", f"repos/{repo}/pulls/{pr_num}/reviews"])
+              reviews = json.loads(reviews_res.stdout)
+              is_approved = any(r.get("state") == "APPROVED" for r in reviews)
+
+              eligible = (
+                  assoc in trusted_assocs
+                  or author_login in trusted_bots
+                  or has_label
+                  or is_approved
+              )
+              if not eligible:
+                  print(f"PR #{pr_num} (author={author_login}, role={assoc}) awaiting approval or 'automerge' label.")
+                  continue
+
+              # Check if PR modifies web/ or deploy-staging.yml so we know whether to dispatch staging deploy
+              files_res = run_gh(["pr", "view", pr_num, "--repo", repo, "--json", "files"])
+              changed_files = [f.get("path", "") for f in json.loads(files_res.stdout).get("files", [])]
+              needs_deploy = any(
+                  p.startswith("web/") or p == ".github/workflows/deploy-staging.yml"
+                  for p in changed_files
+              )
+
+              print(f"CI passed on {head_sha[:8]}. Squash-merging eligible PR #{pr_num} (author={author_login}, role={assoc})...")
+              run_gh([
+                  "pr", "merge", pr_num, "--repo", repo,
+                  "--squash", "--delete-branch", "--match-head-commit", head_sha
+              ])
+
+              if needs_deploy:
+                  print(f"PR #{pr_num} merged and touched web/ or deploy-staging.yml — dispatching deploy-staging.yml on main...")
+                  run_gh(["workflow", "run", "deploy-staging.yml", "--repo", repo, "--ref", "main"])
+              else:
+                  print(f"PR #{pr_num} merged (no web/ changes — skipping staging deploy dispatch).")
+          PY
