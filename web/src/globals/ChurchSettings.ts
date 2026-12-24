@@ -491,10 +491,46 @@ export const ChurchSettings: GlobalConfig = {
             {
               name: 'sermonsPage',
               type: 'group',
-              label: 'Sermons / Watch Page Intro',
+              label: 'Sermons / Watch Page Intro & Amazon Books',
               fields: [
                 { name: 'heroHeading', type: 'text', localized: true },
                 { name: 'heroDescription', type: 'textarea', localized: true },
+                {
+                  name: 'amazonBooksUrl',
+                  type: 'text',
+                  label: "Senior Pastor's Amazon Books URL",
+                  defaultValue:
+                    'https://www.amazon.com/s?k=Sako+Mayrick&i=stripbooks-intl-ship&crid=7UON78VAPRH3&sprefix=sako+mayrick%2Cstripbooks-intl-ship%2C699&ref=nb_sb_noss_1',
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'amazonBooksHeading',
+                      type: 'text',
+                      localized: true,
+                      label: 'Amazon Books Heading',
+                      defaultValue: 'Books by Rev. Dr. Sako Mayrick',
+                      admin: { width: '55%' },
+                    },
+                    {
+                      name: 'amazonBooksCtaLabel',
+                      type: 'text',
+                      localized: true,
+                      label: 'Amazon Books Button Label',
+                      defaultValue: 'View Books on Amazon',
+                      admin: { width: '45%' },
+                    },
+                  ],
+                },
+                {
+                  name: 'amazonBooksDescription',
+                  type: 'textarea',
+                  localized: true,
+                  label: 'Amazon Books Description',
+                  defaultValue:
+                    'Explore published Christian teachings and spiritual growth books by Senior Pastor Rev. Dr. Sako Mayrick, available worldwide on Amazon.',
+                },
               ],
             },
             {

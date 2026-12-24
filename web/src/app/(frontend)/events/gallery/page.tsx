@@ -63,9 +63,14 @@ export default async function GalleryPage({
           >
             ← {sw ? 'Kalenda ya Matukio' : 'Events Calendar'}
           </Link>
-          <h1 className="text-3xl font-extrabold sm:text-5xl">
+          <h1 className="text-3xl font-extrabold sm:text-5xl tracking-tight">
             {sw ? 'Picha za Matukio' : 'Events Gallery'}
           </h1>
+          <p className="max-w-2xl text-sm sm:text-base text-slate-200 leading-relaxed">
+            {sw
+              ? 'Tazama picha halisi za ibada, ubatizo, maombi na ushirika katika Success Chapel — Nzinje Zuzu, Dodoma.'
+              : 'Moments from worship services, baptisms, prayer, and fellowship at Success Chapel — Nzinje Zuzu, Dodoma.'}
+          </p>
         </div>
       </section>
       <div className="container mx-auto mt-10 text-[#0B5190]">

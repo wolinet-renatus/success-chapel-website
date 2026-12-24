@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import {
   ArrowRight,
+  BookOpen,
   Clock,
   ExternalLink,
   Landmark,
@@ -282,17 +283,32 @@ export default async function HomePage({
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-[#B8BCC1]/40 flex items-center justify-between">
+              <div className="mt-5 pt-4 border-t border-[#B8BCC1]/40 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-medium text-[#3086BA]">
                   {latestSermon?.speaker || settings.pastorWelcome?.pastorName}
                 </span>
-                <Link
-                  href={lang === 'sw' ? '/sermons?lang=sw' : '/sermons'}
-                  className="inline-flex items-center gap-1 text-sm font-bold text-[#ED2027] hover:underline"
-                >
-                  <span>{lang === 'sw' ? 'Mahubiri Zaidi' : 'Full Sermon Library'}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={
+                      (settings.sermonsPage as { amazonBooksUrl?: string | null } | undefined)
+                        ?.amazonBooksUrl ||
+                      'https://www.amazon.com/s?k=Sako+Mayrick&i=stripbooks-intl-ship&crid=7UON78VAPRH3&sprefix=sako+mayrick%2Cstripbooks-intl-ship%2C699&ref=nb_sb_noss_1'
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0B5190] hover:text-[#3086BA] hover:underline"
+                  >
+                    <BookOpen className="h-4 w-4 text-[#ED8D37]" />
+                    <span>{lang === 'sw' ? 'Vitabu (Amazon)' : 'Books on Amazon'}</span>
+                  </a>
+                  <Link
+                    href={lang === 'sw' ? '/sermons?lang=sw' : '/sermons'}
+                    className="inline-flex items-center gap-1 text-sm font-bold text-[#ED2027] hover:underline"
+                  >
+                    <span>{lang === 'sw' ? 'Mahubiri Zaidi' : 'Full Sermon Library'}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             </div>
 

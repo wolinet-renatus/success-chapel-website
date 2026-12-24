@@ -21,34 +21,41 @@ export default function GalleryViewer({
     setIndex((i) => (i === null ? null : (i + step + images.length) % images.length))
   }
   const control =
-    'flex min-h-11 cursor-pointer items-center gap-1 rounded-full px-2 text-sm font-semibold hover:bg-white/15 disabled:opacity-40 disabled:cursor-default sm:px-4'
+    'flex min-h-11 cursor-pointer items-center gap-1 rounded-full px-3 text-sm font-semibold hover:bg-white/15 disabled:opacity-40 disabled:cursor-default sm:px-4'
   return (
     <>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {images.slice(start, start + limit).map((photo, i) => (
           <button
             key={photo.src}
             type="button"
             aria-haspopup="dialog"
-            className="group cursor-zoom-in overflow-hidden rounded-xl bg-white shadow-sm"
+            className="group flex flex-col cursor-zoom-in overflow-hidden rounded-2xl border border-[#B8BCC1]/50 bg-white text-left shadow-sm transition hover:border-[#3086BA]/70 hover:shadow-md focus-visible:outline-2 focus-visible:outline-[#0B5190]"
             onClick={() => {
               setIndex(start + i)
               dialog.current?.showModal()
             }}
           >
-            <img
-              loading="lazy"
-              className="aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
-              src={photo.thumbnail}
-              alt={photo.alt}
-            />
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+              <img
+                loading="lazy"
+                className="h-full w-full object-cover object-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
+                src={photo.thumbnail}
+                alt={photo.alt}
+              />
+            </div>
+            <div className="flex-1 px-4 py-3 border-t border-slate-100">
+              <p className="line-clamp-2 text-sm font-semibold text-[#0B5190] leading-snug">
+                {photo.alt}
+              </p>
+            </div>
           </button>
         ))}
       </div>
       <dialog
         ref={dialog}
         aria-label={sw ? 'Picha za Matukio' : 'Events Gallery'}
-        className="fixed inset-0 m-auto w-[94vw] max-w-5xl overflow-hidden rounded-2xl bg-slate-950 p-0 text-white backdrop:bg-black/85"
+        className="fixed inset-0 m-auto w-[94vw] max-w-5xl overflow-hidden rounded-2xl bg-slate-950 p-0 text-white shadow-2xl backdrop:bg-black/85"
         onClose={() => setIndex(null)}
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close()
@@ -61,20 +68,25 @@ export default function GalleryViewer({
         <button
           type="button"
           aria-label={sw ? 'Funga' : 'Close'}
-          className="absolute right-3 top-3 z-10 cursor-pointer rounded-full bg-black/65 p-2.5 hover:bg-[#0B5190]"
+          className="absolute right-3 top-3 z-10 cursor-pointer rounded-full bg-black/65 p-2.5 text-white hover:bg-[#0B5190] transition"
           onClick={() => dialog.current?.close()}
         >
           <X size={22} />
         </button>
         {image && (
-          <img
-            key={image.src}
-            src={image.src}
-            alt={image.alt}
-            className="h-[min(76dvh,calc(95dvh-5rem))] w-full object-contain"
-          />
+          <div className="bg-slate-950">
+            <img
+              key={image.src}
+              src={image.src}
+              alt={image.alt}
+              className="h-[min(72dvh,calc(92dvh-7rem))] w-full object-contain"
+            />
+            <p className="px-5 py-2.5 text-center text-sm font-medium text-slate-200 border-t border-white/10">
+              {image.alt}
+            </p>
+          </div>
         )}
-        <div className="flex items-center justify-between bg-[#0B5190] p-2">
+        <div className="flex items-center justify-between bg-[#0B5190] px-3 py-2">
           <button
             type="button"
             className={control}

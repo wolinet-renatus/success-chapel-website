@@ -2,7 +2,15 @@ import React from 'react'
 import Link from 'next/link'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
-import { ArrowLeft, BookOpen, CheckCircle2, MapPin, ShieldCheck, Users } from 'lucide-react'
+import {
+  ArrowLeft,
+  BookOpen,
+  CheckCircle2,
+  ExternalLink,
+  MapPin,
+  ShieldCheck,
+  Users,
+} from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
@@ -90,13 +98,31 @@ export default async function AboutPage({
                   height={1226}
                   className="w-full h-auto block"
                 />
-                <div className="p-4 border-t border-[#B8BCC1]/40 bg-[#FFFFFF]">
-                  <div className="text-base font-extrabold text-[#0B5190]">
-                    {settings.pastorWelcome?.pastorName}
+                <div className="p-4 border-t border-[#B8BCC1]/40 bg-[#FFFFFF] space-y-3">
+                  <div>
+                    <div className="text-base font-extrabold text-[#0B5190]">
+                      {settings.pastorWelcome?.pastorName}
+                    </div>
+                    <div className="text-xs font-semibold text-[#3086BA] mt-0.5">
+                      {settings.pastorWelcome?.pastorTitle}
+                    </div>
                   </div>
-                  <div className="text-xs font-semibold text-[#3086BA] mt-0.5">
-                    {settings.pastorWelcome?.pastorTitle}
-                  </div>
+                  <a
+                    href={
+                      (settings.sermonsPage as { amazonBooksUrl?: string | null } | undefined)
+                        ?.amazonBooksUrl ||
+                      'https://www.amazon.com/s?k=Sako+Mayrick&i=stripbooks-intl-ship&crid=7UON78VAPRH3&sprefix=sako+mayrick%2Cstripbooks-intl-ship%2C699&ref=nb_sb_noss_1'
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B5190] px-4 py-2.5 text-xs font-bold text-[#FFFFFF] hover:bg-[#3086BA] transition"
+                  >
+                    <BookOpen className="h-4 w-4 text-[#F7E31D]" />
+                    <span>
+                      {lang === 'sw' ? 'Vitabu Kwenye Amazon' : 'Books on Amazon'}
+                    </span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
             </div>
@@ -217,7 +243,9 @@ export default async function AboutPage({
                   0{idx + 1}
                 </div>
                 <h3 className="mt-1.5 text-lg font-extrabold text-[#0B5190]">{val.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#0B5190]/80">{val.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700 font-medium">
+                  {val.description}
+                </p>
               </div>
             ))}
           </div>

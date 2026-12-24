@@ -43,6 +43,11 @@ export default async function SermonsPage({
   }> = []
 
   let youtubeChannelUrl = 'https://www.youtube.com/@rev.dr.sakomayrick4464'
+  let amazonBooksUrl =
+    'https://www.amazon.com/s?k=Sako+Mayrick&i=stripbooks-intl-ship&crid=7UON78VAPRH3&sprefix=sako+mayrick%2Cstripbooks-intl-ship%2C699&ref=nb_sb_noss_1'
+  let amazonBooksHeading = ''
+  let amazonBooksDescription = ''
+  let amazonBooksCtaLabel = ''
   let heroHeading = ''
   let heroDescription = ''
 
@@ -78,6 +83,18 @@ export default async function SermonsPage({
     }
     heroHeading = settingsRes?.sermonsPage?.heroHeading || ''
     heroDescription = settingsRes?.sermonsPage?.heroDescription || ''
+    const sermonsExtra = settingsRes?.sermonsPage as
+      | {
+          amazonBooksUrl?: string | null
+          amazonBooksHeading?: string | null
+          amazonBooksDescription?: string | null
+          amazonBooksCtaLabel?: string | null
+        }
+      | undefined
+    if (sermonsExtra?.amazonBooksUrl) amazonBooksUrl = sermonsExtra.amazonBooksUrl
+    amazonBooksHeading = sermonsExtra?.amazonBooksHeading || ''
+    amazonBooksDescription = sermonsExtra?.amazonBooksDescription || ''
+    amazonBooksCtaLabel = sermonsExtra?.amazonBooksCtaLabel || ''
   } catch {
     // Graceful fallback
   }
@@ -108,16 +125,33 @@ export default async function SermonsPage({
               {heroDescription}
             </p>
           )}
-          <a
-            href={youtubeChannelUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#F7E31D] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0B5190] hover:bg-[#ED8D37] transition"
-          >
-            <Youtube className="h-4 w-4" />
-            <span>{lang === 'sw' ? 'Jiunge na YouTube Yetu' : 'Subscribe on YouTube'}</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={youtubeChannelUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#F7E31D] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#0B5190] hover:bg-[#ED8D37] transition"
+            >
+              <Youtube className="h-4 w-4" />
+              <span>{lang === 'sw' ? 'Jiunge na YouTube Yetu' : 'Subscribe on YouTube'}</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            {amazonBooksUrl && (
+              <a
+                href={amazonBooksUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#FFFFFF]/35 bg-[#FFFFFF]/10 px-4 py-2.5 text-xs sm:text-sm font-bold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B5190] transition backdrop-blur-xs"
+              >
+                <BookOpen className="h-4 w-4 text-[#F7E31D]" />
+                <span>
+                  {amazonBooksCtaLabel ||
+                    (lang === 'sw' ? 'Vitabu Kwenye Amazon' : 'Books on Amazon')}
+                </span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
         </div>
       </section>
 
@@ -237,6 +271,45 @@ export default async function SermonsPage({
           </div>
         )}
       </section>
+
+      {/* Author's Books on Amazon Banner */}
+      {amazonBooksUrl && (
+        <section className="container mx-auto mt-14">
+          <div className="rounded-3xl bg-gradient-to-r from-[#0B5190] to-[#3086BA] p-7 sm:p-10 text-[#FFFFFF] shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#FFFFFF]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#F7E31D]">
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>{lang === 'sw' ? 'Vitabu na Machapisho' : 'Published Books'}</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                {amazonBooksHeading ||
+                  (lang === 'sw'
+                    ? 'Vitabu vya Rev. Dr. Sako Mayrick'
+                    : 'Books by Rev. Dr. Sako Mayrick')}
+              </h2>
+              <p className="text-sm sm:text-base text-[#FFFFFF]/90 leading-relaxed">
+                {amazonBooksDescription ||
+                  (lang === 'sw'
+                    ? 'Pata vitabu vya mafundisho ya Kikristo na ukuaji wa kiroho vilivyoandikwa na Mchungaji Kiongozi Rev. Dr. Sako Mayrick, vinapatikana kimataifa kupitia Amazon.'
+                    : 'Explore published Christian teachings and spiritual growth books by Senior Pastor Rev. Dr. Sako Mayrick, available worldwide on Amazon.')}
+              </p>
+            </div>
+            <a
+              href={amazonBooksUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#F7E31D] px-6 py-3.5 text-sm font-extrabold text-[#0B5190] shadow-md hover:bg-[#ED8D37] hover:text-[#FFFFFF] transition"
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>
+                {amazonBooksCtaLabel ||
+                  (lang === 'sw' ? 'Soma na Nunua Amazon' : 'View Books on Amazon')}
+              </span>
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+        </section>
+      )}
     </div>
   )
 }
