@@ -443,7 +443,7 @@ export default async function HomePage({
               </Link>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {cmsMinistries.map((m, idx) => {
                 const imgUrl = getMediaUrl(
                   m.coverImage,
@@ -456,22 +456,31 @@ export default async function HomePage({
                   <Link
                     key={m.id}
                     href={href}
-                    className="group relative flex min-h-[250px] flex-col justify-end overflow-hidden rounded-2xl bg-[#0B5190] p-6 text-[#FFFFFF] shadow-md"
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-[#B8BCC1]/60 bg-[#FFFFFF] shadow-xs transition hover:border-[#0B5190] hover:shadow-md"
                   >
-                    <img
-                      src={imgUrl}
-                      alt={m.name}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B5190] via-[#0B5190]/60 to-transparent" />
-                    <div className="relative z-10">
-                      <h3 className="text-lg font-bold text-[#FFFFFF]">{m.name}</h3>
-                      {m.shortSummary && (
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#FFFFFF]/85 line-clamp-3">
-                          {m.shortSummary}
-                        </p>
-                      )}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={imgUrl}
+                        alt={m.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <h3 className="text-lg font-extrabold text-[#0B5190] group-hover:text-[#3086BA] transition">
+                          {m.name}
+                        </h3>
+                        {m.shortSummary && (
+                          <p className="mt-1.5 text-sm leading-relaxed text-slate-700 line-clamp-3">
+                            {m.shortSummary}
+                          </p>
+                        )}
+                      </div>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#0B5190] group-hover:text-[#ED8D37] transition">
+                        <span>{lang === 'sw' ? 'Jifunze Zaidi' : 'Learn More'}</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                      </span>
                     </div>
                   </Link>
                 )

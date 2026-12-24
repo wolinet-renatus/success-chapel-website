@@ -92,7 +92,7 @@ export default async function MinistriesPage({
                     src={imgUrl}
                     alt={m.name}
                     loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
