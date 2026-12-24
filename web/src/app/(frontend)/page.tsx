@@ -296,19 +296,13 @@ export default async function HomePage({
                   {latestSermon?.speaker || settings.pastorWelcome?.pastorName}
                 </span>
                 <div className="flex flex-wrap items-center gap-4">
-                  <a
-                    href={
-                      (settings.sermonsPage as { amazonBooksUrl?: string | null } | undefined)
-                        ?.amazonBooksUrl ||
-                      'https://www.amazon.com/s?k=Sako+Mayrick&i=stripbooks-intl-ship&crid=7UON78VAPRH3&sprefix=sako+mayrick%2Cstripbooks-intl-ship%2C699&ref=nb_sb_noss_1'
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href={lang === 'sw' ? '/ebooks?lang=sw' : '/ebooks'}
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0B5190] hover:text-[#3086BA] hover:underline"
                   >
                     <BookOpen className="h-4 w-4 text-[#ED8D37]" />
-                    <span>{lang === 'sw' ? 'Vitabu (Amazon)' : 'Books on Amazon'}</span>
-                  </a>
+                    <span>{lang === 'sw' ? 'Maktaba ya Vitabu' : 'eBooks Gallery'}</span>
+                  </Link>
                   <Link
                     href={lang === 'sw' ? '/sermons?lang=sw' : '/sermons'}
                     className="inline-flex items-center gap-1 text-sm font-bold text-[#ED2027] hover:underline"

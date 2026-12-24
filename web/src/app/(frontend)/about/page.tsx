@@ -107,22 +107,15 @@ export default async function AboutPage({
                       {settings.pastorWelcome?.pastorTitle}
                     </div>
                   </div>
-                  <a
-                    href={
-                      (settings.sermonsPage as { amazonBooksUrl?: string | null } | undefined)
-                        ?.amazonBooksUrl ||
-                      'https://www.amazon.com/s?k=Sako+Mayrick&i=stripbooks-intl-ship&crid=7UON78VAPRH3&sprefix=sako+mayrick%2Cstripbooks-intl-ship%2C699&ref=nb_sb_noss_1'
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href={lang === 'sw' ? '/ebooks?lang=sw' : '/ebooks'}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B5190] px-4 py-2.5 text-xs font-bold text-[#FFFFFF] hover:bg-[#3086BA] transition"
                   >
                     <BookOpen className="h-4 w-4 text-[#F7E31D]" />
                     <span>
-                      {lang === 'sw' ? 'Vitabu Kwenye Amazon' : 'Books on Amazon'}
+                      {lang === 'sw' ? 'Maktaba ya Vitabu (Amazon)' : 'Explore eBooks Gallery'}
                     </span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

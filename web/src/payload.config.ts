@@ -5,6 +5,7 @@ import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { Announcements } from './collections/Announcements'
+import { Books } from './collections/Books'
 import { Categories } from './collections/Categories'
 import { ChurchBranches } from './collections/ChurchBranches'
 import { EventsGallery } from './collections/EventsGallery'
@@ -109,6 +110,7 @@ export default buildConfig({
     Users,
     ChurchBranches,
     Sermons,
+    Books,
     Events,
     EventsGallery,
     Ministries,

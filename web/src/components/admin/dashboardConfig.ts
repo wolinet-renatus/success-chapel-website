@@ -106,6 +106,14 @@ export const DASHBOARD_SECTION_ORDER: Array<{
         icon: 'video',
       },
       {
+        slug: 'books',
+        entityType: 'collection',
+        title: 'eBooks & Books',
+        description: 'Amazon Kindle, paperback & hardcover titles',
+        accent: 'gold',
+        icon: 'file-text',
+      },
+      {
         slug: 'ministries',
         entityType: 'collection',
         title: 'Ministries',

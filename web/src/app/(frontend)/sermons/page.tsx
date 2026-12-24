@@ -136,21 +136,16 @@ export default async function SermonsPage({
               <span>{lang === 'sw' ? 'Jiunge na YouTube Yetu' : 'Subscribe on YouTube'}</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
-            {amazonBooksUrl && (
-              <a
-                href={amazonBooksUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#FFFFFF]/35 bg-[#FFFFFF]/10 px-4 py-2.5 text-xs sm:text-sm font-bold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B5190] transition backdrop-blur-xs"
-              >
-                <BookOpen className="h-4 w-4 text-[#F7E31D]" />
-                <span>
-                  {amazonBooksCtaLabel ||
-                    (lang === 'sw' ? 'Vitabu Kwenye Amazon' : 'Books on Amazon')}
-                </span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            )}
+            <Link
+              href={lang === 'sw' ? '/ebooks?lang=sw' : '/ebooks'}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#FFFFFF]/35 bg-[#FFFFFF]/10 px-4 py-2.5 text-xs sm:text-sm font-bold text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B5190] transition backdrop-blur-xs"
+            >
+              <BookOpen className="h-4 w-4 text-[#F7E31D]" />
+              <span>
+                {amazonBooksCtaLabel ||
+                  (lang === 'sw' ? 'Maktaba ya Vitabu' : 'eBooks Gallery')}
+              </span>
+            </Link>
           </div>
         </div>
       </section>
@@ -294,19 +289,16 @@ export default async function SermonsPage({
                     : 'Explore published Christian teachings and spiritual growth books by Senior Pastor Rev. Dr. Sako Mayrick, available worldwide on Amazon.')}
               </p>
             </div>
-            <a
-              href={amazonBooksUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href={lang === 'sw' ? '/ebooks?lang=sw' : '/ebooks'}
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#F7E31D] px-6 py-3.5 text-sm font-extrabold text-[#0B5190] shadow-md hover:bg-[#ED8D37] hover:text-[#FFFFFF] transition"
             >
               <BookOpen className="h-4 w-4" />
               <span>
                 {amazonBooksCtaLabel ||
-                  (lang === 'sw' ? 'Soma na Nunua Amazon' : 'View Books on Amazon')}
+                  (lang === 'sw' ? 'Tazama Vitabu Vyote' : 'Browse eBooks Gallery')}
               </span>
-              <ExternalLink className="h-4 w-4" />
-            </a>
+            </Link>
           </div>
         </section>
       )}
