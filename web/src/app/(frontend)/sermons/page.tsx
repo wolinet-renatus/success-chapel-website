@@ -106,9 +106,9 @@ export default async function SermonsPage({
         <img
           src="/images/church/hero-preaching.jpg"
           alt="Success Chapel Sermons Archive"
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
+          className="absolute inset-0 h-full w-full object-cover object-[center_22%] opacity-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/95 via-[#0B5190]/85 to-[#0B5190]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/42 to-black/15" />
         <div className="container relative mx-auto space-y-4">
           <Link
             href={lang === 'sw' ? '/?lang=sw' : '/'}

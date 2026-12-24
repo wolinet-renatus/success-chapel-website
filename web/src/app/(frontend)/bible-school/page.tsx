@@ -41,9 +41,9 @@ export default async function BibleSchoolPage({
         <img
           src="/images/church/hero-prayer.jpg"
           alt={sbi.instituteName || 'Success Bible Institute Graduation Class'}
-          className="absolute inset-0 h-full w-full object-cover object-[center_25%] opacity-35"
+          className="absolute inset-0 h-full w-full object-cover object-[center_25%] opacity-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/95 via-[#0B5190]/88 to-[#3086BA]/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/15" />
 
         <div className="container relative mx-auto space-y-5">
           <Link

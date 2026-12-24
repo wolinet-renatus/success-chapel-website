@@ -29,9 +29,9 @@ export default async function RadioPage({
         <img
           src="/images/church/hero-prayer.jpg"
           alt={stationName}
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
+          className="absolute inset-0 h-full w-full object-cover object-[center_25%] opacity-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/95 via-[#0B5190]/85 to-[#3086BA]/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/42 to-black/15" />
 
         <div className="container relative mx-auto space-y-5">
           <Link

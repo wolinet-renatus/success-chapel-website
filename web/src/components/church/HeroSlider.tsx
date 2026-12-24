@@ -58,12 +58,12 @@ export function HeroSlider({
           src={s.image}
           alt={s.alt}
           className={`absolute inset-0 h-full w-full object-cover object-[center_22%] transition-opacity duration-1000 ${
-            idx === safeActive ? 'opacity-55' : 'opacity-0 pointer-events-none'
+            idx === safeActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         />
       ))}
 
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/92 via-[#0B5190]/74 to-[#3086BA]/45" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/72 via-black/38 to-black/10" />
 
       <div className="container relative mx-auto py-8 sm:py-12">
         <div className="max-w-3xl space-y-4 sm:space-y-6">

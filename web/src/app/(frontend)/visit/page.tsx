@@ -55,9 +55,9 @@ export default async function VisitPage({
         <img
           src="/images/church/campus-dodoma.jpg"
           alt="Success Chapel Campuses"
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
+          className="absolute inset-0 h-full w-full object-cover object-[center_22%] opacity-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/95 via-[#0B5190]/85 to-[#3086BA]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/42 to-black/15" />
 
         <div className="container relative mx-auto space-y-4">
           <Link
