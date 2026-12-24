@@ -39,9 +39,9 @@ export default async function BibleSchoolPage({
       {/* Editorial Hero */}
       <section className="relative overflow-hidden bg-[#0B5190] py-16 sm:py-20 text-[#FFFFFF]">
         <img
-          src="/images/church/hero-preaching.jpg"
-          alt={sbi.instituteName || 'Success Bible Institute'}
-          className="absolute inset-0 h-full w-full object-cover opacity-25"
+          src="/images/church/hero-prayer.jpg"
+          alt={sbi.instituteName || 'Success Bible Institute Graduation Class'}
+          className="absolute inset-0 h-full w-full object-cover object-[center_25%] opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B5190]/95 via-[#0B5190]/88 to-[#3086BA]/65" />
 

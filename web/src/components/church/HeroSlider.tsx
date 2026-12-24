@@ -57,8 +57,8 @@ export function HeroSlider({
           key={s.id}
           src={s.image}
           alt={s.alt}
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ${
-            idx === safeActive ? 'opacity-45' : 'opacity-0 pointer-events-none'
+          className={`absolute inset-0 h-full w-full object-cover object-[center_22%] transition-opacity duration-1000 ${
+            idx === safeActive ? 'opacity-55' : 'opacity-0 pointer-events-none'
           }`}
         />
       ))}
