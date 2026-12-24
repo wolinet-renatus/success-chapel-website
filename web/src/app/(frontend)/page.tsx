@@ -322,7 +322,7 @@ export default async function HomePage({
               <div className="space-y-5">
                 <div className="inline-flex items-center gap-2 rounded-full bg-[#ED2027]/25 px-3 py-1 text-xs font-bold text-[#FFFFFF]">
                   <span className="h-2 w-2 rounded-full bg-[#F7E31D] animate-pulse" />
-                  <span>24/7 LIVE STREAM</span>
+                  <span>{lang === 'sw' ? 'MATANGAZO YA MOJA KWA MOJA 24/7' : '24/7 LIVE STREAM'}</span>
                 </div>
 
                 <div className="flex items-center gap-4">

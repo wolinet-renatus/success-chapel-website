@@ -170,7 +170,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
           {/* Scrollable Icon Navigation List */}
           <nav
             className="flex-1 overflow-y-auto px-3 py-3 space-y-0.5"
-            aria-label="Mobile navigation"
+            aria-label={lang === 'sw' ? 'Menyu ya simu' : 'Mobile navigation'}
           >
             {/* Home */}
             <Link
@@ -345,7 +345,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
         {/* Official SCC Logo Only — Crisp, Prominent, High Visibility */}
         <Link
           href={lang === 'sw' ? '/?lang=sw' : '/'}
-          aria-label="Success of Christ Church — Home"
+          aria-label={lang === 'sw' ? 'Kanisa la Mafanikio ya Kristo — Nyumbani' : 'Success of Christ Church — Home'}
           className="flex shrink-0 items-center py-1 transition hover:opacity-90"
         >
           <img
@@ -362,7 +362,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
         {/* Desktop navigation — cleanly centered with balanced spacing away from logo */}
         <nav
           className="hidden wide-nav:flex flex-1 items-center justify-center gap-x-4 px-4 text-[0.875rem] font-semibold tracking-[0.01em] xl:gap-x-6 2xl:gap-x-7 2xl:text-[0.9375rem]"
-          aria-label="Main navigation"
+          aria-label={lang === 'sw' ? 'Menyu kuu' : 'Main navigation'}
         >
           {navItems.map((item) =>
             item.url.split('?')[0] === '/events' ? (
@@ -402,7 +402,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
 
           <Link
             href={langToggleHref}
-            aria-label="Switch language"
+            aria-label={lang === 'sw' ? 'Badili lugha' : 'Switch language'}
             className="inline-flex items-center gap-1 rounded-lg border border-[#B8BCC1]/70 px-2.5 py-2 text-xs font-bold text-[#0B5190] hover:border-[#0B5190] transition"
           >
             <Globe className="compact:hidden h-3.5 w-3.5 text-[#3086BA]" />
@@ -428,7 +428,7 @@ export function ChurchHeader({ navItemsEn, navItemsSw }: ChurchHeaderProps) {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            aria-label="Open menu"
+            aria-label={lang === 'sw' ? 'Fungua menyu' : 'Open menu'}
             className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#B8BCC1]/70 text-[#0B5190] hover:bg-[#0B5190]/5 transition cursor-pointer ${mobileOnly}`}
           >
             <Menu className="h-5 w-5" />

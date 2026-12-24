@@ -44,7 +44,7 @@ export function EventsSlider({
             <button
               type="button"
               onClick={() => scrollByCard(-1)}
-              aria-label="Previous events"
+              aria-label={lang === 'sw' ? 'Matukio yaliyopita' : 'Previous events'}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-[#B8BCC1] bg-[#FFFFFF] text-[#0B5190] shadow-sm hover:border-[#0B5190] hover:bg-[#0B5190] hover:text-[#FFFFFF] transition cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
@@ -52,7 +52,7 @@ export function EventsSlider({
             <button
               type="button"
               onClick={() => scrollByCard(1)}
-              aria-label="Next events"
+              aria-label={lang === 'sw' ? 'Matukio yajayo' : 'Next events'}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-[#B8BCC1] bg-[#FFFFFF] text-[#0B5190] shadow-sm hover:border-[#0B5190] hover:bg-[#0B5190] hover:text-[#FFFFFF] transition cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />

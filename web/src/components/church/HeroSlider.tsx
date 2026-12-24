@@ -68,7 +68,7 @@ export function HeroSlider({
       className="relative flex flex-1 items-center overflow-hidden bg-[#0B5190] text-[#FFFFFF]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      aria-label="Success Chapel Featured Highlights"
+      aria-label={lang === 'sw' ? 'Vivutio vya Success Chapel' : 'Success Chapel Featured Highlights'}
     >
       {/* Cross-fading full-bleed video / photographic slides */}
       {slideList.map((s, idx) =>
@@ -110,7 +110,15 @@ export function HeroSlider({
         <button
           type="button"
           onClick={toggleVideo}
-          aria-label={videoPaused ? 'Play background video' : 'Pause background video'}
+          aria-label={
+            videoPaused
+              ? lang === 'sw'
+                ? 'Cheza video ya nyuma'
+                : 'Play background video'
+              : lang === 'sw'
+                ? 'Simamisha video ya nyuma'
+                : 'Pause background video'
+          }
           className="absolute bottom-4 right-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#FFFFFF]/35 bg-black/45 text-[#FFFFFF] backdrop-blur-xs hover:bg-[#0B5190] transition cursor-pointer"
         >
           {videoPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
@@ -190,7 +198,7 @@ export function HeroSlider({
                     key={s.id}
                     type="button"
                     onClick={() => setActive(idx)}
-                    aria-label={`Go to slide ${idx + 1}`}
+                    aria-label={lang === 'sw' ? `Nenda slaidi ${idx + 1}` : `Go to slide ${idx + 1}`}
                     className={`h-2 rounded-full transition-all cursor-pointer ${
                       idx === safeActive
                         ? 'w-10 bg-[#F7E31D]'
@@ -204,7 +212,7 @@ export function HeroSlider({
                 <button
                   type="button"
                   onClick={prevSlide}
-                  aria-label="Previous hero slide"
+                  aria-label={lang === 'sw' ? 'Slaid iliyopita' : 'Previous hero slide'}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-[#FFFFFF]/35 bg-[#0B5190]/70 text-[#FFFFFF] hover:bg-[#3086BA] transition cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -212,7 +220,7 @@ export function HeroSlider({
                 <button
                   type="button"
                   onClick={nextSlide}
-                  aria-label="Next hero slide"
+                  aria-label={lang === 'sw' ? 'Slaid inayofuata' : 'Next hero slide'}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-[#FFFFFF]/35 bg-[#0B5190]/70 text-[#FFFFFF] hover:bg-[#3086BA] transition cursor-pointer"
                 >
                   <ChevronRight className="h-4 w-4" />

@@ -353,7 +353,7 @@ export function GivingForm({
               step={500}
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              placeholder="Optional"
+              placeholder={lang === 'sw' ? 'Hiari' : 'Optional'}
               className="w-full rounded-xl border border-[#B8BCC1] px-4 py-2.5 text-sm text-[#0B5190] focus:border-[#3086BA] focus:outline-none"
             />
           </div>
