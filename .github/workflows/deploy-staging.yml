@@ -1,4 +1,4 @@
-name: CD — Auto-Build & Deploy Staging (scw.wolinet.com)
+name: CD — Auto-Build & Deploy Production (successchapel.or.tz)
 
 on:
   push:
@@ -68,12 +68,12 @@ jobs:
             ${{ steps.meta.outputs.image_tag }}
             ${{ steps.meta.outputs.sha_tag }}
           build-args: |
-            NEXT_PUBLIC_SERVER_URL=https://scw.wolinet.com
+            NEXT_PUBLIC_SERVER_URL=https://successchapel.or.tz
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
   deploy-staging:
-    name: Deploy Pre-Built Image to CyberPanel VPS (scw.wolinet.com)
+    name: Deploy Pre-Built Image to CyberPanel VPS (successchapel.or.tz)
     needs: build-and-push
     runs-on: ubuntu-latest
 
@@ -93,7 +93,7 @@ jobs:
             APP_PORT="3010"
             DB_NAME="scw_scw"
             DB_USER="scw_sc"
-            SITE_URL="https://scw.wolinet.com"
+            SITE_URL="https://successchapel.or.tz"
 
             mkdir -p "$APP_DIR/public/media"
             cd "$APP_DIR"

@@ -119,7 +119,18 @@ export default buildConfig({
     Testimonies,
     GivingRecords,
   ],
-  cors: [getServerSideURL()].filter(Boolean),
+  cors: [
+    getServerSideURL(),
+    'https://successchapel.or.tz',
+    'https://www.successchapel.or.tz',
+    'https://scw.wolinet.com',
+  ].filter(Boolean),
+  csrf: [
+    getServerSideURL(),
+    'https://successchapel.or.tz',
+    'https://www.successchapel.or.tz',
+    'https://scw.wolinet.com',
+  ].filter(Boolean),
   globals: [Header, Footer, ChurchSettings, RadioSettings, BibleInstitute],
   localization: {
     locales: [
