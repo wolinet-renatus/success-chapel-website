@@ -27,6 +27,62 @@ function buildGoogleCalendarUrl(title: string, startIso: string, location?: stri
   return `https://calendar.google.com/calendar/render?${params.toString()}`
 }
 
+const MONTHLY_THEMES: Array<{
+  num: number
+  monthEn: string
+  monthSw: string
+  themeEn: string
+  themeSw: string
+}> = [
+  { num: 1, monthEn: 'January', monthSw: 'Januari', themeEn: 'Power of Vision', themeSw: 'Nguvu ya Maono' },
+  { num: 2, monthEn: 'February', monthSw: 'Februari', themeEn: 'Garment of Honor', themeSw: 'Vazi la Heshima' },
+  { num: 3, monthEn: 'March', monthSw: 'Machi', themeEn: 'Understanding Seasons of Faith', themeSw: 'Kuelewa Majira ya Imani' },
+  { num: 4, monthEn: 'April', monthSw: 'Aprili', themeEn: 'Power of Holy Spirit', themeSw: 'Nguvu ya Roho Mtakatifu' },
+  { num: 5, monthEn: 'May', monthSw: 'Mei', themeEn: 'Power of Faith', themeSw: 'Nguvu ya Imani' },
+  { num: 6, monthEn: 'June', monthSw: 'Juni', themeEn: 'Heaven on Earth', themeSw: 'Mbingu Duniani' },
+  {
+    num: 7,
+    monthEn: 'July',
+    monthSw: 'Julai',
+    themeEn: 'Power of Wisdom (Finances, Health and Spiritual)',
+    themeSw: 'Nguvu ya Hekima (Fedha, Afya na Kiroho)',
+  },
+  { num: 8, monthEn: 'August', monthSw: 'Agosti', themeEn: 'Power of Dream Interpretation', themeSw: 'Nguvu ya Tafsiri ya Ndoto' },
+  { num: 9, monthEn: 'September', monthSw: 'Septemba', themeEn: 'Power of Covenants and Altars', themeSw: 'Nguvu ya Maagano na Madhabahu' },
+  { num: 10, monthEn: 'October', monthSw: 'Oktoba', themeEn: 'As a man thinketh', themeSw: 'Kama Mtu Aonavyo Nafsini Mwake' },
+  { num: 11, monthEn: 'November', monthSw: 'Novemba', themeEn: 'Invisible Doors of Life', themeSw: 'Milango Isiyoonekana ya Maisha' },
+  { num: 12, monthEn: 'December', monthSw: 'Desemba', themeEn: 'Kingdom Mindset', themeSw: 'Fikra za Ufalme' },
+]
+
+const EVENT_SCHEDULES: Record<string, { en: string; sw: string }> = {
+  'annual-fasting-festive': { en: '40 days', sw: 'Siku 40' },
+  'prayer-squad-wednesday': { en: 'Every Wednesday', sw: 'Kila Jumatano' },
+  'morning-star-prayer': {
+    en: 'Every working day · 6:00 a.m. – 6:30 a.m.',
+    sw: 'Kila siku ya kazi · 6:00 – 6:30 asubuhi',
+  },
+  'success-youth-series': {
+    en: 'Every Saturday · 3:00 p.m. – 5:00 p.m.',
+    sw: 'Kila Jumamosi · 3:00 – 5:00 alasiri',
+  },
+  'healing-schools': {
+    en: 'Monday and Friday · 5:00 p.m. – 6:30 p.m.',
+    sw: 'Jumatatu na Ijumaa · 5:00 – 6:30 jioni',
+  },
+  'overnight-prayers': {
+    en: 'Every last week of March, June, September and December',
+    sw: 'Kila wiki ya mwisho ya Machi, Juni, Septemba na Desemba',
+  },
+  'marriage-seminar': {
+    en: 'Every last week of March, June, September and December',
+    sw: 'Kila wiki ya mwisho ya Machi, Juni, Septemba na Desemba',
+  },
+  'aug-sep-monthly-fasting-festive': {
+    en: 'Three days to the month end',
+    sw: 'Siku tatu za mwisho wa mwezi',
+  },
+}
+
 export default async function EventsPage({
   searchParams,
 }: {
@@ -34,9 +90,11 @@ export default async function EventsPage({
 }) {
   const params = await searchParams
   const lang: 'en' | 'sw' = params?.lang === 'sw' ? 'sw' : 'en'
+  const currentMonth = new Date().getMonth() + 1
 
   let events: Array<{
     id: string | number
+    slug?: string | null
     title: string
     startDate: string
     locationText?: string | null
@@ -48,7 +106,7 @@ export default async function EventsPage({
     const res = await payload.find({
       collection: 'events',
       locale: lang,
-      sort: 'startDate',
+      sort: 'id',
       limit: 24,
       depth: 2,
     })
@@ -76,17 +134,81 @@ export default async function EventsPage({
             <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
           </Link>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            {lang === 'sw' ? 'Kalenda ya Matukio' : 'Events Calendar'}
+            {lang === 'sw' ? 'Matukio & Mandhari ya Mwezi' : 'Events & Monthly Themes'}
           </h1>
           <p className="max-w-2xl text-sm sm:text-base text-slate-200">
             {lang === 'sw'
-              ? 'Jiunge nasi katika ibada za kila wiki, makongamano, na huduma za jamii Nzinje Zuzu, Dodoma.'
-              : 'Join our weekly worship services, conferences, and community outreach at Nzinje Zuzu, Dodoma.'}
+              ? 'Jiunge nasi katika ibada za kila wiki, mifungo, na semina katika Makao Makuu — Nzinje Zuzu, Dodoma.'
+              : 'Join our monthly spiritual themes, weekly prayer services, fasting seasons, and seminars at Headquarters — Nzinje Zuzu, Dodoma.'}
           </p>
         </div>
       </section>
 
+      {/* Church Main Monthly Themes (January – December) */}
       <section className="container mx-auto mt-12">
+        <div className="mb-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
+            {lang === 'sw' ? 'Kalenda ya Mwaka' : 'Annual Spiritual Calendar'}
+          </p>
+          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B5190]">
+            {lang === 'sw' ? 'Mandhari Kuu za Kila Mwezi' : 'Church Main Monthly Themes'}
+          </h2>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {MONTHLY_THEMES.map((item) => {
+            const isCurrent = item.num === currentMonth
+            return (
+              <div
+                key={item.num}
+                className={
+                  isCurrent
+                    ? 'rounded-2xl border-2 border-[#0B5190] bg-[#0B5190] p-5 text-white shadow-md'
+                    : 'rounded-2xl border border-[#B8BCC1]/60 bg-white p-5 shadow-xs hover:border-[#3086BA] transition'
+                }
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={
+                      isCurrent
+                        ? 'text-xs font-bold uppercase tracking-wider text-[#F7E31D]'
+                        : 'text-xs font-bold uppercase tracking-wider text-[#3086BA]'
+                    }
+                  >
+                    {lang === 'sw' ? item.monthSw : item.monthEn}
+                  </span>
+                  {isCurrent && (
+                    <span className="rounded-full bg-[#F7E31D] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#0B5190]">
+                      {lang === 'sw' ? 'Mwezi Huu' : 'This Month'}
+                    </span>
+                  )}
+                </div>
+                <p
+                  className={
+                    isCurrent
+                      ? 'mt-2 text-base font-extrabold leading-snug text-white'
+                      : 'mt-2 text-base font-bold leading-snug text-[#0B5190]'
+                  }
+                >
+                  {lang === 'sw' ? item.themeSw : item.themeEn}
+                </p>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* Key Church Events */}
+      <section className="container mx-auto mt-16">
+        <div className="mb-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
+            {lang === 'sw' ? 'Ratiba ya Ibada na Mikutano' : 'Regular & Annual Programme'}
+          </p>
+          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B5190]">
+            {lang === 'sw' ? 'Matukio Makuu ya Kanisa' : 'Key Church Events'}
+          </h2>
+        </div>
+
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {events.map((ev) => {
             const date = new Date(ev.startDate)
@@ -98,9 +220,10 @@ export default async function EventsPage({
               timeZone: 'Africa/Dar_es_Salaam',
             })
             const imgUrl = getMediaUrl(ev.coverImage, '/images/church/hero-worship.jpg')
+            const scheduleInfo = ev.slug ? EVENT_SCHEDULES[ev.slug] : undefined
             const gcalUrl = buildGoogleCalendarUrl(ev.title, ev.startDate, ev.locationText)
             const whatsappText = encodeURIComponent(
-              `Join us at Success Chapel: ${ev.title} on ${date.toDateString()} (${ev.locationText || 'Nzinje Zuzu, Dodoma'})`,
+              `Join us at Success Chapel: ${ev.title}${scheduleInfo ? ` (${scheduleInfo.en})` : ''} — ${ev.locationText || 'Headquarters — Nzinje Zuzu, Dodoma'}`,
             )
 
             return (
@@ -125,31 +248,40 @@ export default async function EventsPage({
                   </div>
 
                   <div className="p-6">
-                    <h2 className="text-lg font-bold text-[#0B5190]">{ev.title}</h2>
+                    <h3 className="text-lg font-bold text-[#0B5190]">{ev.title}</h3>
                     <div className="mt-3 space-y-1.5 text-xs text-slate-600">
-                      <div className="flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5 text-[#ED8D37] shrink-0" />
-                        <span>
-                          {date.toLocaleDateString('en-GB', {
-                            weekday: 'long',
-                            day: 'numeric',
-                            month: 'long',
-                            year: 'numeric',
-                            timeZone: 'Africa/Dar_es_Salaam',
-                          })}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5 text-[#ED8D37] shrink-0" />
-                        <span>
-                          {date.toLocaleTimeString('en-US', {
-                            hour: '2-digit',
-                            minute: '2-digit',
-                            timeZone: 'Africa/Dar_es_Salaam',
-                          })}{' '}
-                          EAT
-                        </span>
-                      </div>
+                      {scheduleInfo ? (
+                        <div className="flex items-start gap-1.5 font-semibold text-[#0B5190]/90">
+                          <Clock className="h-3.5 w-3.5 text-[#ED8D37] shrink-0 mt-0.5" />
+                          <span>{lang === 'sw' ? scheduleInfo.sw : scheduleInfo.en}</span>
+                        </div>
+                      ) : (
+                        <>
+                          <div className="flex items-center gap-1.5">
+                            <Calendar className="h-3.5 w-3.5 text-[#ED8D37] shrink-0" />
+                            <span>
+                              {date.toLocaleDateString('en-GB', {
+                                weekday: 'long',
+                                day: 'numeric',
+                                month: 'long',
+                                year: 'numeric',
+                                timeZone: 'Africa/Dar_es_Salaam',
+                              })}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <Clock className="h-3.5 w-3.5 text-[#ED8D37] shrink-0" />
+                            <span>
+                              {date.toLocaleTimeString('en-US', {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                timeZone: 'Africa/Dar_es_Salaam',
+                              })}{' '}
+                              EAT
+                            </span>
+                          </div>
+                        </>
+                      )}
                       {ev.locationText && (
                         <div className="flex items-center gap-1.5">
                           <MapPin className="h-3.5 w-3.5 text-[#ED8D37] shrink-0" />
