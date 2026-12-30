@@ -516,7 +516,7 @@ export default async function HomePage({
           <div
             className={
               activeBranches.length === 1
-                ? 'grid gap-6 max-w-3xl mx-auto'
+                ? 'grid gap-6'
                 : 'grid gap-6 md:grid-cols-2'
             }
           >
@@ -525,12 +525,23 @@ export default async function HomePage({
                 b.heroImage,
                 FALLBACK_BRANCH_IMAGES[idx % FALLBACK_BRANCH_IMAGES.length],
               )
+              const isSingle = activeBranches.length === 1
               return (
                 <div
                   key={b.id}
-                  className="overflow-hidden rounded-2xl border border-[#B8BCC1]/50 bg-[#FFFFFF] shadow-sm flex flex-col"
+                  className={
+                    isSingle
+                      ? 'overflow-hidden rounded-3xl border border-[#B8BCC1]/50 bg-[#FFFFFF] shadow-sm grid lg:grid-cols-12'
+                      : 'overflow-hidden rounded-2xl border border-[#B8BCC1]/50 bg-[#FFFFFF] shadow-sm flex flex-col'
+                  }
                 >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B5190]">
+                  <div
+                    className={
+                      isSingle
+                        ? 'relative aspect-[16/10] lg:aspect-auto lg:min-h-[380px] lg:col-span-6 w-full overflow-hidden bg-[#0B5190]'
+                        : 'relative aspect-[16/9] w-full overflow-hidden bg-[#0B5190]'
+                    }
+                  >
                     <img
                       src={imgUrl}
                       alt={b.name}
@@ -547,57 +558,77 @@ export default async function HomePage({
                           : 'Active Branch'}
                     </span>
                   </div>
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                      <h3 className="text-xl font-bold text-[#0B5190]">{b.name}</h3>
-                      <p className="mt-1.5 flex items-start gap-1.5 text-sm text-[#0B5190]/80">
-                        <MapPin className="h-4 w-4 text-[#ED2027] shrink-0 mt-0.5" />
+                  <div
+                    className={
+                      isSingle
+                        ? 'p-7 sm:p-10 lg:col-span-6 flex flex-col justify-between space-y-6'
+                        : 'p-6 flex-1 flex flex-col justify-between space-y-4'
+                    }
+                  >
+                    <div className="space-y-3">
+                      <h3 className={isSingle ? 'text-2xl sm:text-3xl font-extrabold text-[#0B5190]' : 'text-xl font-bold text-[#0B5190]'}>
+                        {b.name}
+                      </h3>
+                      <p className="flex items-start gap-2 text-sm sm:text-base text-[#0B5190]/85">
+                        <MapPin className="h-4 w-4 text-[#ED2027] shrink-0 mt-1" />
                         <span>{b.address || b.city}</span>
                       </p>
                       {b.campusPastor && (
-                        <p className="mt-1 text-xs font-semibold text-[#3086BA]">
+                        <p className="text-sm font-semibold text-[#3086BA]">
                           {b.campusPastor}
                         </p>
                       )}
                       {b.phone && (
-                        <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-[#0B5190]">
-                          <Phone className="h-3.5 w-3.5 text-[#ED8D37]" />
+                        <p className="flex items-center gap-2 text-sm font-bold text-[#0B5190]">
+                          <Phone className="h-4 w-4 text-[#ED8D37]" />
                           <a href={`tel:${b.phone.replace(/\s+/g, '')}`} className="hover:underline">
                             {b.phone}
                           </a>
                         </p>
                       )}
                       {b.serviceTimes && b.serviceTimes.length > 0 && (
-                        <ul className="mt-4 space-y-1.5 border-t border-[#B8BCC1]/40 pt-3 text-xs text-[#0B5190]/85">
-                          {b.serviceTimes.map((st, sIdx) => (
-                            <li key={sIdx} className="flex items-center gap-1.5">
-                              <Clock className="h-3.5 w-3.5 text-[#3086BA] shrink-0" />
-                              <span className="capitalize font-semibold text-[#0B5190]">
-                                {st.day}:
-                              </span>
-                              <span>{st.label || st.time}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        <div className="pt-4 border-t border-[#B8BCC1]/45">
+                          <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-[#3086BA]">
+                            {lang === 'sw' ? 'Ratiba ya Ibada' : 'Service Schedule'}
+                          </p>
+                          <ul className={isSingle ? 'grid gap-2.5 sm:grid-cols-1 text-sm text-[#0B5190]/90' : 'space-y-1.5 text-xs text-[#0B5190]/85'}>
+                            {b.serviceTimes.map((st, sIdx) => (
+                              <li
+                                key={sIdx}
+                                className={
+                                  isSingle
+                                    ? 'flex items-center gap-2.5 rounded-xl bg-[#B8BCC1]/15 px-3.5 py-2.5'
+                                    : 'flex items-center gap-1.5'
+                                }
+                              >
+                                <Clock className="h-4 w-4 text-[#3086BA] shrink-0" />
+                                <span className="capitalize font-bold text-[#0B5190]">
+                                  {st.day}:
+                                </span>
+                                <span>{st.label || st.time}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       )}
                     </div>
 
-                    <div className="pt-2 flex flex-wrap gap-2.5">
+                    <div className="pt-2 flex flex-wrap gap-3">
                       <Link
                         href={lang === 'sw' ? `/visit/${b.slug}?lang=sw` : `/visit/${b.slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B5190] px-4 py-2.5 text-xs font-bold text-[#FFFFFF] hover:bg-[#3086BA] transition"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#0B5190] px-5 py-3 text-sm font-bold text-[#FFFFFF] hover:bg-[#3086BA] transition"
                       >
                         <span>{lang === 'sw' ? 'Maelezo & Ramani' : 'Directions & Info'}</span>
-                        <ArrowRight className="h-3.5 w-3.5 text-[#F7E31D]" />
+                        <ArrowRight className="h-4 w-4 text-[#F7E31D]" />
                       </Link>
                       {b.whatsapp && (
                         <a
                           href={`https://wa.me/${b.whatsapp.replace(/\D/g, '')}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#0B5190]/30 px-4 py-2.5 text-xs font-bold text-[#0B5190] hover:bg-[#0B5190]/5 transition"
+                          className="inline-flex items-center gap-2 rounded-xl border border-[#0B5190]/30 px-5 py-3 text-sm font-bold text-[#0B5190] hover:bg-[#0B5190]/5 transition"
                         >
-                          <MessageCircle className="h-3.5 w-3.5 text-[#3086BA]" />
+                          <MessageCircle className="h-4 w-4 text-[#3086BA]" />
                           <span>WhatsApp</span>
                         </a>
                       )}

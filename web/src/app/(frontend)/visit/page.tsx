@@ -109,19 +109,30 @@ export default async function VisitPage({
         <div
           className={
             activeBranches.length === 1
-              ? 'grid gap-8 max-w-3xl'
+              ? 'grid gap-8'
               : 'grid gap-8 lg:grid-cols-2'
           }
         >
           {activeBranches.map((b, idx) => {
             const imgUrl = getMediaUrl(b.heroImage, FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length])
             const cleanWa = b.whatsapp ? b.whatsapp.replace(/\D/g, '') : ''
+            const isSingle = activeBranches.length === 1
             return (
               <div
                 key={b.id}
-                className="overflow-hidden rounded-3xl border border-[#B8BCC1]/60 bg-[#FFFFFF] shadow-sm flex flex-col"
+                className={
+                  isSingle
+                    ? 'overflow-hidden rounded-3xl border border-[#B8BCC1]/60 bg-[#FFFFFF] shadow-sm grid lg:grid-cols-12'
+                    : 'overflow-hidden rounded-3xl border border-[#B8BCC1]/60 bg-[#FFFFFF] shadow-sm flex flex-col'
+                }
               >
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B5190]">
+                <div
+                  className={
+                    isSingle
+                      ? 'relative aspect-[16/10] lg:aspect-auto lg:min-h-[380px] lg:col-span-6 w-full overflow-hidden bg-[#0B5190]'
+                      : 'relative aspect-[16/9] w-full overflow-hidden bg-[#0B5190]'
+                  }
+                >
                   <img src={imgUrl} alt={b.name} className="h-full w-full object-cover" />
                   <span className="absolute left-4 top-4 rounded-full bg-[#0B5190]/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F7E31D]">
                     {b.status === 'headquarters'
@@ -134,7 +145,13 @@ export default async function VisitPage({
                   </span>
                 </div>
 
-                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+                <div
+                  className={
+                    isSingle
+                      ? 'p-7 sm:p-10 lg:col-span-6 flex flex-col justify-between space-y-6'
+                      : 'p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5'
+                  }
+                >
                   <div className="space-y-3">
                     <h3 className="text-2xl font-extrabold text-[#0B5190]">{b.name}</h3>
                     <p className="flex items-start gap-2 text-sm text-[#0B5190]/85">
