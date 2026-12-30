@@ -716,6 +716,38 @@ export default async function HomePage({
                 captionSw: 'Mwanachama wa Baraza la Makanisa ya Kipentekoste Tanzania',
                 pos: 'object-top',
               },
+              {
+                src: '/api/media/file/scc-preaching-cross-pulpit-hd.jpg',
+                titleEn: 'Preaching the Living Word',
+                titleSw: 'Kuhubiri Neno la Uzima',
+                captionEn: 'Bold biblical teaching from the Dodoma sanctuary',
+                captionSw: 'Mafundisho thabiti ya Biblia kutoka madhabahuni',
+                pos: 'object-top',
+              },
+              {
+                src: '/api/media/file/scc-testimony-mic-service-hd.jpg',
+                titleEn: 'Testimonies & Shared Faith',
+                titleSw: 'Shuhuda & Imani ya Pamoja',
+                captionEn: 'Real stories of God’s faithfulness in our church family',
+                captionSw: 'Shuhuda za kweli za uaminifu wa Mungu kanisani',
+                pos: 'object-top',
+              },
+              {
+                src: '/api/media/file/scc-certificate-presentation-hd.jpg',
+                titleEn: 'Discipleship & Certificates',
+                titleSw: 'Uanafunzi & Vyeti vya Huduma',
+                captionEn: 'Celebrating growth in baptism and Bible training',
+                captionSw: 'Kusherehekea hatua za ubatizo na mafunzo ya Biblia',
+                pos: 'object-top',
+              },
+              {
+                src: '/api/media/file/scc-pastors-unity-garden-hd.jpg',
+                titleEn: 'Mentorship & Pastoral Unity',
+                titleSw: 'Ulezi & Umoja wa Kichungaji',
+                captionEn: 'Equipping and encouraging the next generation of leaders',
+                captionSw: 'Kuwaandaa na kuwatia moyo viongozi wa kizazi kijacho',
+                pos: 'object-top',
+              },
             ].map((item) => (
               <div
                 key={item.src}
@@ -735,6 +767,77 @@ export default async function HomePage({
                   </h3>
                   <p className="text-xs text-[#0B5190]/75 leading-relaxed">
                     {lang === 'sw' ? item.captionSw : item.captionEn}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONGREGATION, TESTIMONIES & FELLOWSHIP SHOWCASE */}
+      <section id="fellowship" className="bg-[#B8BCC1]/15 py-14 sm:py-20">
+        <div className="container mx-auto">
+          <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#3086BA]">
+                {lang === 'sw' ? 'Familia ya Waamini' : 'Our Church Family'}
+              </p>
+              <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#0B5190]">
+                {lang === 'sw' ? 'Ushirika, Mafundisho & Kukua Pamoja' : 'Fellowship, Teaching & Growing Together'}
+              </h2>
+            </div>
+            <Link
+              href={lang === 'sw' ? '/?lang=sw#connect' : '/#connect'}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B5190] hover:text-[#ED8D37]"
+            >
+              <span>{lang === 'sw' ? 'Shiriki Ushuhuda Wako' : 'Share Your Testimony'}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              {
+                src: '/api/media/file/scc-congregation-listening-hd.jpg',
+                titleEn: 'Grounded in the Word',
+                titleSw: 'Wamejengewa Kwenye Neno',
+                bodyEn: 'Believers gathering with open Bibles and notebooks to receive practical teaching for everyday life and faith.',
+                bodySw: 'Waamini wakikusanyika na Biblia na madaftari kupokea mafundisho ya vitendo kwa maisha ya kila siku.',
+              },
+              {
+                src: '/api/media/file/scc-women-bible-notes-hd.jpg',
+                titleEn: 'Intentional Growth & Study',
+                titleSw: 'Ukuaji & Kujifunza kwa Bidii',
+                bodyEn: 'Men, women, and families taking notes and applying scripture together across Dodoma and online.',
+                bodySw: 'Wanaume, wanawake na familia wakiandika na kutumia Maandiko pamoja Dodoma na mtandaoni.',
+              },
+              {
+                src: '/api/media/file/scc-ministers-fellowship-garden-hd.jpg',
+                titleEn: 'Warmth & Leadership Fellowship',
+                titleSw: 'Upendo & Ushirika wa Viongozi',
+                bodyEn: 'A welcoming church home where leaders walk closely alongside every member in prayer and encouragement.',
+                bodySw: 'Nyumba yenye upendo ambapo viongozi hutembea karibu na kila mshirika katika maombi na kutia moyo.',
+              },
+            ].map((card) => (
+              <div
+                key={card.src}
+                className="overflow-hidden rounded-2xl border border-[#B8BCC1]/50 bg-[#FFFFFF] shadow-sm flex flex-col"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B5190]">
+                  <img
+                    src={card.src}
+                    alt={lang === 'sw' ? card.titleSw : card.titleEn}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="p-6 space-y-2 flex-1">
+                  <h3 className="text-lg font-extrabold text-[#0B5190]">
+                    {lang === 'sw' ? card.titleSw : card.titleEn}
+                  </h3>
+                  <p className="text-sm text-[#0B5190]/80 leading-relaxed">
+                    {lang === 'sw' ? card.bodySw : card.bodyEn}
                   </p>
                 </div>
               </div>
