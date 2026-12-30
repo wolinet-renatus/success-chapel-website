@@ -48,30 +48,35 @@ export default async function MinistriesPage({
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] pb-20">
-      <section className="relative overflow-hidden bg-[#0B5190] py-16 text-[#FFFFFF]">
-        <img
-          src="/images/church/ministry-fellowship.jpg"
-          alt="Success Chapel Ministries"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-100"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/42 to-black/15" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B5190] via-[#0B5190] to-[#3086BA] py-8 sm:py-10 text-[#FFFFFF]">
+        <div className="container relative mx-auto grid items-center gap-6 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-7">
+            <Link
+              href={lang === 'sw' ? '/?lang=sw' : '/'}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E31D] hover:underline"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
+            </Link>
+            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
+              {settings.ministriesPage?.heroHeading || (lang === 'sw' ? 'Huduma za Kanisa' : 'Ministries & Service Teams')}
+            </h1>
+            {settings.ministriesPage?.heroDescription && (
+              <p className="max-w-2xl text-sm text-[#FFFFFF]/90 leading-relaxed">
+                {settings.ministriesPage.heroDescription}
+              </p>
+            )}
+          </div>
 
-        <div className="container relative mx-auto space-y-4">
-          <Link
-            href={lang === 'sw' ? '/?lang=sw' : '/'}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E31D] hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
-          </Link>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            {settings.ministriesPage?.heroHeading || (lang === 'sw' ? 'Huduma za Kanisa' : 'Ministries & Service Teams')}
-          </h1>
-          {settings.ministriesPage?.heroDescription && (
-            <p className="max-w-2xl text-sm sm:text-base text-[#FFFFFF]/90 leading-relaxed">
-              {settings.ministriesPage.heroDescription}
-            </p>
-          )}
+          <div className="lg:col-span-5">
+            <div className="mx-auto max-w-md lg:ml-auto lg:mr-0 overflow-hidden rounded-2xl border-2 border-[#FFFFFF]/25 bg-[#FFFFFF]/10 shadow-xl">
+              <img
+                src="/api/media/file/scc-leadership-team-stage-hd.jpg"
+                alt="Success Chapel Ministries & Leadership Team"
+                className="aspect-[4/3] w-full object-cover object-top"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
