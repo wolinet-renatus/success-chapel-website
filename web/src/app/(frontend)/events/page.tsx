@@ -80,8 +80,8 @@ export default async function EventsPage({
           </h1>
           <p className="max-w-2xl text-sm sm:text-base text-slate-200">
             {lang === 'sw'
-              ? 'Jiunge nasi katika ibada za kila wiki, makongamano, na huduma za jamii Dodoma na Dar es Salaam.'
-              : 'Join our weekly worship services, conferences, and community outreach across Dodoma and Dar es Salaam.'}
+              ? 'Jiunge nasi katika ibada za kila wiki, makongamano, na huduma za jamii Nzinje Zuzu, Dodoma.'
+              : 'Join our weekly worship services, conferences, and community outreach at Nzinje Zuzu, Dodoma.'}
           </p>
         </div>
       </section>

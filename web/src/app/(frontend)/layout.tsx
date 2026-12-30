@@ -259,9 +259,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 export const metadata: Metadata = {
   metadataBase: new URL(getServerSideURL()),
   title: {
-    default: 'Success Chapel — Success of Christ Church | Dodoma & Dar es Salaam',
+    default: 'Success Chapel — Success of Christ Church | Dodoma, Tanzania',
     template: '%s | Success Chapel',
   },
   description:
-    'Success of Christ Church (Success Chapel), headquartered at Nzinje Zuzu, Dodoma with a branch in Kitunda Machimbo, Dar es Salaam. Watch sermons from Rev. Dr. Sako Mayrick, listen to Success Online Radio 24/7, explore Success Bible Institute, and plan your visit.',
+    'Success of Christ Church (Success Chapel), headquartered at 41208 Zuzu (Zinje kwa Pinda, Kawawa Road), P.O. Box 2743, Dodoma. Watch sermons from Rev. Dr. Sako Mayrick, listen to Success Online Radio 24/7, explore Success Bible Institute, and plan your visit.',
 }

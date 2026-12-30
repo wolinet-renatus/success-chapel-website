@@ -492,7 +492,7 @@ export default async function HomePage({
         </section>
       )}
 
-      {/* PLAN YOUR VISIT & CAMPUSES (Dodoma HQ + Dar es Salaam Kitunda Machimbo + 2027 Expansion) */}
+      {/* PLAN YOUR VISIT & LOCATION (Dodoma HQ) */}
       <section id="visit" className="bg-[#B8BCC1]/15 py-14 sm:py-20">
         <div className="container mx-auto">
           <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -501,7 +501,7 @@ export default async function HomePage({
                 {settings.visitPage?.heroHeading}
               </p>
               <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#0B5190]">
-                {lang === 'sw' ? 'Matawi Yetu & Nyakati za Ibada' : 'Our Campuses & Service Days'}
+                {lang === 'sw' ? 'Mahali Petu & Nyakati za Ibada' : 'Our Location & Service Days'}
               </h2>
             </div>
             <Link
@@ -513,7 +513,13 @@ export default async function HomePage({
             </Link>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div
+            className={
+              activeBranches.length === 1
+                ? 'grid gap-6 max-w-3xl mx-auto'
+                : 'grid gap-6 md:grid-cols-2'
+            }
+          >
             {activeBranches.map((b, idx) => {
               const imgUrl = getMediaUrl(
                 b.heroImage,

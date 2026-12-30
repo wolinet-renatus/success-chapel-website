@@ -95,18 +95,24 @@ export default async function VisitPage({
         </section>
       )}
 
-      {/* Active Campuses (Dodoma HQ + Dar es Salaam Kitunda Machimbo) */}
+      {/* Headquarters Location (Dodoma HQ) */}
       <section className="container mx-auto mt-14 space-y-6">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
-            {lang === 'sw' ? 'Matawi Yanayoendelea' : 'Worship Locations'}
+            {lang === 'sw' ? 'Mahali pa Ibada' : 'Worship Location'}
           </p>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B5190]">
-            {lang === 'sw' ? 'Maeneo Yetu ya Ibada & Mawasiliano' : 'Campuses, Service Days & Contacts'}
+            {lang === 'sw' ? 'Makao Makuu, Nyakati za Ibada & Mawasiliano' : 'Headquarters, Service Days & Contact'}
           </h2>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div
+          className={
+            activeBranches.length === 1
+              ? 'grid gap-8 max-w-3xl'
+              : 'grid gap-8 lg:grid-cols-2'
+          }
+        >
           {activeBranches.map((b, idx) => {
             const imgUrl = getMediaUrl(b.heroImage, FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length])
             const cleanWa = b.whatsapp ? b.whatsapp.replace(/\D/g, '') : ''

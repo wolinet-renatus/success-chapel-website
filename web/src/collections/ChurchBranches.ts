@@ -10,7 +10,7 @@ export const ChurchBranches: CollectionConfig = {
     group: 'Church Content',
     useAsTitle: 'name',
     defaultColumns: ['name', 'city', 'status', 'campusPastor', 'updatedAt'],
-    description: 'Manage Dodoma Headquarters, Dar es Salaam Branch, and planned 2027 campuses.',
+    description: 'Manage Success Chapel Headquarters — Nzinje Zuzu, Dodoma.',
   },
   access: {
     read: anyone,

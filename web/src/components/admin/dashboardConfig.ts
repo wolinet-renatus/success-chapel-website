@@ -54,7 +54,7 @@ export const DASHBOARD_SECTION_ORDER: Array<{
         slug: 'church-branches',
         entityType: 'collection',
         title: 'Church Branches',
-        description: 'Dodoma HQ, Dar es Salaam & 2027 campuses',
+        description: 'Headquarters — Nzinje Zuzu, Dodoma',
         accent: 'blue',
         icon: 'building',
       },
