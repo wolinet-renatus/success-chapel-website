@@ -85,48 +85,58 @@ export default async function EbooksPage({
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
-      {/* Page Hero */}
-      <section className="relative overflow-hidden bg-[#0B5190] py-14 sm:py-18 text-[#FFFFFF]">
-        <img
-          src="/images/church/hero-preaching.jpg"
-          alt="Rev. Dr. Sako Mayrick Books & eBooks"
-          className="absolute inset-0 h-full w-full object-cover object-[center_22%] opacity-100"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
-        <div className="container relative mx-auto space-y-4">
-          <Link
-            href={lang === 'sw' ? '/?lang=sw' : '/'}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E31D] hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
-          </Link>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#F7E31D]/60 bg-black/35 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#F7E31D] backdrop-blur-xs">
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>{lang === 'sw' ? 'Maktaba ya Vitabu vya Amazon' : 'Amazon Books Gallery'}</span>
+      {/* Page Hero — Compact 2-column split matching /radio */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B5190] via-[#0B5190] to-[#3086BA] pt-7 pb-12 sm:pt-9 sm:pb-14 text-[#FFFFFF]">
+        <div className="container relative mx-auto grid items-center gap-6 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-8">
+            <Link
+              href={lang === 'sw' ? '/?lang=sw' : '/'}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E31D] hover:underline"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
+            </Link>
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#F7E31D]/60 bg-black/25 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#F7E31D]">
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>{lang === 'sw' ? 'Maktaba ya Vitabu vya Amazon' : 'Amazon Books Gallery'}</span>
+              </div>
+            </div>
+            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
+              {lang === 'sw'
+                ? 'Vitabu vya Rev. Dr. Sako Mayrick'
+                : 'Books & eBooks by Rev. Dr. Sako Mayrick'}
+            </h1>
+            <p className="max-w-2xl text-sm text-[#FFFFFF]/90 leading-relaxed">
+              {lang === 'sw'
+                ? 'Chunguza vitabu vya mafundisho ya imani, uongozi, fedha, ndoa na maombi. Bonyeza kitabu chochote kununua au kusoma moja kwa moja kwenye Amazon (Kindle, Paperback na Hardcover).'
+                : 'Browse published Christian books on faith, leadership, governance, wealth, marriage, and prayer. Click any edition to view and order directly on Amazon (Kindle, Paperback, and Hardcover).'}
+            </p>
+            <div className="pt-1">
+              <a
+                href={amazonBooksUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#F7E31D] px-4 py-2.5 text-sm font-extrabold text-[#0B5190] shadow-md hover:bg-[#ED8D37] hover:text-[#FFFFFF] transition"
+              >
+                <ShoppingBag className="h-4 w-4" />
+                <span>
+                  {lang === 'sw' ? 'Tazama Vitabu Vyote Amazon' : 'View Full Catalog on Amazon'}
+                </span>
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            {lang === 'sw'
-              ? 'Vitabu vya Rev. Dr. Sako Mayrick'
-              : 'Books & eBooks by Rev. Dr. Sako Mayrick'}
-          </h1>
-          <p className="max-w-2xl text-sm sm:text-base text-slate-100 leading-relaxed">
-            {lang === 'sw'
-              ? 'Chunguza vitabu vya mafundisho ya imani, uongozi, fedha, ndoa na maombi. Bonyeza kitabu chochote kununua au kusoma moja kwa moja kwenye Amazon (Kindle, Paperback na Hardcover).'
-              : 'Browse published Christian books on faith, leadership, governance, wealth, marriage, and prayer. Click any edition to view and order directly on Amazon (Kindle, Paperback, and Hardcover).'}
-          </p>
-          <a
-            href={amazonBooksUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#F7E31D] px-5 py-3 text-sm font-extrabold text-[#0B5190] shadow-md hover:bg-[#ED8D37] hover:text-[#FFFFFF] transition"
-          >
-            <ShoppingBag className="h-4 w-4" />
-            <span>
-              {lang === 'sw' ? 'Tazama Vitabu Vyote Amazon' : 'View Full Catalog on Amazon'}
-            </span>
-            <ExternalLink className="h-4 w-4" />
-          </a>
+
+          <div className="lg:col-span-4">
+            <div className="mx-auto max-w-[230px] lg:ml-auto lg:mr-0 overflow-hidden rounded-2xl border-2 border-[#FFFFFF]/25 bg-[#0B5190] shadow-2xl">
+              <img
+                src="/api/media/file/scc-risk-management-cover-hd.jpg"
+                alt="Risk Management: From Bedroom to Boardroom Governance by Rev. Dr. Sako Mayrick"
+                className="aspect-square w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
