@@ -27,11 +27,11 @@ export default async function RadioPage({
     <div className="min-h-screen bg-[#FFFFFF] pb-20">
       <section className="relative overflow-hidden bg-[#0B5190] py-16 text-[#FFFFFF]">
         <img
-          src="/images/church/hero-prayer.jpg"
-          alt={stationName}
-          className="absolute inset-0 h-full w-full object-cover object-[center_25%] opacity-100"
+          src="/api/media/file/scc-radio-studio-hd.jpg"
+          alt={`${stationName} Studio — Dodoma, Tanzania`}
+          className="absolute inset-0 h-full w-full object-cover object-[center_42%] opacity-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/42 to-black/15" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/78 via-black/48 to-black/20" />
 
         <div className="container relative mx-auto space-y-5">
           <Link
@@ -123,6 +123,67 @@ export default async function RadioPage({
           </div>
         </section>
       )}
+
+      {/* Featured Studio & Broadcast Programmes */}
+      <section className="container mx-auto mt-12">
+        <div className="mb-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
+            {lang === 'sw' ? 'Kutoka Studio Yetu — Dodoma' : 'From Our Dodoma Studio'}
+          </p>
+          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B5190]">
+            {lang === 'sw' ? 'Vipindi Maalum & Studio' : 'Featured Programmes & Studio'}
+          </h2>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          <div className="overflow-hidden rounded-2xl border border-[#B8BCC1]/60 bg-[#FFFFFF] shadow-sm">
+            <img
+              src="/api/media/file/scc-radio-poster-bpp.jpg"
+              alt="Breakthroughs Power Prayer (BPP) — Monday to Friday 7:30 AM"
+              loading="lazy"
+              className="aspect-square w-full object-cover"
+            />
+            <div className="p-4">
+              <h3 className="font-bold text-[#0B5190]">Breakthroughs Power Prayer (BPP)</h3>
+              <p className="mt-1 text-xs font-medium text-[#3086BA]">
+                {lang === 'sw' ? 'Jumatatu – Ijumaa · 7:30 asubuhi na Veronika' : 'Monday – Friday · 7:30 a.m. with Veronika'}
+              </p>
+            </div>
+          </div>
+
+          <div className="overflow-hidden rounded-2xl border border-[#B8BCC1]/60 bg-[#FFFFFF] shadow-sm">
+            <img
+              src="/api/media/file/scc-radio-poster-youth.jpg"
+              alt="Overcoming Youthful Lust — 10:30 AM"
+              loading="lazy"
+              className="aspect-square w-full object-cover"
+            />
+            <div className="p-4">
+              <h3 className="font-bold text-[#0B5190]">Overcoming Youthful Lust</h3>
+              <p className="mt-1 text-xs font-medium text-[#3086BA]">
+                {lang === 'sw' ? 'Saa 4:30 asubuhi (10:30 a.m.)' : 'Broadcast at 10:30 a.m. EAT'}
+              </p>
+            </div>
+          </div>
+
+          <div className="overflow-hidden rounded-2xl border border-[#B8BCC1]/60 bg-[#FFFFFF] shadow-sm">
+            <img
+              src="/api/media/file/scc-radio-studio-mic-hd.jpg"
+              alt="Rev. Dr. Sako Mayrick live on Success Radio Dodoma"
+              loading="lazy"
+              className="aspect-square w-full object-cover object-[center_28%]"
+            />
+            <div className="p-4">
+              <h3 className="font-bold text-[#0B5190]">
+                {lang === 'sw' ? 'Studio ya Success Radio Dodoma' : 'Live from Dodoma Studio'}
+              </h3>
+              <p className="mt-1 text-xs font-medium text-[#3086BA]">
+                {lang === 'sw' ? 'Matangazo ya saa 24/7 mtandaoni' : '24/7 online gospel broadcast'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Weekly Program Schedule */}
       {schedule.length > 0 && (
