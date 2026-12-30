@@ -133,7 +133,7 @@ export default async function VisitPage({
                       : 'relative aspect-[16/9] w-full overflow-hidden bg-[#0B5190]'
                   }
                 >
-                  <img src={imgUrl} alt={b.name} className="h-full w-full object-cover" />
+                  <img src={imgUrl} alt={b.name} className="h-full w-full object-cover object-top" />
                   <span className="absolute left-4 top-4 rounded-full bg-[#0B5190]/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F7E31D]">
                     {b.status === 'headquarters'
                       ? lang === 'sw'

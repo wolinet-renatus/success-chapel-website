@@ -546,7 +546,7 @@ export default async function HomePage({
                       src={imgUrl}
                       alt={b.name}
                       loading="lazy"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-top"
                     />
                     <span className="absolute left-4 top-4 rounded-full bg-[#0B5190]/95 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-[#F7E31D]">
                       {b.status === 'headquarters'

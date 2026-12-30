@@ -96,7 +96,7 @@ export function HeroSlider({
             fetchPriority={idx === 0 ? 'high' : 'auto'}
             loading={idx === 0 ? 'eager' : 'lazy'}
             className={`absolute inset-0 h-full w-full object-cover ${
-              idx === 0 ? 'object-center' : 'object-[center_22%]'
+              idx === 0 ? 'object-[center_18%]' : 'object-[center_18%]'
             } transition-opacity duration-1000 ${
               idx === safeActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
             }`}
