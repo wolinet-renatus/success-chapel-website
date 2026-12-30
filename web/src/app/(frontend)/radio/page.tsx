@@ -25,53 +25,60 @@ export default async function RadioPage({
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] pb-20">
-      <section className="relative overflow-hidden bg-[#0B5190] py-16 text-[#FFFFFF]">
-        <img
-          src="/api/media/file/scc-radio-studio-hd.jpg"
-          alt={`${stationName} Studio — Dodoma, Tanzania`}
-          className="absolute inset-0 h-full w-full object-cover object-[center_42%] opacity-100"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/78 via-black/48 to-black/20" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B5190] via-[#0B5190] to-[#3086BA] py-12 sm:py-16 text-[#FFFFFF]">
+        <div className="container relative mx-auto grid items-center gap-10 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-7">
+            <Link
+              href={lang === 'sw' ? '/?lang=sw' : '/'}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E31D] hover:underline"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
+            </Link>
 
-        <div className="container relative mx-auto space-y-5">
-          <Link
-            href={lang === 'sw' ? '/?lang=sw' : '/'}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E31D] hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
-          </Link>
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#ED2027]/30 px-3 py-1 text-xs font-bold text-[#FFFFFF]">
+                <span className="h-2 w-2 rounded-full bg-[#F7E31D] animate-pulse" />
+                <span>24/7 GOSPEL INTERNET RADIO</span>
+              </div>
+            </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#ED2027]/25 px-3 py-1 text-xs font-bold text-[#FFFFFF]">
-            <span className="h-2 w-2 rounded-full bg-[#F7E31D] animate-pulse" />
-            <span>24/7 GOSPEL INTERNET RADIO</span>
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">{stationName}</h1>
+            {radio.tagline && (
+              <p className="text-base font-semibold text-[#F7E31D]">{radio.tagline}</p>
+            )}
+            {radio.description && (
+              <p className="max-w-2xl text-sm sm:text-base text-[#FFFFFF]/90 leading-relaxed">
+                {radio.description}
+              </p>
+            )}
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <RadioListenButton
+                variant="gold"
+                label={lang === 'sw' ? 'Anza Kusikiliza Sasa' : 'Listen Live Now'}
+              />
+              <a
+                href={onlineRadioBoxUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#FFFFFF]/35 bg-[#FFFFFF]/10 px-5 py-3.5 text-sm font-bold text-[#FFFFFF] hover:bg-[#FFFFFF]/20 transition"
+              >
+                <Radio className="h-4 w-4 text-[#F7E31D]" />
+                <span>OnlineRadioBox</span>
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">{stationName}</h1>
-          {radio.tagline && (
-            <p className="text-base font-semibold text-[#F7E31D]">{radio.tagline}</p>
-          )}
-          {radio.description && (
-            <p className="max-w-2xl text-sm sm:text-base text-[#FFFFFF]/90 leading-relaxed">
-              {radio.description}
-            </p>
-          )}
-
-          <div className="flex flex-wrap gap-3 pt-2">
-            <RadioListenButton
-              variant="gold"
-              label={lang === 'sw' ? 'Anza Kusikiliza Sasa' : 'Listen Live Now'}
-            />
-            <a
-              href={onlineRadioBoxUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#FFFFFF]/35 bg-[#FFFFFF]/10 px-5 py-3.5 text-sm font-bold text-[#FFFFFF] hover:bg-[#FFFFFF]/20 transition"
-            >
-              <Radio className="h-4 w-4 text-[#F7E31D]" />
-              <span>OnlineRadioBox</span>
-              <ExternalLink className="h-4 w-4" />
-            </a>
+          <div className="lg:col-span-5">
+            <div className="mx-auto max-w-sm overflow-hidden rounded-3xl border-2 border-[#FFFFFF]/25 bg-[#FFFFFF]/10 shadow-2xl">
+              <img
+                src="/api/media/file/scc-radio-studio-hd.jpg"
+                alt={`${stationName} Studio — Dodoma, Tanzania`}
+                className="aspect-[4/5] w-full object-cover object-[center_28%]"
+              />
+            </div>
           </div>
         </div>
       </section>
