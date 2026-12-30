@@ -188,8 +188,8 @@ export function HeroSlider({
 
           {/* Slider Controls */}
           {count > 1 && (
-            <div className="flex items-center justify-between sm:pt-4 max-w-md">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-3 sm:pt-4 max-w-xl">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {slideList.map((s, idx) => (
                   <button
                     key={s.id}
