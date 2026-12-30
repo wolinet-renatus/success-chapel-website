@@ -56,32 +56,37 @@ export default async function AboutPage({
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] pb-20">
-      {/* Page Hero */}
-      <section className="relative overflow-hidden bg-[#0B5190] py-16 text-[#FFFFFF]">
-        <img
-          src="/images/church/campus-dodoma.jpg"
-          alt={settings.churchName || 'Success Chapel Headquarters Dodoma'}
-          className="absolute inset-0 h-full w-full object-cover object-[center_22%] opacity-100"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/42 to-black/15" />
+      {/* Page Hero — Compact 2-column split matching /radio & /ebooks */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B5190] via-[#0B5190] to-[#3086BA] py-8 sm:py-10 text-[#FFFFFF]">
+        <div className="container relative mx-auto grid items-center gap-6 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-8">
+            <Link
+              href={lang === 'sw' ? '/?lang=sw' : '/'}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E31D] hover:underline"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
+            </Link>
+            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
+              {lang === 'sw' ? 'Kuhusu Success Chapel' : 'About Success Chapel'}
+            </h1>
+            {settings.tagline && (
+              <p className="text-sm sm:text-base font-semibold text-[#F7E31D]">{settings.tagline}</p>
+            )}
+            {settings.registrationInfo && (
+              <p className="max-w-2xl text-sm text-[#FFFFFF]/90 leading-relaxed">{settings.registrationInfo}</p>
+            )}
+          </div>
 
-        <div className="container relative mx-auto space-y-4">
-          <Link
-            href={lang === 'sw' ? '/?lang=sw' : '/'}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F7E31D] hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{lang === 'sw' ? 'Rudi Nyumbani' : 'Back to Home'}</span>
-          </Link>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            {lang === 'sw' ? 'Kuhusu Success Chapel' : 'About Success Chapel'}
-          </h1>
-          {settings.tagline && (
-            <p className="text-base sm:text-lg font-semibold text-[#F7E31D]">{settings.tagline}</p>
-          )}
-          {settings.registrationInfo && (
-            <p className="max-w-2xl text-sm text-[#FFFFFF]/90">{settings.registrationInfo}</p>
-          )}
+          <div className="lg:col-span-4">
+            <div className="mx-auto max-w-[230px] lg:ml-auto lg:mr-0 overflow-hidden rounded-2xl border-2 border-[#FFFFFF]/25 bg-[#FFFFFF]/10 shadow-xl">
+              <img
+                src="/api/media/file/scc-about-pastor-pulpit-hd.jpg"
+                alt="Rev. Dr. Sako Mayrick preaching at Success Chapel Dodoma"
+                className="h-[270px] sm:h-[290px] w-full object-cover object-top"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
