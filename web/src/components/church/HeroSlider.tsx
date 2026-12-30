@@ -26,7 +26,6 @@ export function HeroSlider({
   slides: CmsHeroSlide[]
 }) {
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
   const [videoPaused, setVideoPaused] = useState(false)
   const videoRef = useRef<HTMLVideoElement | null>(null)
 
@@ -35,15 +34,15 @@ export function HeroSlider({
   const activeSlide = count > 0 ? slideList[active % count] : null
 
   useEffect(() => {
-    if (paused || count <= 1) return
+    if (count <= 1) return
     const timer = setInterval(
       () => {
         setActive((prev) => (prev + 1) % count)
       },
-      activeSlide?.video ? 14000 : 6500,
+      activeSlide?.video ? 14000 : 5000,
     )
     return () => clearInterval(timer)
-  }, [paused, count, activeSlide?.video])
+  }, [count, activeSlide?.video])
 
   const toggleVideo = () => {
     const el = videoRef.current
@@ -66,8 +65,6 @@ export function HeroSlider({
   return (
     <section
       className="relative flex flex-1 items-center overflow-hidden bg-[#0B5190] text-[#FFFFFF]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       aria-label={lang === 'sw' ? 'Vivutio vya Success Chapel' : 'Success Chapel Featured Highlights'}
     >
       {/* Cross-fading full-bleed video / photographic slides */}

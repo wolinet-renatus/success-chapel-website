@@ -661,6 +661,88 @@ export default async function HomePage({
         </div>
       </section>
 
+      {/* LIFE & MINISTRY PHOTO HIGHLIGHTS */}
+      <section id="highlights" className="bg-[#FFFFFF] py-14 sm:py-20 border-b border-[#B8BCC1]/35">
+        <div className="container mx-auto">
+          <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#ED8D37]">
+                {lang === 'sw' ? 'Maisha ya Kanisa & Ushirika' : 'Inside Success Chapel'}
+              </p>
+              <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#0B5190]">
+                {lang === 'sw' ? 'Picha za Huduma & Uongozi' : 'Life, Worship & Leadership'}
+              </h2>
+            </div>
+            <Link
+              href={lang === 'sw' ? '/events/gallery?lang=sw' : '/events/gallery'}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B5190] hover:text-[#ED8D37]"
+            >
+              <span>{lang === 'sw' ? 'Tazama Picha Zote' : 'View Full Gallery'}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                src: '/api/media/file/scc-church-garden-golden-hd.jpg',
+                titleEn: 'Dodoma HQ Sanctuary & Gardens',
+                titleSw: 'Bustani & Jengo la Makao Makuu Dodoma',
+                captionEn: 'Peaceful worship grounds at Nzinje Zuzu, Dodoma',
+                captionSw: 'Mazingira tulivu ya ibada Nzinje Zuzu, Dodoma',
+                pos: 'object-top',
+              },
+              {
+                src: '/api/media/file/scc-pastor-blue-cross-hd.jpg',
+                titleEn: 'Prayer & Pastoral Blessing',
+                titleSw: 'Maombi & Baraka za Kichungaji',
+                captionEn: 'Rev. Dr. Sako Mayrick leading worship and intercession',
+                captionSw: 'Rev. Dr. Sako Mayrick akiongoza maombi na ibada',
+                pos: 'object-top',
+              },
+              {
+                src: '/api/media/file/scc-leadership-team-stage-hd.jpg',
+                titleEn: 'Pastoral & Leadership Team',
+                titleSw: 'Timu ya Uongozi & Wachungaji',
+                captionEn: 'Serving together at Nzinje Zuzu, Dodoma',
+                captionSw: 'Tukitumika pamoja Nzinje Zuzu, Dodoma',
+                pos: 'object-top',
+              },
+              {
+                src: '/api/media/file/scc-cpct-bishops-hd.jpg',
+                titleEn: 'CPCT National Fellowship',
+                titleSw: 'Baraza la Maaskofu la CPCT Taifa',
+                captionEn: 'Council of Pentecostal Churches of Tanzania member',
+                captionSw: 'Mwanachama wa Baraza la Makanisa ya Kipentekoste Tanzania',
+                pos: 'object-top',
+              },
+            ].map((item) => (
+              <div
+                key={item.src}
+                className="group overflow-hidden rounded-2xl border border-[#B8BCC1]/50 bg-[#FFFFFF] shadow-sm flex flex-col"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B5190]">
+                  <img
+                    src={item.src}
+                    alt={lang === 'sw' ? item.titleSw : item.titleEn}
+                    loading="lazy"
+                    className={`h-full w-full object-cover ${item.pos} transition-transform duration-500 group-hover:scale-105`}
+                  />
+                </div>
+                <div className="p-4 space-y-1">
+                  <h3 className="text-sm font-extrabold text-[#0B5190]">
+                    {lang === 'sw' ? item.titleSw : item.titleEn}
+                  </h3>
+                  <p className="text-xs text-[#0B5190]/75 leading-relaxed">
+                    {lang === 'sw' ? item.captionSw : item.captionEn}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* MESSAGE-BASED GIVING & BANK TRANSFER BAND (100% CMS ChurchSettings.givingConfig) */}
       <section id="give" className="bg-[#FFFFFF] py-14 sm:py-20">
         <div className="container mx-auto">
