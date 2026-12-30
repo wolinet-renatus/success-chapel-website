@@ -3,7 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { ExternalLink, Mail, MapPin, Phone, Radio, Youtube } from 'lucide-react'
+import { ExternalLink, Facebook, Instagram, Mail, MapPin, Phone, Radio, Youtube } from 'lucide-react'
 import type { CmsNavItem } from './ChurchHeader'
 
 export interface FooterChurchData {
@@ -187,6 +187,7 @@ export function ChurchFooter({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 hover:text-[#F7E31D] transition"
                 >
+                  <Facebook className="h-4 w-4 text-[#3086BA] shrink-0" />
                   <span>Facebook (@sam.meck.9)</span>
                   <ExternalLink className="h-3 w-3 opacity-70" />
                 </a>
@@ -200,6 +201,7 @@ export function ChurchFooter({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 hover:text-[#F7E31D] transition"
                 >
+                  <Instagram className="h-4 w-4 text-[#ED8D37] shrink-0" />
                   <span>Instagram (@pastorsako)</span>
                   <ExternalLink className="h-3 w-3 opacity-70" />
                 </a>
