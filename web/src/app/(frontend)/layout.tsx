@@ -14,6 +14,7 @@ import {
   type FooterChurchData,
 } from '@/components/church/ChurchFooter'
 import { SiteTools } from '@/components/church/SiteTools'
+import { VisitorTracker } from '@/components/church/VisitorTracker'
 import { ChurchHeader, type CmsNavItem } from '@/components/church/ChurchHeader'
 import { RadioProvider, type RadioConfig } from '@/components/church/RadioProvider'
 import { Providers } from '@/providers'
@@ -245,6 +246,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 branchesEn={cms.branchesEn}
                 branchesSw={cms.branchesSw}
               />
+            </Suspense>
+            <Suspense fallback={null}>
+              <VisitorTracker />
             </Suspense>
             <Suspense fallback={null}>
               <SiteTools defaultSize={defaultTextSize} en={cms.churchEn} sw={cms.churchSw} />

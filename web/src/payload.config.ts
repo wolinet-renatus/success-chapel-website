@@ -12,6 +12,7 @@ import { EventsGallery } from './collections/EventsGallery'
 import { Events } from './collections/Events'
 import { GivingRecords } from './collections/GivingRecords'
 import { Media } from './collections/Media'
+import { PageViews } from './collections/PageViews'
 import { Ministries } from './collections/Ministries'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
@@ -118,6 +119,7 @@ export default buildConfig({
     PrayerRequests,
     Testimonies,
     GivingRecords,
+    PageViews,
   ],
   cors: [
     getServerSideURL(),

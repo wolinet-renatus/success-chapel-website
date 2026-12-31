@@ -8,6 +8,7 @@ import {
   type InsightItem,
   type RecentUpdateItem,
   type SerializedSection,
+  type VisitorAnalyticsData,
 } from './DashboardClientWorkspace'
 import { DASHBOARD_SECTION_ORDER, type DashboardResourceItem } from './dashboardConfig'
 
@@ -74,6 +75,7 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
   let radioIsLive = true
   let recentUpdates: RecentUpdateItem[] = []
   let branches: BranchSummaryItem[] = []
+  let visitorAnalytics: VisitorAnalyticsData | null = null
 
   try {
     const [
@@ -198,6 +200,113 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
         href: `${adminRoute}/collections/church-branches/${doc.id}`,
       }
     })
+
+    // Privacy-friendly visitor analytics (real PostgreSQL counts)
+    if (visibleCollections.has('page-views')) {
+      try {
+        const now = new Date()
+        const todayStart = new Date(now)
+        todayStart.setUTCHours(0, 0, 0, 0)
+        const d7Start = new Date(now.getTime() - 6 * 24 * 60 * 60 * 1000)
+        d7Start.setUTCHours(0, 0, 0, 0)
+        const d30Start = new Date(now.getTime() - 29 * 24 * 60 * 60 * 1000)
+        d30Start.setUTCHours(0, 0, 0, 0)
+
+        const [totalRes, views30Res] = await Promise.all([
+          payload.count({
+            collection: 'page-views' as CollectionSlug,
+            user,
+            overrideAccess: false,
+          }),
+          payload.find({
+            collection: 'page-views' as CollectionSlug,
+            user,
+            overrideAccess: false,
+            where: { visitedAt: { greater_than_equal: d30Start.toISOString() } },
+            limit: 5000,
+            sort: '-visitedAt',
+            depth: 0,
+          }),
+        ])
+
+        const docs30 = (views30Res.docs || []) as unknown as Array<{
+          path?: string
+          locale?: string
+          device?: string
+          sessionHash?: string
+          visitedAt?: string
+        }>
+
+        const todayKey = now.toISOString().slice(0, 10)
+        const todayUniques = new Set<string>()
+        const d7Uniques = new Set<string>()
+        const pageMap = new Map<string, number>()
+        const deviceCounts = { mobile: 0, desktop: 0, tablet: 0 }
+        const localeCounts = { en: 0, sw: 0 }
+        const dayMap = new Map<string, number>()
+
+        for (let i = 6; i >= 0; i--) {
+          const dt = new Date(now.getTime() - i * 24 * 60 * 60 * 1000)
+          dayMap.set(dt.toISOString().slice(0, 10), 0)
+        }
+
+        let todayViews = 0
+        let last7Views = 0
+
+        for (const doc of docs30) {
+          const day = String(doc.visitedAt || '').slice(0, 10)
+          const hash = String(doc.sessionHash || '')
+          const p = String(doc.path || '/')
+          pageMap.set(p, (pageMap.get(p) || 0) + 1)
+
+          if (doc.device === 'desktop') deviceCounts.desktop++
+          else if (doc.device === 'tablet') deviceCounts.tablet++
+          else deviceCounts.mobile++
+
+          if (doc.locale === 'sw') localeCounts.sw++
+          else localeCounts.en++
+
+          if (day === todayKey) {
+            todayViews++
+            if (hash) todayUniques.add(hash)
+          }
+          if (dayMap.has(day)) {
+            last7Views++
+            dayMap.set(day, (dayMap.get(day) || 0) + 1)
+            if (hash) d7Uniques.add(hash)
+          }
+        }
+
+        const topPages = Array.from(pageMap.entries())
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6)
+          .map(([path, views]) => ({ path, views }))
+
+        const dailyTrend = Array.from(dayMap.entries()).map(([isoDay, views]) => {
+          const d = new Date(`${isoDay}T00:00:00Z`)
+          return {
+            label: d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }),
+            views,
+          }
+        })
+
+        visitorAnalytics = {
+          totalViews: totalRes.totalDocs,
+          last30Views: docs30.length,
+          last7Views,
+          last7Unique: d7Uniques.size,
+          todayViews,
+          todayUnique: todayUniques.size,
+          topPages,
+          deviceCounts,
+          localeCounts,
+          dailyTrend,
+          manageHref: `${adminRoute}/collections/page-views`,
+        }
+      } catch {
+        // Leave visitorAnalytics null until table is synced
+      }
+    }
   } catch {
     dbError = true
   }
@@ -379,6 +488,7 @@ export const SuccessChapelDashboard: React.FC<AdminViewServerProps> = async ({
       sections={sections}
       recentUpdates={recentUpdates}
       branches={branches}
+      visitorAnalytics={visitorAnalytics}
       quickCreateLinks={quickCreateLinks}
       mobileLinks={mobileLinks}
     />

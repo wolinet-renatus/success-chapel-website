@@ -7,8 +7,10 @@ import {
   Building2,
   Calendar,
   ChevronRight,
+  Eye,
   FileText,
   FolderOpen,
+  Globe,
   HeartHandshake,
   Image,
   LayoutDashboard,
@@ -16,6 +18,7 @@ import {
   Radio,
   Search,
   Settings,
+  Smartphone,
   Sparkles,
   Users,
   UsersRound,
@@ -72,6 +75,20 @@ export interface InsightItem {
   icon: 'radio' | 'video' | 'calendar' | 'prayer' | 'giving'
 }
 
+export interface VisitorAnalyticsData {
+  totalViews: number
+  last30Views: number
+  last7Views: number
+  last7Unique: number
+  todayViews: number
+  todayUnique: number
+  topPages: Array<{ path: string; views: number }>
+  deviceCounts: { mobile: number; desktop: number; tablet: number }
+  localeCounts: { en: number; sw: number }
+  dailyTrend: Array<{ label: string; views: number }>
+  manageHref: string
+}
+
 export interface DashboardClientWorkspaceProps {
   greeting: string
   displayName?: string | null
@@ -85,6 +102,7 @@ export interface DashboardClientWorkspaceProps {
   sections: SerializedSection[]
   recentUpdates: RecentUpdateItem[]
   branches: BranchSummaryItem[]
+  visitorAnalytics?: VisitorAnalyticsData | null
   quickCreateLinks: Array<{ label: string; href: string }>
   mobileLinks: {
     contentHref: string
@@ -120,6 +138,7 @@ export const DashboardClientWorkspace: React.FC<DashboardClientWorkspaceProps> =
   sections,
   recentUpdates,
   branches,
+  visitorAnalytics,
   quickCreateLinks,
   mobileLinks,
 }) => {
@@ -512,6 +531,188 @@ export const DashboardClientWorkspace: React.FC<DashboardClientWorkspaceProps> =
             )}
           </section>
         </div>
+      )}
+
+      {/* Website Visitor Analytics Panel (Real PostgreSQL Data) */}
+      {!searchQuery && visitorAnalytics && (
+        <section className="scc-panel" aria-labelledby="section-analytics" style={{ marginTop: 16 }}>
+          <div className="scc-panel__head">
+            <div>
+              <h2 id="section-analytics" className="scc-panel__title scc-panel__title--icon">
+                <Eye size={16} color="#0B5190" aria-hidden="true" />
+                <span>Website Visitor Analytics</span>
+              </h2>
+              <p className="scc-panel__sub">
+                Live privacy-friendly page views &amp; unique visitors from successchapel.or.tz
+              </p>
+            </div>
+            <Link href={visitorAnalytics.manageHref} className="scc-panel__link">
+              View logs
+            </Link>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gap: 12,
+              marginBottom: 16,
+            }}
+          >
+            {[
+              {
+                label: 'Today Views',
+                value: visitorAnalytics.todayViews,
+                sub: `${visitorAnalytics.todayUnique} unique today`,
+              },
+              {
+                label: 'Last 7 Days',
+                value: visitorAnalytics.last7Views,
+                sub: `${visitorAnalytics.last7Unique} unique visitors`,
+              },
+              {
+                label: 'Last 30 Days',
+                value: visitorAnalytics.last30Views,
+                sub: 'Total tracked views',
+              },
+              {
+                label: 'All-Time Views',
+                value: visitorAnalytics.totalViews,
+                sub: `${visitorAnalytics.localeCounts.en} EN · ${visitorAnalytics.localeCounts.sw} SW`,
+              },
+            ].map((kpi) => (
+              <div
+                key={kpi.label}
+                style={{
+                  border: '1px solid #E5E7EB',
+                  borderRadius: 12,
+                  padding: '12px 14px',
+                  background: '#F8FAFC',
+                }}
+              >
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase' }}>
+                  {kpi.label}
+                </div>
+                <div style={{ fontSize: 22, fontWeight: 800, color: '#0B5190', marginTop: 4 }}>
+                  {kpi.value.toLocaleString()}
+                </div>
+                <div style={{ fontSize: 11, color: '#3086BA', marginTop: 2 }}>{kpi.sub}</div>
+              </div>
+            ))}
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gap: 16,
+            }}
+          >
+            {/* 7-Day Trend Bar Chart */}
+            <div style={{ border: '1px solid #E5E7EB', borderRadius: 12, padding: 14 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: '#0B5190', marginBottom: 10 }}>
+                7-Day Daily Visits
+              </div>
+              <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, height: 110 }}>
+                {(() => {
+                  const maxV = Math.max(1, ...visitorAnalytics.dailyTrend.map((d) => d.views))
+                  return visitorAnalytics.dailyTrend.map((d) => (
+                    <div
+                      key={d.label}
+                      style={{
+                        flex: 1,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 4,
+                      }}
+                    >
+                      <span style={{ fontSize: 10, color: '#64748B', fontWeight: 600 }}>
+                        {d.views}
+                      </span>
+                      <div
+                        style={{
+                          width: '100%',
+                          height: `${Math.max(4, Math.round((d.views / maxV) * 72))}px`,
+                          background: 'linear-gradient(180deg, #3086BA 0%, #0B5190 100%)',
+                          borderRadius: 6,
+                        }}
+                      />
+                      <span style={{ fontSize: 10, color: '#64748B' }}>{d.label}</span>
+                    </div>
+                  ))
+                })()}
+              </div>
+            </div>
+
+            {/* Top Pages */}
+            <div style={{ border: '1px solid #E5E7EB', borderRadius: 12, padding: 14 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: '#0B5190', marginBottom: 10 }}>
+                Top Pages (30 Days)
+              </div>
+              {visitorAnalytics.topPages.length === 0 ? (
+                <p className="scc-card__desc">Waiting for first live visits after deploy.</p>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  {(() => {
+                    const maxP = Math.max(1, ...visitorAnalytics.topPages.map((p) => p.views))
+                    return visitorAnalytics.topPages.map((p) => (
+                      <div key={p.path} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+                          <span style={{ color: '#0B5190', fontWeight: 600 }}>{p.path}</span>
+                          <span style={{ color: '#64748B', fontWeight: 700 }}>{p.views}</span>
+                        </div>
+                        <div style={{ height: 5, background: '#E2E8F0', borderRadius: 999 }}>
+                          <div
+                            style={{
+                              width: `${Math.max(6, Math.round((p.views / maxP) * 100))}%`,
+                              height: '100%',
+                              background: '#ED8D37',
+                              borderRadius: 999,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    ))
+                  })()}
+                </div>
+              )}
+            </div>
+
+            {/* Devices & Language */}
+            <div style={{ border: '1px solid #E5E7EB', borderRadius: 12, padding: 14 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: '#0B5190', marginBottom: 10 }}>
+                Devices &amp; Languages
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 12 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#0B5190' }}>
+                    <Smartphone size={14} color="#3086BA" /> Mobile
+                  </span>
+                  <strong>{visitorAnalytics.deviceCounts.mobile}</strong>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#0B5190' }}>
+                    <Globe size={14} color="#3086BA" /> Desktop
+                  </span>
+                  <strong>{visitorAnalytics.deviceCounts.desktop}</strong>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#0B5190' }}>
+                    <Smartphone size={14} color="#ED8D37" /> Tablet
+                  </span>
+                  <strong>{visitorAnalytics.deviceCounts.tablet}</strong>
+                </div>
+                <div style={{ borderTop: '1px solid #E5E7EB', paddingTop: 8, display: 'flex', justifyContent: 'space-between' }}>
+                  <span style={{ color: '#64748B' }}>English / Kiswahili</span>
+                  <strong style={{ color: '#0B5190' }}>
+                    {visitorAnalytics.localeCounts.en} / {visitorAnalytics.localeCounts.sw}
+                  </strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       )}
 
       {/* Footer matching reference */}
