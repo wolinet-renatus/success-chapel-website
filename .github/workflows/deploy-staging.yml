@@ -89,7 +89,7 @@ jobs:
           script: |
             set -euo pipefail
 
-            APP_DIR="/home/scw.wolinet.com/public_html"
+            APP_DIR="/home/successchapel.or.tz/public_html"
             APP_PORT="3010"
             DB_NAME="scw_scw"
             DB_USER="scw_sc"

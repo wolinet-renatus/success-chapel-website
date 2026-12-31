@@ -125,13 +125,11 @@ export default buildConfig({
     getServerSideURL(),
     'https://successchapel.or.tz',
     'https://www.successchapel.or.tz',
-    'https://scw.wolinet.com',
   ].filter(Boolean),
   csrf: [
     getServerSideURL(),
     'https://successchapel.or.tz',
     'https://www.successchapel.or.tz',
-    'https://scw.wolinet.com',
   ].filter(Boolean),
   globals: [Header, Footer, ChurchSettings, RadioSettings, BibleInstitute],
   localization: {
