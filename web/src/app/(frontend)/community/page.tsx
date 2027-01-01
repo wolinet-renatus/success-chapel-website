@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
-import { ArrowLeft, HandHeart, MessageSquareHeart, Quote, Users } from 'lucide-react'
+import { ArrowLeft, HandHeart, MessageCircle, MessageSquareHeart, Quote, Users } from 'lucide-react'
 import { ConnectionCardForm } from '@/components/church/ConnectionCardForm'
 
 export const dynamic = 'force-dynamic'
@@ -186,6 +186,19 @@ export default async function CommunityPage({
             {settings.communityOverview ||
               'Our pastoral staff and prayer team are here to stand with you in confidential prayer and face-to-face ministry.'}
           </p>
+          <a
+            href="https://chat.whatsapp.com/Fk94jMuciNd6kVT9hqxaUq?s=sh&p=a&iam=2"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0B5190] px-5 py-3 text-sm font-bold text-[#FFFFFF] shadow-sm hover:bg-[#3086BA] transition"
+          >
+            <MessageCircle className="h-4 w-4 text-[#F7E31D]" />
+            <span>
+              {lang === 'sw'
+                ? 'Jiunge na Kundi la Maombi (WhatsApp)'
+                : 'Join Our Prayer Group (WhatsApp)'}
+            </span>
+          </a>
         </div>
 
         <div className="lg:col-span-3 rounded-2xl border border-[#B8BCC1]/60 bg-[#FFFFFF] p-6 sm:p-8 shadow-sm">

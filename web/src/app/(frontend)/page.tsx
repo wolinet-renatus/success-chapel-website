@@ -931,6 +931,19 @@ export default async function HomePage({
                 {settings.connectSection.description}
               </p>
             )}
+            <a
+              href="https://chat.whatsapp.com/Fk94jMuciNd6kVT9hqxaUq?s=sh&p=a&iam=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#F7E31D] px-5 py-3 text-sm font-extrabold text-[#0B5190] shadow-md hover:bg-[#ED8D37] hover:text-[#FFFFFF] transition"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>
+                {lang === 'sw'
+                  ? 'Jiunge na Kundi la Maombi (WhatsApp)'
+                  : 'Join Our Prayer Group (WhatsApp)'}
+              </span>
+            </a>
           </div>
 
           <div className="lg:col-span-3 rounded-2xl border border-[#3086BA]/60 bg-[#3086BA]/20 p-6 sm:p-8 backdrop-blur-sm">

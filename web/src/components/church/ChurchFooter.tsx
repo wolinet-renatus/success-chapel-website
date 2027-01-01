@@ -3,7 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { ExternalLink, Facebook, Instagram, Mail, MapPin, Phone, Radio, Youtube } from 'lucide-react'
+import { ExternalLink, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Radio, Youtube } from 'lucide-react'
 import type { CmsNavItem } from './ChurchHeader'
 
 export interface FooterChurchData {
@@ -207,6 +207,20 @@ export function ChurchFooter({
                 </a>
               </li>
             )}
+            <li>
+              <a
+                href="https://chat.whatsapp.com/Fk94jMuciNd6kVT9hqxaUq?s=sh&p=a&iam=2"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-[#F7E31D] transition"
+              >
+                <MessageCircle className="h-4 w-4 text-[#F7E31D] shrink-0" />
+                <span>
+                  {lang === 'sw' ? 'Kundi la Maombi (WhatsApp)' : 'Prayer Group (WhatsApp)'}
+                </span>
+                <ExternalLink className="h-3 w-3 opacity-70" />
+              </a>
+            </li>
           </ul>
         </div>
 
