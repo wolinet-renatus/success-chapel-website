@@ -535,10 +535,15 @@ export const DashboardClientWorkspace: React.FC<DashboardClientWorkspaceProps> =
 
       {/* Website Visitor Analytics Panel (Real PostgreSQL Data) */}
       {!searchQuery && visitorAnalytics && (
-        <section className="scc-panel" aria-labelledby="section-analytics" style={{ marginTop: 16 }}>
+        <section
+          id="section-analytics"
+          className="scc-panel"
+          aria-labelledby="section-analytics-title"
+          style={{ marginTop: 16, scrollMarginTop: 24 }}
+        >
           <div className="scc-panel__head">
             <div>
-              <h2 id="section-analytics" className="scc-panel__title scc-panel__title--icon">
+              <h2 id="section-analytics-title" className="scc-panel__title scc-panel__title--icon">
                 <Eye size={16} color="#0B5190" aria-hidden="true" />
                 <span>Website Visitor Analytics</span>
               </h2>

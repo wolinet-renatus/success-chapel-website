@@ -6,6 +6,7 @@ import { useNav } from '@payloadcms/ui'
 import React from 'react'
 import {
   ArrowLeftRight,
+  BarChart3,
   Building2,
   Calendar,
   ClipboardList,
@@ -170,6 +171,13 @@ export const SuccessChapelNavClient: React.FC<SuccessChapelNavClientProps> = ({
             >
               <LayoutDashboard size={16} className="scc-nav__item-icon" aria-hidden="true" />
               <span>Dashboard</span>
+            </Link>
+            <Link
+              href={`${adminRoute}#section-analytics`}
+              className="scc-nav__item"
+            >
+              <BarChart3 size={16} className="scc-nav__item-icon" aria-hidden="true" />
+              <span>Visitor Analytics</span>
             </Link>
           </div>
 

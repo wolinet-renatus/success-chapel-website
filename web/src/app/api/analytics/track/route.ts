@@ -12,20 +12,40 @@ function detectDevice(ua: string): 'mobile' | 'tablet' | 'desktop' {
   return 'desktop'
 }
 
+const ALLOWED_EXACT_PATHS = new Set([
+  '/',
+  '/about',
+  '/sermons',
+  '/radio',
+  '/events',
+  '/events/gallery',
+  '/ministries',
+  '/bible-school',
+  '/ebooks',
+  '/visit',
+  '/give',
+  '/community',
+  '/posts',
+  '/search',
+])
+
+const ALLOWED_PREFIXES = ['/ministries/', '/visit/', '/sermons/', '/events/', '/posts/']
+
+const SPAM_RE =
+  /casino|vegas|betting|poker|slots|roulette|blackjack|gambl|crypto|viagra|wp-admin|wp-login|wp-content|xmlrpc|\.php|\.env/i
+
 function cleanPath(raw: unknown): string | null {
   if (typeof raw !== 'string') return null
-  const trimmed = raw.trim().split('?')[0]?.split('#')[0] || ''
+  const trimmed = raw.trim().split('?')[0]?.split('#')[0]?.replace(/\/+$/, '') || '/'
   if (!trimmed.startsWith('/')) return null
+  if (SPAM_RE.test(trimmed)) return null
   if (
-    trimmed.startsWith('/admin') ||
-    trimmed.startsWith('/api') ||
-    trimmed.startsWith('/_next') ||
-    trimmed.startsWith('/favicon') ||
-    /\.(png|jpg|jpeg|webp|gif|svg|ico|css|js|mp4|woff2|txt|xml)$/i.test(trimmed)
+    ALLOWED_EXACT_PATHS.has(trimmed) ||
+    ALLOWED_PREFIXES.some((prefix) => trimmed.startsWith(prefix))
   ) {
-    return null
+    return trimmed.slice(0, 180)
   }
-  return trimmed.slice(0, 180)
+  return null
 }
 
 function cleanReferrer(raw: unknown, host: string): string {
